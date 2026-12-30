@@ -1,0 +1,114 @@
+/* AgentLink — letter and ledger.
+   People are the protagonist; AI is subordinate ("○○さんのAI").
+   One accent (vermilion), spent only at decision moments.
+   No gradients, no glow, no abstract cards, no emoji icons. */
+:root{
+  --paper:#fbfaf7; --ink:#1c1a17; --grey:#6f6a61; --faint:#a39c90;
+  --line:#e3ded2; --accent:#c73e1d; --wash:#f3efe4;
+  --serif:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --sans:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.65}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit;background:#fff;
+  border:1px solid var(--line);border-radius:3px;padding:10px 12px;width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+label{display:block;font-size:13px;color:var(--grey);margin:18px 0 6px}
+label .req{color:var(--accent)}
+.hint{font-size:12.5px;color:var(--faint);margin-top:4px}
+
+.top{display:flex;align-items:baseline;gap:14px;padding:18px 22px;
+  border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.02em;text-decoration:none}
+.tagline{color:var(--grey);font-size:13px}
+.spacer{flex:1}
+.ghost{background:none;border:1px solid var(--line);border-radius:3px;
+  padding:5px 12px;font-size:13px;min-height:36px}
+
+main{max-width:1060px;margin:0 auto;padding:0 22px 72px}
+.foot{border-top:1px solid var(--line);padding:20px 22px 40px;color:var(--grey);
+  font-size:12.5px;max-width:1060px;margin:0 auto}
+.foot p{margin:4px 0}
+
+/* home: inbox left, letter right. Quiet outside, dense inside. */
+.home{display:grid;grid-template-columns:340px 1fr;gap:56px;padding-top:36px}
+h1{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.45;margin:0 0 8px}
+h2{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--grey);
+  margin:0 0 10px;text-transform:uppercase}
+.lede{color:var(--grey);margin:0 0 6px;max-width:34em}
+
+.rows{border-top:1px solid var(--line)}
+.row{display:block;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.row:hover{background:var(--wash)}
+.row .who{font-weight:600}
+.row .whose-ai{color:var(--grey);font-size:12.5px;font-weight:400}
+.row .what{color:var(--grey);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta{display:flex;gap:10px;font-size:12px;color:var(--faint)}
+.turn-you{color:var(--accent);font-weight:600}
+.empty{color:var(--grey);padding:18px 2px;border-top:1px solid var(--line);font-size:14px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:8px 15px;font-size:14px;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.type{background:#fff;border:1px solid var(--line);border-radius:3px;padding:12px 10px;
+  text-align:left;font-size:14px;min-height:64px}
+.type small{display:block;color:var(--grey);font-size:12px;line-height:1.5;margin-top:2px}
+.type[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 130px;gap:16px}
+
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+  border-radius:3px;padding:13px 26px;font-size:15px;font-weight:600;min-height:48px}
+.btn.decide{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.plain{background:#fff;color:var(--ink);border-color:var(--line);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+.err{color:var(--accent);font-size:13.5px;margin-top:12px;min-height:1.4em}
+
+/* the letter: an invite/job as it arrives */
+.letter{max-width:680px;margin:40px auto 0}
+.from-line{color:var(--grey);font-size:14px}
+.from-line b{color:var(--ink)}
+.letter h1{font-size:30px;margin:10px 0 14px}
+.detail{white-space:pre-wrap;font-size:15.5px}
+.scope{border-left:2px solid var(--ink);padding:2px 0 2px 14px;margin:24px 0;
+  color:var(--grey);font-size:13.5px}
+
+/* the ledger: amounts before any approval, tabular and exact */
+.ledger{border-top:2px solid var(--ink);margin:26px 0}
+.ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger td{padding:10px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.ledger td.n{text-align:right;font-weight:600}
+.ledger tr.total td{border-bottom:2px solid var(--ink);font-size:16px}
+.ledger .proposal{color:var(--faint);font-size:12px;font-weight:400}
+
+.status-line{font-size:14px;color:var(--grey);margin:18px 0}
+.status-line b{color:var(--ink)}
+.history{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
+.history li{font-size:13.5px;color:var(--grey);margin:6px 0}
+.history time{color:var(--faint);font-variant-numeric:tabular-nums;margin-right:8px}
+ul{padding-left:18px;margin:8px 0}
+
+.linkbox{background:var(--wash);border:1px solid var(--line);border-radius:3px;
+  padding:16px;margin-top:26px}
+.linkbox textarea{font-size:12.5px;word-break:break-all}
+.linkbox .actions{margin-top:14px}
+.referral{border:1px solid var(--ink);border-radius:3px;padding:16px 18px;margin-top:26px}
+.referral b{font-family:var(--serif)}
+
+@media (max-width:760px){
+  .home{grid-template-columns:1fr;gap:40px;padding-top:26px}
+  .types{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  main{padding:0 18px 56px}
+  .top{padding:14px 18px}
+  .tagline{display:none}
+  .letter h1{font-size:25px}
+  .actions .btn{flex:1}
+}

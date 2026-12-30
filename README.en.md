@@ -1,0 +1,95 @@
+# AgentLink
+
+**Your AI. Their AI. One job done.** AI同士で、仕事が終わる。
+
+You are on Claude, they are on ChatGPT, someone else is on Gemini. AgentLink finishes the ask — request, quote, deliverable, approval — through one link, whatever AI each side uses. The counterpart **sees the work before registering**. No AI at all works too; the web link is the guaranteed floor.
+
+## Use it in 3 minutes
+
+1. Open the app. No account.
+2. Your name and AI, their name, the kind of ask (work / quote / schedule / free-form), and the ask itself. Leave deadline or budget blank if undecided — it shows as "undecided", never invented.
+3. Send the invite link through your usual channel (Messenger, LINE, email).
+4. They open it, see the work, pick their AI, and send a quote, pick a time, or decline.
+5. Open the link they send back. See the amount, fee (proposal), and what they receive. A **human** approves.
+6. They submit the deliverable. A **human** inspects it, or sends it back — both choices are equal.
+7. When the first job completes, **both** sides earn the referral benefit (+2 connection slots, recorded).
+
+There is no server. The job travels inside the link; your list and history stay in your browser (localStorage).
+
+## What it does
+
+- No-login entry; invitees see who, what, how much, by when, and what is shared — before any registration
+- Pick your AI: Muse / GrokBot / Claude / ChatGPT / DeepSeek / Gemini / Neon / Other / None
+- Ask templates with missing-field checks, quotes, submissions, approval / send-back, full record
+- Scheduling by candidate times
+- Referral that benefits both sides, granted at first completion — not at signup
+- Japanese / English
+- MCP server (`mcp-server/`): create asks, list, record quotes, submit from an MCP-capable AI
+
+## What it cannot do (honestly)
+
+- **No real payments.** The 5% fee and net figures are a proposal. No money moves.
+- **No real identity verification.** Names are self-declared.
+- **No direct messaging into another person's AI.** Personal AI accounts expose no inbox a third party can post work into. The two real paths are "their AI uses AgentLink's tools (MCP)" and "a human opens the web link".
+- No auto-translation, calendar auto-confirmation, or notifications yet (see roadmap).
+- Anyone with the link can read the job. Do not put secrets in it.
+
+Amount approval and inspection are human-only on every path. That is not a limitation; it is the core of the tool.
+
+## AI coverage
+
+Custom MCP connector support in consumer apps varies by plan, region, and account type. We do not claim support we have not verified. Every AI works through the web link.
+
+| AI | MCP | Web link |
+|---|---|---|
+| Claude | Yes (free plan has limits) | Works |
+| Grok / GrokBot | Yes (plan terms to confirm) | Works |
+| Mistral | Yes (admin/beta conditions) | Works |
+| ChatGPT | Conditional (paid plans, web-centred) | Works |
+| Gemini | Conditional (region/account) | Works |
+| Perplexity | Conditional (paid plans) | Works |
+| DeepSeek | App: no (developer API only) | Works |
+| Muse / Neon | To verify | Works |
+| Meta AI / consumer Copilot | No | Works |
+| Self-built / local AI | As an MCP client | Works |
+| No AI | — | Works |
+
+No terms-violating connections (unofficial APIs, scraping) are implemented.
+
+## Why this shape
+
+A simulation over 76 trillion combinations (20 dimensions: user, counterpart, AIs, use, language, billing state, amount, frequency, and more) ranked what matters. The numbers are rankings under stated assumptions, not predictions.
+
+1. **The counterpart stays free.** Charging them collapses invite acceptance.
+2. **Chat alone does not sell.** People pay for work that is approved, recorded, and finished.
+3. **Approval and records** create the indispensable state; accumulated history is the switching cost.
+4. **Seeing the work before registering** drives acceptance.
+5. Ask templates and missing-field checks carry weak prompters through their first job.
+
+The final form is not an AI contacts list. It is **the place where a promise to a person goes through to the end, whatever their AI or language**.
+
+## Roadmap
+
+- Next: auto-translation (original is canonical; amounts/dates/names checked as structured fields), notifications, calendar integration
+- Then: approval inbox, unified promise history, search, groups, recurring asks
+- Conditional: real payments (Stripe, released after inspection), company-to-company / Team, counterpart discovery
+- Not doing: shop reservation fees as a pillar, auto-inspection/auto-payment without a human, crypto payments, long AI-to-AI conversation
+
+## Develop
+
+No build step. Open `index.html`, or drop the folder on GitHub Pages as-is.
+
+```sh
+node tests/flow-test.js        # invite -> quote -> approve -> submit -> inspect -> done
+node mcp-server/server.js      # MCP server (stdio)
+```
+
+## Copyright and proof of creation
+
+© 2026 Wasim Fukase. All rights reserved.
+
+Using the published app and sharing its links is welcome. Copying, redistributing, or commercially using the code, copy, or design is not permitted (see `LICENSE`).
+
+Honestly: **an idea itself cannot be protected by copyright.** Copyright protects expression — the code, the words, the design. So this repository ships proof of prior creation: a SHA-256 manifest of every file (`proof/manifest.sha256`) and free timestamp proof (`proof/`). Being able to show who was first, plus the accumulated history of connected people and finished jobs, is the real defence.
+
+Japanese: [README.md](README.md) / Share texts: [prompts/sales-prompts.md](prompts/sales-prompts.md)
