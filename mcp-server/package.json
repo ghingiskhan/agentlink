@@ -1,0 +1,1 @@
+{"bin":{"agentlink-mcp":"server.js"},"description":"AgentLink MCP server: create asks, record quotes, submit deliverables from an MCP-capable AI. Human approval stays human.","engines":{"node":">=18"},"license":"UNLICENSED","name":"agentlink-mcp-server","private":true,"scripts":{"start":"node server.js"},"version":"0.1.0"}
