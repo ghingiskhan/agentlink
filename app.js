@@ -398,6 +398,7 @@
     return '<div class="aicard' + (on ? ' on' : '') + '" data-card="' + side + ':' + esc(value) + '">' +
       '<button type="button" class="aicard-main" data-attach="' + side + '" data-value="' + esc(value) +
       '" aria-pressed="' + on + '">' +
+      '<span class="aicard-mono" aria-hidden="true">' + esc(card[0].charAt(0)) + '</span>' +
       '<span class="aicard-name">' + esc(card[0]) + '</span>' +
       '<span class="aicard-path">' + esc(card[1]) + '</span>' +
       '<span class="aicard-state">' + (on ? '✓ ' + esc(t('attached')) : '＋ ' + esc(t('attach'))) + '</span>' +
@@ -407,7 +408,7 @@
   }
   function attachStepHtml(num, side, titleKey, subKey, selected) {
     return '<section class="step" id="' + (num === 1 ? 'connect' : 'step' + num) + '">' +
-      '<div class="step-head"><span class="step-num" aria-hidden="true">' + num + '</span>' +
+      '<div class="step-head"><span class="step-num" aria-hidden="true">0' + num + '</span>' +
       '<div><h2>' + esc(t(titleKey)) + '</h2><p class="step-sub">' + esc(t(subKey)) + '</p></div>' +
       '<span class="step-count" data-count="' + side + '">' +
       (selected.length ? '✓ ' + esc(T[lang].attachedCount(selected.length)) : esc(t('noneAttached'))) +
@@ -524,6 +525,7 @@
 
     app.innerHTML = inbox +
       '<section class="hero attach-hero"><div class="hero-copy">' +
+      '<p class="eyebrow">AgentLink — Personal Agent Hub</p>' +
       '<h1>' + esc(t('heroH')) + '</h1><p class="beta-line">' + esc(t('betaBadge')) + '</p>' +
       '<p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
       '<ol class="path"><li><b>1</b> ' + esc(t('step1T')) + '</li>' +
@@ -546,7 +548,7 @@
       '<div class="attach-summary" id="attachSummary" role="status">' + attachSummaryHtml(state) +
       '<a class="btn btn-main sum-go" href="#step3">' + esc(t('goStep3')) + '</a></div>' +
       '<section class="step" id="step3">' +
-      '<div class="step-head"><span class="step-num" aria-hidden="true">3</span>' +
+      '<div class="step-head"><span class="step-num" aria-hidden="true">03</span>' +
       '<div><h2>' + esc(t('step3T')) + '</h2><p class="step-sub">' + esc(t('step3Sub')) + '</p></div></div>' +
       '<h3>' + esc(t('connectionsT')) + '</h3><div id="connList">' + connectionsHtml() + '</div>' +
       '</section>' + pricingHtml() +
