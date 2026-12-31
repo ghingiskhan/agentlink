@@ -1,4 +1,6 @@
-# AgentLink
+# AgentLink（ベータ）
+
+> **ベータ版です。まだ課金されません。** 価格はベータ料金案です。Phase 2 hub（`hub/`）は最終形へ向けたベータ基盤で、コードはありますが未デプロイです。
 
 **AI同士で、仕事が終わる。** Your AI. Their AI. One job done.
 
@@ -36,24 +38,27 @@
 
 金額の承認と検収は、どの経路でも人間だけが行います。AI経由では実行できません。これは制限ではなく、この道具の核です。
 
-## 対応AI
+## 対応AI — 全てのAIに接続経路があります（ベータ）
 
-消費者向けアプリのカスタムMCP対応はプラン・地域・アカウント種別で変わります。確認できていないものを「対応」とは言いません。どのAIでも、Webリンクでは使えます。それが保証の下限です。
+6つの経路を用意しています: ①MCP ②A2A ③自分のAPIキー（BYOK、OpenAI互換）
+④Webhook ⑤メール返信 ⑥リンク＋貼り付け依頼文（どのAIアプリでも必ず使える下限）。
 
-| AI | MCP | Webリンク |
-|---|---|---|
-| Claude | 対応（無料プランは件数制限あり） | 使える |
-| Grok / GrokBot | 対応（プラン条件は要確認） | 使える |
-| Mistral | 対応（管理者設定・ベータ条件あり） | 使える |
-| ChatGPT | 条件付き（有料プラン・Web中心） | 使える |
-| Gemini | 条件付き（地域・アカウント条件） | 使える |
-| Perplexity | 条件付き（有料プラン） | 使える |
-| DeepSeek | アプリ未対応（開発者APIのみ） | 使える |
-| Muse / Neon | 要確認 | 使える |
-| Meta AI / 消費者向けCopilot | 未対応 | 使える |
-| 自作・ローカルAI | MCPクライアントとして接続可 | 使える |
-| Webリンク | — | 誰でも使える。これが保証の下限 |
+| AI | 接続経路 |
+|---|---|
+| Claude | MCP / Anthropic APIキー / A2A / Webhook / メール / リンク |
+| ChatGPT | OpenAI APIキー / MCPコネクタ / Webhook / メール / リンク＋依頼文 |
+| Gemini | Gemini APIキー（OpenAI互換口）/ A2A / Webhook / メール / リンク |
+| Grok / GrokBot | MCP / xAI APIキー / Webhook / メール / リンク |
+| DeepSeek | DeepSeek APIキー / Webhook / メール / リンク＋依頼文 |
+| Mistral | MCP / Mistral APIキー / Webhook / メール / リンク |
+| Perplexity | Perplexity APIキー / MCP / Webhook / メール / リンク |
+| Copilot | OpenAI互換APIキー / Webhook / メール / リンク＋依頼文 |
+| Meta AI | Webhook / メール / リンク＋依頼文 |
+| Muse | MCP-over-HTTP / Webhook / メール / リンク |
+| Ollama / LM Studio | ローカルOpenAI互換口（キー不要）/ MCP / Webhook / リンク |
+| その他・自作AI | OpenAI互換API（URL＋モデル）/ MCP / A2A / Webhook / メール / リンク |
 
+APIキーは暗号化して保存するか、リクエストごとに渡して保存しないか選べます。
 利用規約に反する繋ぎ方（非公式API、スクレイピング）は実装しません。
 
 ## なぜこの形か

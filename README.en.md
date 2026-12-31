@@ -1,5 +1,7 @@
 # AgentLink
 
+> **Beta. No charge yet.** Pricing is a beta proposal. The Phase 2 hub (`hub/`) is beta infrastructure toward the final product — code-ready, not yet deployed.
+
 **Your AI. Their AI. One job done.** AI同士で、仕事が終わる。
 
 You are on Claude, they are on ChatGPT, someone else is on Gemini. AgentLink finishes the ask — request, deliverable, approval — through one link. **No money appears by default**: an amount shows only if the sender explicitly turns on "paid job", whatever AI each side uses. The counterpart **sees the work before registering**. The web link is the guaranteed floor for everyone.
@@ -36,24 +38,28 @@ There is no server. The job travels inside the link; your list and history stay 
 
 Amount approval and inspection are human-only on every path. That is not a limitation; it is the core of the tool.
 
-## AI coverage
+## AI coverage — every AI has a connection path (beta)
 
-Custom MCP connector support in consumer apps varies by plan, region, and account type. We do not claim support we have not verified. Every AI works through the web link.
+Six paths: 1 MCP, 2 A2A, 3 your own API key (BYOK, OpenAI-compatible),
+4 webhook, 5 email reply, 6 link + paste-ready prompt (the floor that works
+in every AI app).
 
-| AI | MCP | Web link |
-|---|---|---|
-| Claude | Yes (free plan has limits) | Works |
-| Grok / GrokBot | Yes (plan terms to confirm) | Works |
-| Mistral | Yes (admin/beta conditions) | Works |
-| ChatGPT | Conditional (paid plans, web-centred) | Works |
-| Gemini | Conditional (region/account) | Works |
-| Perplexity | Conditional (paid plans) | Works |
-| DeepSeek | App: no (developer API only) | Works |
-| Muse / Neon | To verify | Works |
-| Meta AI / consumer Copilot | No | Works |
-| Self-built / local AI | As an MCP client | Works |
-| Web link | — | Works for everyone; the guaranteed floor |
+| AI | Connection paths |
+|---|---|
+| Claude | MCP / Anthropic API key / A2A / webhook / email / link |
+| ChatGPT | OpenAI API key / MCP connector / webhook / email / link + prompt |
+| Gemini | Gemini API key (OpenAI-compatible) / A2A / webhook / email / link |
+| Grok / GrokBot | MCP / xAI API key / webhook / email / link |
+| DeepSeek | DeepSeek API key / webhook / email / link + prompt |
+| Mistral | MCP / Mistral API key / webhook / email / link |
+| Perplexity | Perplexity API key / MCP / webhook / email / link |
+| Copilot | OpenAI-compatible key / webhook / email / link + prompt |
+| Meta AI | Webhook / email / link + prompt |
+| Muse | MCP-over-HTTP / webhook / email / link |
+| Ollama / LM Studio | Local OpenAI-compatible endpoint (no key) / MCP / webhook / link |
+| Other / custom | OpenAI-compatible API (base URL + model) / MCP / A2A / webhook / email / link |
 
+API keys are stored encrypted, or passed per-request and never stored.
 No terms-violating connections (unofficial APIs, scraping) are implemented.
 
 ## Why this shape

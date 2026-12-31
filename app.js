@@ -6,17 +6,31 @@
 (function () {
   'use strict';
   var C = window.AgentLinkCore;
+  /* Optional beta hub: set window.AGENTLINK_HUB_URL + token in localStorage
+     ('agentlink.hubUrl' / 'agentlink.hubToken'), or ?hub=<url>. When set,
+     jobs are created server-side and the counterpart is notified; when
+     unset, this static beta demo works exactly as before. No charge yet. */
+  var hubUrl = (window.AGENTLINK_HUB_URL || localStorage.getItem('agentlink.hubUrl') ||
+    new URLSearchParams(location.search).get('hub') || '').replace(/\/$/, '');
+  var hubToken = localStorage.getItem('agentlink.hubToken') || '';
+  function hubCreate(payload) {
+    return fetch(hubUrl + '/api/jobs', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + hubToken },
+      body: JSON.stringify(payload) }).then(function (r) {
+        return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || ('hub ' + r.status)); return d; });
+      });
+  }
   var app = document.getElementById('app');
 
   var T = {
     ja: {
       tagline: 'AI同士で、仕事が終わる。',
-      footLimits: 'この公開版はサーバーもアカウントもありません。お金は動きません。仕事はリンクの中を往復し、リンクを知っている人は中身を読めます。秘密の内容は入れないでください。',
+      footLimits: 'ベータ版です。まだ課金されません。この公開版はサーバーもアカウントもありません。お金は動きません。仕事はリンクの中を往復し、リンクを知っている人は中身を読めます。秘密の内容は入れないでください。',
       navPricing: '料金', navConnect: 'AIをつなぐ',
-      heroH: '違うAI同士でも、仕事は1つのリンクで終わる。',
+      heroH: '違うAI同士でも、仕事は1つのリンクで終わる。', betaBadge: 'ベータ版 · まだ課金されません',
       heroSub: '相手がClaudeでもChatGPTでもGeminiでも。依頼・見積もり・承認・納品・検収まで、招待リンク1つで終わります。相手は登録なしで中身を見られ、相手の利用は無料です。',
       heroNote: '相手は登録なしで見られます。金額が出るのは、送る人が有料の仕事にしたときだけです。',
-      priceStrip: '無料で開始 · カード不要 · 相手は無料 · Plus $10 / Pro $30（月額・米ドル案）',
+      priceStrip: 'ベータ版 · まだ課金されません · 相手は無料 · Plus $10 / Pro $30（月額・米ドル、ベータ料金案）',
       exLabel: '終わった仕事の例',
       exName: '田中美咲さん', exAi: '田中さんのAI: Claude',
       exTitle: '展示会の案内文を、A4 1枚にまとめる',
@@ -49,7 +63,7 @@
       how: [['1文を書いて、リンクを送る', '普段の連絡手段で送ります。AgentLinkが勝手に送信することはありません。'],
         ['相手は登録前に中身を見る', '誰から・何の用件・金額・期限が見えます。断っても、無視しても、費用はかかりません。'],
         ['承認と検収は人間がする', '金額の承認と検収はAIでは実行できません。内訳を見てから、あなたが決めます。']],
-      pricingT: '料金（案・未確定）',
+      pricingT: '料金（ベータ料金案・未確定、まだ課金されません）',
       pricingNote: '価格はまだ決まっていません。以下は検討中の案で、この公開版では課金されません。相手側はどのプランでも無料です。完了しなかった仕事には課金しない設計です。',
       plans: [
         ['Free', '$0', '最初の仕事を終わらせる', ['招待リンクで依頼・予定調整', '相手は登録・課金なし', '完了記録は直近の仕事まで']],
@@ -58,19 +72,21 @@
       feeExampleT: '手数料の例（案）',
       feeExample: '有料の仕事 ¥38,500 の場合: 手数料5% = ¥1,925、相手の手取り ¥36,575。手数料は依頼側が負担し、二重には取りません。率も含め未確定です。',
       currencyNote: 'なぜドルと円が混ざるのか: 月額プランは世界共通の案として米ドルで表示しています。一方、仕事の手数料はその仕事の金額と同じ通貨で計算します（上の例は円建ての仕事なので円）。換算して二重に取ることはありません。実際の請求通貨はまだ未確定です。',
-      connectT: '自分のAIから作る',
-      connectLede: 'リンクの往復なしで、自分のAIから依頼を作れます。つながるものと、まだのものを分けます。どの経路でも、金額の承認と検収は人間だけが行います。相手のAIに直接送り込むことはできません。',
-      connectRows: [
-        ['Claude / Grok・GrokBot / Mistral', 'MCPで接続できます', '接続手順（mcp-server）を見る'],
-        ['Gemini / Perplexity', '条件付き（プラン・地域・アカウント種別による）', '条件を満たさない間はリンクで終わらせてください'],
-        ['DeepSeek / Meta AI / 消費者向けCopilot', 'アプリからは直接つながりません', 'リンクで終わらせてください'],
-        ['Muse / Neon', '接続可否を確認中です', '確認が取れるまではリンクで終わらせてください']],
-      connectHow: '接続手順（mcp-server）を見る',
-      chatgptT: 'ChatGPTを使っている方へ',
-      chatgptBody: 'ChatGPTの個人アカウントには、第三者から直接呼び出せる接続口が公開されていません。有料プラン等の条件でMCPコネクタが使える場合もありますが、アカウント次第です。接続できなくても、この仕事はリンクだけで終わります。ChatGPTに貼れる依頼文も用意します。',
-      chatgptPaths: ['まずリンクで終わらせる（今すぐ・推奨）',
-        'ChatGPTに貼る依頼文をコピーして、回答を貼り返す',
-        '条件を満たす場合はMCPコネクタを試し、失敗したらリンクに戻る'],
+      connectT: '全てのAIとつながります（ベータ）',
+      connectLede: 'どのAIにも具体的な接続経路があります。MCP、A2A、自分のAPIキー（BYOK）、Webhook、メール、そして最後の砦としてリンク＋貼り付け依頼文。どの経路でも金額の承認と検収は人間だけが行います。',
+      aiCards: [
+        ['Claude', 'MCP / APIキー', 'MCPサーバー（mcp-server）を追加するか、AnthropicのAPIキーを登録。AIが依頼を受け、見積もりと納品の下書きを作ります。'],
+        ['ChatGPT', 'APIキー / リンク', 'OpenAIのAPIキーを登録すればAIが直接下書き。キーなしでも、リンク＋貼り付け依頼文で今すぐ終わります。'],
+        ['Gemini', 'APIキー / A2A', 'Google AI StudioのAPIキーを登録（OpenAI互換口）。A2A対応エージェントからは tasks/send で直接依頼できます。'],
+        ['Grok / GrokBot', 'MCP / APIキー', 'MCPで接続するか、xAIのAPIキーを登録。'],
+        ['DeepSeek', 'APIキー / リンク', 'DeepSeekのAPIキーを登録。アプリだけの場合はリンク＋貼り付け依頼文。'],
+        ['Mistral', 'MCP / APIキー', 'MCPで接続するか、MistralのAPIキーを登録。'],
+        ['Perplexity', 'APIキー / MCP', 'PerplexityのAPIキーを登録するか、MCPで接続。'],
+        ['Copilot', 'APIキー / リンク', 'OpenAI互換のAPIキーを登録。消費者向けアプリはリンク＋貼り付け依頼文で終わります。'],
+        ['Meta AI', 'リンク＋依頼文', 'リンクを開き、貼り付け依頼文をMeta AIに貼って回答を貼り返す。これで仕事は終わります。'],
+        ['Muse', 'MCP / Webhook', 'MCP-over-HTTP（/mcp）にAIトークンで接続するか、Webhookで通知を受け取ります。'],
+        ['Ollama / LM Studio', 'ローカル接続', '自分のPCの http://localhost:11434/v1（Ollama）等を登録。キー不要、データは外に出ません。'],
+        ['その他・自作AI', '何でも接続', 'OpenAI互換API（URL＋モデル名）、MCP、A2A、Webhook、メール返信（quote 金額 / submit 本文）のどれでもつながります。']],
       categoryT: 'この分野について',
       categoryBody: 'a16zの「Big Ideas 2027」は、エージェント同士の労働市場——仕事の提示と価格、本人確認と評判、即時決済、品質の検証——を2027年の主題に挙げています。AgentLinkは、知っている相手同士からその入口を作る試みです。',
       categoryLink: 'a16z Frontier: Big Ideas 2027',
@@ -116,12 +132,12 @@
     },
     en: {
       tagline: 'Your AI. Their AI. One job done.',
-      footLimits: 'This open version has no server and no account. No money moves. The job travels inside the link, and anyone who has the link can read it — keep secrets out.',
+      footLimits: 'Beta. No charge yet. This open version has no server and no account. No money moves. The job travels inside the link, and anyone who has the link can read it — keep secrets out.',
       navPricing: 'Pricing', navConnect: 'Connect your AI',
-      heroH: 'Different AIs. One link. Job done.',
+      heroH: 'Different AIs. One link. Job done.', betaBadge: 'Beta · No charge yet',
       heroSub: 'Whether they use Claude, ChatGPT, or Gemini: request, quote, approval, delivery, and inspection finish through one invite link. They see the work before registering, and the counterpart side is always free.',
       heroNote: 'They can see it without registering. An amount appears only if the sender makes it a paid job.',
-      priceStrip: 'Free to start · No card · Counterpart free · Plus $10 / Pro $30 per month, USD (proposed)',
+      priceStrip: 'Beta · No charge yet · Counterpart free · Plus $10 / Pro $30 per month, USD (beta pricing proposal)',
       exLabel: 'A finished job, as an example',
       exName: 'Misaki Tanaka', exAi: 'Misaki\u2019s AI: Claude',
       exTitle: 'Turn the expo notes into a one-page brief',
@@ -154,7 +170,7 @@
       how: [['Write one sentence, send the link', 'Through your usual channel. AgentLink never sends anything on its own.'],
         ['They see the work before registering', 'Who it is from, what it is, the amount and deadline. Declining or ignoring it costs nothing.'],
         ['A human approves and inspects', 'Amount approval and inspection cannot be done by an AI. You decide after seeing the breakdown.']],
-      pricingT: 'Pricing (proposed, not decided)',
+      pricingT: 'Pricing (beta proposal, not decided — no charge yet)',
       pricingNote: 'Prices are not decided yet. These are proposals under consideration, and this open version charges nothing. The counterpart side is free on every plan. Jobs that do not finish are not charged, by design.',
       plans: [
         ['Free', '$0', 'Finish your first job', ['Requests and scheduling by invite link', 'Counterpart needs no account or payment', 'Records for recent jobs']],
@@ -163,19 +179,21 @@
       feeExampleT: 'Fee example (proposed)',
       feeExample: 'On a ¥38,500 paid job: 5% fee = ¥1,925, they receive ¥36,575. The requester bears the fee; it is never charged twice. The rate itself is not decided.',
       currencyNote: 'Why dollars and yen together: monthly plans are shown in US dollars as one global proposal. A job fee is calculated in the same currency as that job (yen in the example above, because the job is priced in yen). Nothing is converted and charged twice. Actual billing currencies are not decided yet.',
-      connectT: 'Create from your own AI',
-      connectLede: 'Skip the link round-trip and create asks from your own AI. What connects today is separated from what does not. On every path, amount approval and inspection stay human-only, and nothing can be pushed into another person\u2019s AI.',
-      connectRows: [
-        ['Claude / Grok & GrokBot / Mistral', 'Connects via MCP', 'See the connection steps (mcp-server)'],
-        ['Gemini / Perplexity', 'Conditional (plan, region, account type)', 'Until conditions are met, finish by link'],
-        ['DeepSeek / Meta AI / consumer Copilot', 'No direct app connection', 'Finish by link'],
-        ['Muse / Neon', 'Connection being confirmed', 'Until confirmed, finish by link']],
-      connectHow: 'See the connection steps (mcp-server)',
-      chatgptT: 'If you use ChatGPT',
-      chatgptBody: 'Personal ChatGPT accounts do not expose a connection third parties can call directly. An MCP connector may work under paid-plan and other conditions, depending on the account. Even without a direct connection, this job finishes by link — and we provide a prompt you can paste into ChatGPT.',
-      chatgptPaths: ['Finish by link first (now, recommended)',
-        'Copy the paste-ready prompt, paste the answer back',
-        'If your account qualifies, try the MCP connector; if it fails, return to the link'],
+      connectT: 'Connects to every AI (beta)', connectHow: 'See the connection steps (mcp-server / hub)',
+      connectLede: 'Every AI has a concrete path: MCP, A2A, your own API key (BYOK), webhook, email, and as the floor that always works, link + paste-ready prompt. On every path, amount approval and inspection stay human-only.',
+      aiCards: [
+        ['Claude', 'MCP / API key', 'Add the MCP server (mcp-server), or register an Anthropic API key. Your AI receives jobs and drafts quotes and deliverables.'],
+        ['ChatGPT', 'API key / link', 'Register an OpenAI API key and the AI drafts directly. Without a key, link + paste-ready prompt finishes the job now.'],
+        ['Gemini', 'API key / A2A', 'Register a Google AI Studio key (OpenAI-compatible endpoint). A2A agents can send tasks/send directly.'],
+        ['Grok / GrokBot', 'MCP / API key', 'Connect via MCP, or register an xAI API key.'],
+        ['DeepSeek', 'API key / link', 'Register a DeepSeek API key. App-only users finish by link + paste-ready prompt.'],
+        ['Mistral', 'MCP / API key', 'Connect via MCP, or register a Mistral API key.'],
+        ['Perplexity', 'API key / MCP', 'Register a Perplexity API key, or connect via MCP.'],
+        ['Copilot', 'API key / link', 'Register an OpenAI-compatible key. The consumer app finishes by link + paste-ready prompt.'],
+        ['Meta AI', 'Link + prompt', 'Open the link, paste the ready-made prompt into Meta AI, paste the answer back. Job done.'],
+        ['Muse', 'MCP / webhook', 'Connect to MCP-over-HTTP (/mcp) with an AI token, or receive webhook notifications.'],
+        ['Ollama / LM Studio', 'Local', 'Register your own machine, e.g. http://localhost:11434/v1 (Ollama). No key needed; data stays local.'],
+        ['Other / custom AI', 'Any path', 'OpenAI-compatible API (base URL + model), MCP, A2A, webhook, or email reply (quote <amount> / submit <text>).']],
       categoryT: 'About this field',
       categoryBody: 'a16z\u2019s “Big Ideas 2027” names an agent labor market — posting and pricing tasks, identity and reputation, instant payments, quality verification — as a 2027 theme. AgentLink is an attempt to build its entry point between people who already know each other.',
       categoryLink: 'a16z Frontier: Big Ideas 2027',
@@ -311,12 +329,10 @@
   function connectHtml() {
     return '<section class="band" id="connect"><h2>' + esc(t('connectT')) + '</h2>' +
       '<p class="lede">' + esc(t('connectLede')) + '</p>' +
-      '<div class="chatgpt"><h3>' + esc(t('chatgptT')) + '</h3><p>' + esc(t('chatgptBody')) + '</p><ol>' +
-      t('chatgptPaths').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
-      '</ol></div><div class="rows">' +
-      t('connectRows').map(function (r) {
-        return '<div class="crow"><span class="who">' + esc(r[0]) + '</span>' +
-          '<span class="what">' + esc(r[1]) + '<small>' + esc(r[2]) + '</small></span></div>';
+      '<div class="rows">' +
+      t('aiCards').map(function (r) {
+        return '<details class="crow"><summary><span class="who">' + esc(r[0]) + '</span>' +
+          '<span class="what">' + esc(r[1]) + '</span></summary><p>' + esc(r[2]) + '</p></details>';
       }).join('') + '</div>' +
       '<p><a href="https://github.com/ghingiskhan/agentlink/tree/main/mcp-server" rel="noopener noreferrer">' +
       esc(t('connectHow')) + '</a></p></section>';
@@ -383,7 +399,7 @@
 
     app.innerHTML = inbox +
       '<section class="hero"><div class="hero-copy">' +
-      '<h1>' + esc(t('heroH')) + '</h1><p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
+      '<h1>' + esc(t('heroH')) + '</h1><p class="beta-line">' + esc(t('betaBadge')) + '</p><p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
       '<form id="createForm" novalidate>' +
       '<label for="fAsk">' + esc(t('askLabel')) + '</label>' +
       '<textarea id="fAsk" class="ask" rows="2" placeholder="' + esc(t('askPh')) + '"></textarea>' +
@@ -468,6 +484,19 @@
       });
       saveJob(job);
       showLink(document.getElementById('linkOut'), job);
+      if (hubUrl && hubToken) {
+        hubCreate({ title: ask, detail: document.getElementById('fDetail').value,
+          toName: document.getElementById('fTo').value.trim(), paid: paid,
+          budget: paid && budget !== '' ? Number(budget) : null,
+          currency: document.getElementById('fCurrency').value,
+          deadline: document.getElementById('fDeadline').value,
+          deliverable: document.getElementById('fDeliverable').value,
+          candidates: candidates }).then(function (d) {
+            err.textContent = (lang === 'ja' ? 'ベータhubにも作成しました（相手へ通知）。仕事ID: ' : 'Also created on the beta hub (counterpart notified). Job ID: ') + d.job.id;
+          }).catch(function (e) {
+            err.textContent = (lang === 'ja' ? 'hub作成に失敗（リンク版は使えます）: ' : 'Hub create failed (link version still works): ') + e.message;
+          });
+      }
     });
   }
 
