@@ -120,4 +120,13 @@ const legacy = C.decodeJob(C.encodeJob({ v: 1, id: 'jlegacy', status: 'invited',
 assert.strictEqual(legacy.from.ai, 'None', 'legacy payload preserved for display-layer filtering');
 assert.strictEqual(C.createJob({ title: 'w' }).from.ai, '', 'unset AI stored as empty, not a label');
 
+// 15. Activity times render in local time with a timezone label, never bare UTC.
+const tokyo = C.formatEventTime('2027-01-01T00:00:00.000Z', 'ja-JP', 'Asia/Tokyo');
+assert.ok(tokyo.includes('9:00'), 'UTC midnight is 09:00 in Tokyo, got: ' + tokyo);
+assert.ok(/JST|GMT\+9/.test(tokyo), 'timezone label shown, got: ' + tokyo);
+const dubai = C.formatEventTime('2027-01-01T00:00:00.000Z', 'en-US', 'Asia/Dubai');
+assert.ok(dubai.includes('04:00'), 'UTC midnight is 04:00 in Dubai, got: ' + dubai);
+assert.ok(/GST|GMT\+4/.test(dubai), 'timezone label shown, got: ' + dubai);
+assert.strictEqual(C.formatEventTime('not-a-date', 'en-US'), '', 'invalid time renders empty');
+
 console.log('flow-test v2 additions: all assertions passed');
