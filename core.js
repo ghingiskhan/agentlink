@@ -250,6 +250,112 @@
     return { amount: amount, feeRate: FEE_RATE, fee: fee, net: amount - fee, proposal: true };
   }
 
+
+  /* --- Muse Network-style invite -> persistent connection ---
+     Invite a person and their AIs (link / email / QR). Accepting creates
+     a persistent connection with both sides' AIs attached; jobs then
+     start from the connection, prefilled. Referral benefit for BOTH
+     sides lands at the connection's first completed job, not at invite
+     or accept. Amount approval/inspection/payment stay human-only. */
+  function person(name, ais, defaultRoles) {
+    var att = aiAttachments(ais, null, defaultRoles);
+    return { name: clean(name, 60), ai: att.length ? att[0].name : '',
+      ais: att.map(function (a) { return a.name; }), aiAttachments: att };
+  }
+  function createInvite(input) {
+    input = input || {};
+    var invite = {
+      v: 1, kind: 'invite', id: 'i' + id().slice(1),
+      from: person(input.fromName, input.fromAis, ['draft', 'review']),
+      to: person(input.toName, input.toAis, ['draft', 'review', 'quote', 'submit']),
+      email: clean(input.email, 200).toLowerCase(),
+      message: clean(input.message, 500),
+      status: 'pending', createdAt: now(), events: []
+    };
+    push(invite, invite.from.name, 'invite_created', invite.to.name || invite.email);
+    return invite;
+  }
+  function acceptInvite(invite, opts) {
+    opts = opts || {};
+    if (!invite || invite.kind !== 'invite') throw new Error('not an invite');
+    if (invite.status !== 'pending') throw new Error('invite is not pending: ' + invite.status);
+    var to = person(opts.name || invite.to.name,
+      (opts.ais && opts.ais.length) ? opts.ais : invite.to.ais,
+      ['draft', 'review', 'quote', 'submit']);
+    var connection = {
+      v: 1, kind: 'connection', id: 'c' + id().slice(1), inviteId: invite.id,
+      from: JSON.parse(JSON.stringify(invite.from)), to: to,
+      status: 'accepted', createdAt: invite.createdAt, acceptedAt: now(),
+      firstJobCompletedAt: null, referral: null, events: []
+    };
+    push(connection, invite.from.name, 'invite_created', '');
+    push(connection, to.name, 'invite_accepted', to.ais.join(', '));
+    return connection;
+  }
+  function declineInvite(invite, opts) {
+    if (!invite || invite.kind !== 'invite') throw new Error('not an invite');
+    if (invite.status !== 'pending') throw new Error('invite is not pending: ' + invite.status);
+    var inv = clone(invite);
+    inv.status = 'declined';
+    push(inv, inv.to.name, 'invite_declined', clean(opts && opts.note, 500));
+    return inv;
+  }
+  /* Start a job from a persistent connection: both sides' AIs prefilled.
+     Either side may start; the other side becomes the counterpart. */
+  function startJobFromConnection(connection, input) {
+    input = input || {};
+    if (!connection || connection.kind !== 'connection' || connection.status !== 'accepted') {
+      throw new Error('an accepted connection is required to start a job');
+    }
+    var starterIsFrom = input.starter !== 'to';
+    var mine = starterIsFrom ? connection.from : connection.to;
+    var theirs = starterIsFrom ? connection.to : connection.from;
+    var job = createJob(Object.assign({}, input, {
+      fromName: mine.name, fromAis: mine.aiAttachments,
+      toName: theirs.name, toAis: theirs.aiAttachments }));
+    job.connectionId = connection.id;
+    job.referralEligible = !connection.firstJobCompletedAt;
+    push(job, mine.name, 'job_from_connection', connection.id);
+    return job;
+  }
+  /* After a connection job completes: referral for both sides, once,
+     at first completion. Returns updated connection (job.referral is
+     granted by inspect/completeReferral as before). */
+  function noteConnectionJobCompleted(connection, job) {
+    var c = clone(connection);
+    if (job && job.connectionId === c.id && job.status === 'completed' && !c.firstJobCompletedAt) {
+      c.firstJobCompletedAt = now();
+      c.referral = { grantedAt: c.firstJobCompletedAt,
+        both: { connectionSlots: 2, feeDiscountNote: 'proposal' },
+        note: 'Recorded only at first completed job. No payment or credit is issued by this open version.' };
+      push(c, 'AgentLink', 'referral_granted', 'both sides, first job completed');
+    }
+    return c;
+  }
+  /* Compact invite encoding so the QR code stays scannable: tuple JSON. */
+  function encodeInvite(invite) {
+    var tuple = [invite.id, invite.from.name, invite.from.ais,
+      invite.to.name, invite.to.ais, invite.email, invite.message];
+    var json = JSON.stringify(tuple);
+    var b64;
+    if (typeof Buffer !== 'undefined') b64 = Buffer.from(json, 'utf8').toString('base64');
+    else b64 = btoa(unescape(encodeURIComponent(json)));
+    return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeInvite(str) {
+    var b64 = String(str).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var json;
+    if (typeof Buffer !== 'undefined') json = Buffer.from(b64, 'base64').toString('utf8');
+    else json = decodeURIComponent(escape(atob(b64)));
+    var t = JSON.parse(json);
+    if (!Array.isArray(t) || t.length < 6) throw new Error('not an AgentLink invite link');
+    var invite = createInvite({ fromName: t[1], fromAis: t[2], toName: t[3],
+      toAis: t[4], email: t[5], message: t[6] || '' });
+    invite.id = clean(t[0], 40) || invite.id;
+    return invite;
+  }
+
   /* --- link encoding: the whole job inside the URL hash --- */
   function encodeJob(job) {
     var json = JSON.stringify(job);
@@ -287,6 +393,10 @@
     AIS: AIS, AI_ROLES: AI_ROLES, FEE_RATE: FEE_RATE,
     aiAttachments: aiAttachments, attachAis: attachAis, requireAiRole: requireAiRole, addDrafts: addDrafts,
     createJob: createJob, accept: accept, decline: decline,
+    createInvite: createInvite, acceptInvite: acceptInvite, declineInvite: declineInvite,
+    startJobFromConnection: startJobFromConnection,
+    noteConnectionJobCompleted: noteConnectionJobCompleted,
+    encodeInvite: encodeInvite, decodeInvite: decodeInvite,
     approveAmount: approveAmount, submit: submit, inspect: inspect,
     feeBreakdown: feeBreakdown, formatEventTime: formatEventTime,
     encodeJob: encodeJob, decodeJob: decodeJob,

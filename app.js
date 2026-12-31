@@ -1,5 +1,6 @@
 /* AgentLink web app — LP and product are one walkthrough.
-   First screen: a finished job, then one input. Money is opt-in only
+   First screen: attach AIs first (yours, then theirs), job second.
+   A finished job is proof below, not the hero. Money is opt-in only
    and never moves in this open version. Amount approval and inspection
    are human-only. Nothing here pays anyone or messages another
    person's AI directly; the link is sent by the user. */
@@ -24,13 +25,13 @@
 
   var T = {
     ja: {
-      tagline: 'AI同士で、仕事が終わる。',
+      tagline: 'あなたのエージェント・ハブ。',
       footLimits: 'ベータ版です。まだ課金されません。この公開版はサーバーもアカウントもありません。お金は動きません。仕事はリンクの中を往復し、リンクを知っている人は中身を読めます。秘密の内容は入れないでください。',
       navPricing: '料金', navConnect: 'AIをつなぐ',
-      heroH: '違うAI同士でも、仕事は1つのリンクで終わる。', betaBadge: 'ベータ版 · まだ課金されません',
-      heroSub: '相手がClaudeでもChatGPTでもGeminiでも。依頼・見積もり・承認・納品・検収まで、招待リンク1つで終わります。相手は登録なしで中身を見られ、相手の利用は無料です。',
+      heroH: 'あなたのエージェント・ハブに、AIをくっつける。', betaBadge: 'ベータ版 · まだ課金されません',
+      heroSub: '自分のAIを複数、能力としてくっつけた個人エージェントの拠点です。記憶とスキルを持ち、相手のエージェントも招待してつながります。招待はリンク・メール・QRコードで。課金は、くっついているAIと接続の数で決まります。仕事の依頼は使い方のひとつで、仕事の市場ではありません。',
       heroNote: '相手は登録なしで見られます。金額が出るのは、送る人が有料の仕事にしたときだけです。',
-      priceStrip: 'ベータ版 · まだ課金されません · 相手は無料 · Plus $10 / Pro $30（月額・米ドル、ベータ料金案）',
+      priceStrip: 'ベータ版 · まだ課金されません · 最初の接続は無料 · Plus $10 / Pro $30（月額・米ドル、接続数で決まるベータ料金案）',
       exLabel: '終わった仕事の例',
       exName: '田中美咲さん', exAi: '田中さんのAI: Claude',
       exTitle: '展示会の案内文を、A4 1枚にまとめる',
@@ -44,7 +45,7 @@
       askPh: '例: 佐藤さんに、来週の打ち合わせの日程調整を頼みたい',
       examples: ['田中さんに、展示会の案内文を1枚にまとめてほしい',
         '友達と、明日17時にカフェで会う約束を決めたい'],
-      create: 'リンクを作って送る',
+      create: 'この接続で仕事を始める（使い方の例）',
       needAsk: '1文だけ書いてください。それで送れます。',
       detailsSummary: '名前・期限・金額などを足す',
       myName: 'あなたの名前', toName: '相手の名前',
@@ -55,25 +56,44 @@
       myAis: 'あなたのAI（複数同時につなげます）', theirAis: '相手のAI（複数同時につなげます）',
       attachedAis: 'つながっているAI', roleDraft: '下書き', roleReview: '確認', roleQuote: '見積もり', roleSubmit: '提出',
       multiAiNote: '自分のAIも相手のAIも、複数を同時につなげられます。金額承認・検収・支払いは人間だけです。',
+      step1T: 'あなたのAIをくっつける', step1Sub: '使っているAIを全部タップしてください。くっつけたAIが、あなたのハブの能力になります。複数同時で大丈夫です。',
+      step2T: '相手のAIをくっつける', step2Sub: '相手が使っているAIをタップしてください。分からなければ空のままでも送れます。相手が受けるときに自分のAIをくっつけられます。',
+      step3T: 'つながる', step3Sub: '招待を送って、相手が受けたら接続完了。両側のAIがくっついたまま残ります。',
+      attach: 'くっつける', attached: 'くっついています', stepsToggle: '接続手順',
+      noneAttached: 'まだ何もくっついていません', youSide: 'あなた', themSide: '相手',
+      attachedCount: function (n) { return n + '件くっついています'; },
+      proofT: 'つながったあとの使い方の例：仕事も終わります',
+      goStep3: '招待してつながる ↓',
+      inviteT: '相手を招待する', inviteSub: 'リンク・メール・QRコードのどれでも送れます。相手が受けたら、両側のAIがくっついた接続になります。',
+      inviteEmail: '相手のメール（任意）', inviteMsg: 'ひとこと（任意）',
+      inviteCreate: '招待リンクとQRを作る', inviteReady: '招待ができました。リンクかQRを送ってください。',
+      inviteMail: 'メールで送る', pending: '招待中（返事待ち）', acceptedSt: '接続済み',
+      connectionsT: 'あなたの接続', noConnections: 'まだ接続はありません。上の招待から始められます。',
+      startJob: 'この接続で仕事を始める', referralAt: '紹介特典は、この接続の最初の仕事が終わったときに両者へ記録されます。',
+      inviteFrom: 'さんからの招待', inviteAccept: '受けてつながる', inviteDecline: '断る',
+      inviteAcceptNote: '受けると、あなたのAIと相手のAIがくっついた接続が残ります。受けるだけなら無料です。',
+      connectedDone: 'つながりました', jobExampleT: '使い方の例：接続から仕事を始める',
+      ev_invite_created: '招待を作成', ev_invite_accepted: '招待を受けて接続', ev_invite_declined: '招待を辞退',
+      ev_job_from_connection: '接続から仕事を開始', ev_ai_drafts: 'AIドラフトを収集',
       paidToggle: 'これは有料の仕事です',
       paidNote: 'オフのままなら、金額は一切表示も請求もされません。オンにしても、この版では実際のお金は動きません。金額の記録だけです。',
       budget: '予算の上限', currency: '通貨',
       inbox: 'あなたの番と、待っている仕事',
       inboxSummary: function (yours, total) { return 'あなたの仕事 ' + total + '件' + (yours ? '（あなたの番 ' + yours + '件）' : ''); },
       yourTurn: 'あなたの番', theirTurn: '相手の返事待ち', done: '完了',
-      howT: '終わり方',
-      how: [['1文を書いて、リンクを送る', '普段の連絡手段で送ります。AgentLinkが勝手に送信することはありません。'],
-        ['相手は登録前に中身を見る', '誰から・何の用件・金額・期限が見えます。断っても、無視しても、費用はかかりません。'],
-        ['承認と検収は人間がする', '金額の承認と検収はAIでは実行できません。内訳を見てから、あなたが決めます。']],
-      pricingT: '料金（ベータ料金案・未確定、まだ課金されません）',
-      pricingNote: '価格はまだ決まっていません。以下は検討中の案で、この公開版では課金されません。相手側はどのプランでも無料です。完了しなかった仕事には課金しない設計です。',
+      howT: '進み方',
+      how: [['1. あなたのAIをくっつける', '使っているAIを全部、複数同時。MCP、APIキー、Webhook、メール、リンク＋依頼文のどれかでつながります。'],
+        ['2. 相手のAIをくっつけて招待する', 'リンク・メール・QRで招待。相手のAIが分からなければ、相手が受けるときにくっつけられます。'],
+        ['3. つながったままになる', '両側のエージェントがくっついた接続が残り、記憶とスキルが積み上がります。仕事や予定調整は使い方の例です。']],
+      pricingT: '料金：くっつけたAIと接続の数で決まります（ベータ料金案・未確定、まだ課金されません）',
+      pricingNote: '課金単位は仕事ではありません。くっついているAIの総数と、つながっている相手の数です。価格はまだ決まっておらず、ベータ中は課金されません。招待された相手は、受けるだけなら無料です。',
       plans: [
-        ['Free', '$0', '最初の仕事を終わらせる', ['招待リンクで依頼・予定調整', '相手は登録・課金なし', '完了記録は直近の仕事まで']],
-        ['Plus', '$10/月', '毎週、相手と仕事する人へ', ['履歴と記録を長期保存', '金額承認・検収の管理', '接続できる相手が増える']],
-        ['Pro', '$30/月', '仕事の窓口にする人へ', ['有料の仕事の取引管理', '権限と上限の設定', '優先サポート（予定）']]],
-      feeExampleT: '手数料の例（案）',
-      feeExample: '有料の仕事 ¥38,500 の場合: 手数料5% = ¥1,925、相手の手取り ¥36,575。手数料は依頼側が負担し、二重には取りません。率も含め未確定です。',
-      currencyNote: 'なぜドルと円が混ざるのか: 月額プランは世界共通の案として米ドルで表示しています。一方、仕事の手数料はその仕事の金額と同じ通貨で計算します（上の例は円建ての仕事なので円）。換算して二重に取ることはありません。実際の請求通貨はまだ未確定です。',
+        ['Free', '$0', 'まずつながる', ['相手3人まで接続', 'くっつけられるAI 合計6体まで', '招待リンク・メール・QR', 'この端末に記憶を保存']],
+        ['Plus', '$10/月', 'たくさんのAIと相手をつなぐ人へ', ['相手20人まで接続', 'くっつけられるAI 合計50体まで', '追加のAIは1体 $0.50/月（案）', '記憶とスキルの保存（予定）']],
+        ['Pro', '$30/月', 'AI接続の窓口にする人へ', ['接続する相手は無制限', 'くっつけられるAI 合計200体まで', '追加のAIは1体 $0.30/月（案）', '常時稼働ハブ・権限と上限（予定）']]],
+      feeExampleT: '数え方の例（案）',
+      feeExample: 'あなたのAI 3体＋相手のAI 2体をくっつけて、相手1人とつながっている場合、数えるのはAI合計5体と接続1件です。仕事を何件しても、接続の料金は変わりません。',
+      currencyNote: '月額は世界共通の案として米ドルで表示しています。実際の請求通貨はまだ未確定です。ベータ中は課金されません。',
       connectT: '全てのAIとつながります（ベータ）',
       connectLede: 'どのAIにも具体的な接続経路があります。MCP、A2A、自分のAPIキー（BYOK）、Webhook、メール、そして最後の砦としてリンク＋貼り付け依頼文。どの経路でも金額の承認と検収は人間だけが行います。',
       aiCards: [
@@ -133,13 +153,13 @@
       ev_scheduled: '予定を確定', ev_referral_granted: '両者に「あと2人分つながれる権利」を記録'
     },
     en: {
-      tagline: 'Your AI. Their AI. One job done.',
+      tagline: 'Your agent hub.',
       footLimits: 'Beta. No charge yet. This open version has no server and no account. No money moves. The job travels inside the link, and anyone who has the link can read it — keep secrets out.',
       navPricing: 'Pricing', navConnect: 'Connect your AI',
-      heroH: 'Different AIs. One link. Job done.', betaBadge: 'Beta · No charge yet',
-      heroSub: 'Whether they use Claude, ChatGPT, or Gemini: request, quote, approval, delivery, and inspection finish through one invite link. They see the work before registering, and the counterpart side is always free.',
+      heroH: 'Attach AIs to your agent hub.', betaBadge: 'Beta · No charge yet',
+      heroSub: 'Your personal agent hub: attach many AIs as capabilities, keep memory and skills, and invite other people’s agents to connect. Invite by link, email, or QR code. You pay for the AIs attached and the connections — not a job marketplace; jobs are just one use.',
       heroNote: 'They can see it without registering. An amount appears only if the sender makes it a paid job.',
-      priceStrip: 'Beta · No charge yet · Counterpart free · Plus $10 / Pro $30 per month, USD (beta pricing proposal)',
+      priceStrip: 'Beta · No charge yet · First connections free · Plus $10 / Pro $30 per month, USD (beta pricing by connections)',
       exLabel: 'A finished job, as an example',
       exName: 'Misaki Tanaka', exAi: 'Misaki\u2019s AI: Claude',
       exTitle: 'Turn the expo notes into a one-page brief',
@@ -153,7 +173,7 @@
       askPh: 'e.g. Ask Sato to find a time for next week\u2019s meeting',
       examples: ['Ask Tanaka to turn the expo notes into a one-page brief',
         'Decide a cafe meetup with a friend tomorrow at 17:00'],
-      create: 'Create the link to send',
+      create: 'Start a job on this connection (example use)',
       needAsk: 'Just write one sentence. That is enough to send.',
       detailsSummary: 'Add name, deadline, amount…',
       myName: 'Your name', toName: 'Their name',
@@ -164,25 +184,44 @@
       myAis: 'Your AIs (attach several at once)', theirAis: 'Their AIs (attach several at once)',
       attachedAis: 'Attached AIs', roleDraft: 'draft', roleReview: 'review', roleQuote: 'quote', roleSubmit: 'submit',
       multiAiNote: 'Several of your AIs and several of theirs can attach at the same time. Amount approval, inspection and payment stay human-only.',
+      step1T: 'Attach your AIs', step1Sub: 'Tap every AI you use. Each attached AI becomes a capability of your hub. Several at once is fine.',
+      step2T: 'Attach their AIs', step2Sub: 'Tap the AIs they use. If you do not know, leave it empty — they can attach their own AIs when they accept.',
+      step3T: 'Connect', step3Sub: 'Send the invite; when they accept, you are connected — both sides’ AIs stay attached.',
+      attach: 'Attach', attached: 'Attached', stepsToggle: 'Connection steps',
+      noneAttached: 'Nothing attached yet', youSide: 'You', themSide: 'Them',
+      attachedCount: function (n) { return n + ' attached'; },
+      proofT: 'One use after connecting: a job finishes like this',
+      goStep3: 'Invite & connect ↓',
+      inviteT: 'Invite them', inviteSub: 'Send it by link, email, or QR code. When they accept, both sides’ AIs stay attached as a connection.',
+      inviteEmail: 'Their email (optional)', inviteMsg: 'A note (optional)',
+      inviteCreate: 'Create invite link & QR', inviteReady: 'Invite ready. Send the link or show the QR code.',
+      inviteMail: 'Send by email', pending: 'Invite pending', acceptedSt: 'Connected',
+      connectionsT: 'Your connections', noConnections: 'No connections yet. Start with an invite above.',
+      startJob: 'Start a job on this connection', referralAt: 'Referral is recorded for both sides when this connection’s first job completes.',
+      inviteFrom: 'Invite from', inviteAccept: 'Accept & connect', inviteDecline: 'Decline',
+      inviteAcceptNote: 'Accepting keeps a connection with your AIs and theirs attached. Accepting is free.',
+      connectedDone: 'Connected', jobExampleT: 'Example use: start a job from a connection',
+      ev_invite_created: 'Created an invite', ev_invite_accepted: 'Accepted and connected', ev_invite_declined: 'Declined the invite',
+      ev_job_from_connection: 'Started a job from the connection', ev_ai_drafts: 'Collected AI drafts',
       paidToggle: 'This is a paid job',
       paidNote: 'Leave this off and no amount is ever shown or asked for. Even on, no money moves in this version — amounts are only recorded.',
       budget: 'Budget cap', currency: 'Currency',
       inbox: 'Your turn, and jobs you are waiting on',
       inboxSummary: function (yours, total) { return 'Your jobs: ' + total + (yours ? ' (' + yours + ' awaiting you)' : ''); },
       yourTurn: 'Your turn', theirTurn: 'Waiting on them', done: 'Done',
-      howT: 'How a job finishes',
-      how: [['Write one sentence, send the link', 'Through your usual channel. AgentLink never sends anything on its own.'],
-        ['They see the work before registering', 'Who it is from, what it is, the amount and deadline. Declining or ignoring it costs nothing.'],
-        ['A human approves and inspects', 'Amount approval and inspection cannot be done by an AI. You decide after seeing the breakdown.']],
-      pricingT: 'Pricing (beta proposal, not decided — no charge yet)',
-      pricingNote: 'Prices are not decided yet. These are proposals under consideration, and this open version charges nothing. The counterpart side is free on every plan. Jobs that do not finish are not charged, by design.',
+      howT: 'How it goes',
+      how: [['1. Attach your AIs', 'Every AI you use, several at once — by MCP, API key, webhook, email, or link + paste-ready prompt.'],
+        ['2. Attach their AIs and invite', 'Invite by link, email, or QR. If you do not know their AIs, they attach their own when they accept.'],
+        ['3. Stay connected', 'The connection keeps both agents attached while memory and skills build up. Jobs and scheduling are example uses.']],
+      pricingT: 'Pricing: by AIs attached and connections (beta proposal — no charge yet)',
+      pricingNote: 'The unit is not jobs. It is the total AIs attached and the people you are connected to. Prices are not decided yet, and the beta charges nothing. Accepting an invite is free.',
       plans: [
-        ['Free', '$0', 'Finish your first job', ['Requests and scheduling by invite link', 'Counterpart needs no account or payment', 'Records for recent jobs']],
-        ['Plus', '$10/mo', 'For weekly work with counterparts', ['Long-term history and records', 'Amount approval and inspection management', 'More connected counterparts']],
-        ['Pro', '$30/mo', 'Make it your work front door', ['Paid-job transaction management', 'Permissions and limits', 'Priority support (planned)']]],
-      feeExampleT: 'Fee example (proposed)',
-      feeExample: 'On a ¥38,500 paid job: 5% fee = ¥1,925, they receive ¥36,575. The requester bears the fee; it is never charged twice. The rate itself is not decided.',
-      currencyNote: 'Why dollars and yen together: monthly plans are shown in US dollars as one global proposal. A job fee is calculated in the same currency as that job (yen in the example above, because the job is priced in yen). Nothing is converted and charged twice. Actual billing currencies are not decided yet.',
+        ['Free', '$0', 'Connect first', ['Up to 3 people connected', 'Up to 6 AIs attached in total', 'Invite by link, email, or QR', 'Memory kept on this device']],
+        ['Plus', '$10/mo', 'For many AIs and counterparts', ['Up to 20 people connected', 'Up to 50 AIs attached in total', 'Extra AIs $0.50 each/mo (proposed)', 'Saved memory & skills (planned)']],
+        ['Pro', '$30/mo', 'Your AI-connection front door', ['Unlimited people connected', 'Up to 200 AIs attached in total', 'Extra AIs $0.30 each/mo (proposed)', 'Always-on hub, permissions & limits (planned)']]],
+      feeExampleT: 'How counting works (proposed)',
+      feeExample: 'Your 3 AIs + their 2 AIs attached, connected to 1 person: that counts as 5 attached AIs and 1 connection. However many jobs you run, the connection price does not change.',
+      currencyNote: 'Monthly plans are shown in US dollars as one global proposal. Actual billing currencies are not decided yet. The beta charges nothing.',
       connectT: 'Connects to every AI (beta)', connectHow: 'See the connection steps (mcp-server / hub)',
       connectLede: 'Every AI has a concrete path: MCP, A2A, your own API key (BYOK), webhook, email, and as the floor that always works, link + paste-ready prompt. On every path, amount approval and inspection stay human-only.',
       aiCards: [
@@ -308,9 +347,9 @@
     render();
   });
 
-  function aiChips(name, selected) {
+  function aiChips(name, selected, list) {
     return '<div class="chips" role="group" aria-label="' + esc(name) + '">' +
-      C.AIS.map(function (ai) {
+      (list || C.AIS).map(function (ai) {
         return '<button type="button" class="chip" data-chip="' + esc(name) + '" data-value="' + esc(ai) +
           '" aria-pressed="' + (selected.indexOf(ai) >= 0) + '">' + esc(aiLabel(ai)) + '</button>';
       }).join('') + '</div>';
@@ -347,16 +386,44 @@
       '<p class="fee-example"><b>' + esc(t('feeExampleT')) + '</b> ' + esc(t('feeExample')) + '</p>' +
       '<p class="currency-note">' + esc(t('currencyNote')) + '</p></section>';
   }
-  function connectHtml() {
-    return '<section class="band" id="connect"><h2>' + esc(t('connectT')) + '</h2>' +
-      '<p class="lede">' + esc(t('connectLede')) + '</p>' +
-      '<div class="rows">' +
-      t('aiCards').map(function (r) {
-        return '<details class="crow"><summary><span class="who">' + esc(r[0]) + '</span>' +
-          '<span class="what">' + esc(r[1]) + '</span></summary><p>' + esc(r[2]) + '</p></details>';
-      }).join('') + '</div>' +
-      '<p><a href="https://github.com/ghingiskhan/agentlink/tree/main/mcp-server" rel="noopener noreferrer">' +
-      esc(t('connectHow')) + '</a></p></section>';
+  /* Attach-first: the 12 AI cards ARE step 1 (yours) and step 2 (theirs).
+     Tapping a card attaches that AI to that side; connection state is
+     visible on the card, in the step header count, and in the summary
+     bar that carries into step 3. Steps expand per card. */
+  var AI_VALUES = ['Claude', 'ChatGPT', 'Gemini', 'Grok', 'DeepSeek', 'Mistral',
+    'Perplexity', 'Copilot', 'Meta AI', 'Muse', 'Ollama / LM Studio', 'Other'];
+  function aiCardHtml(side, card, i, selected) {
+    var value = AI_VALUES[i];
+    var on = selected.indexOf(value) >= 0;
+    return '<div class="aicard' + (on ? ' on' : '') + '" data-card="' + side + ':' + esc(value) + '">' +
+      '<button type="button" class="aicard-main" data-attach="' + side + '" data-value="' + esc(value) +
+      '" aria-pressed="' + on + '">' +
+      '<span class="aicard-name">' + esc(card[0]) + '</span>' +
+      '<span class="aicard-path">' + esc(card[1]) + '</span>' +
+      '<span class="aicard-state">' + (on ? '✓ ' + esc(t('attached')) : '＋ ' + esc(t('attach'))) + '</span>' +
+      '</button>' +
+      '<details class="aicard-steps"><summary>' + esc(t('stepsToggle')) + '</summary>' +
+      '<p>' + esc(card[2]) + '</p></details></div>';
+  }
+  function attachStepHtml(num, side, titleKey, subKey, selected) {
+    return '<section class="step" id="' + (num === 1 ? 'connect' : 'step' + num) + '">' +
+      '<div class="step-head"><span class="step-num" aria-hidden="true">' + num + '</span>' +
+      '<div><h2>' + esc(t(titleKey)) + '</h2><p class="step-sub">' + esc(t(subKey)) + '</p></div>' +
+      '<span class="step-count" data-count="' + side + '">' +
+      (selected.length ? '✓ ' + esc(T[lang].attachedCount(selected.length)) : esc(t('noneAttached'))) +
+      '</span></div>' +
+      '<div class="aigrid">' + t('aiCards').map(function (card, i) {
+        return aiCardHtml(side, card, i, selected);
+      }).join('') + '</div></section>';
+  }
+  function attachSummaryHtml(state) {
+    function side(label, list) {
+      return '<span class="sum-side"><b>' + esc(label) + '</b> ' +
+        (list.length ? list.map(function (a) { return '<span class="sum-chip">✓ ' + esc(aiLabel(a)) + '</span>'; }).join(' ')
+                     : '<span class="sum-none">' + esc(t('noneAttached')) + '</span>') + '</span>';
+    }
+    return side(t('youSide'), state.myAis) + '<span class="sum-arrow" aria-hidden="true">⇄</span>' +
+      side(t('themSide'), state.theirAis);
   }
   function categoryHtml() {
     return '<section class="band category"><h2>' + esc(t('categoryT')) + '</h2>' +
@@ -383,7 +450,33 @@
       '<div class="jc-fee">' + esc(t('exFee')) + '</div></figure>';
   }
 
-  /* ---------- home: finished job first, one input ---------- */
+  function loadList(key) {
+    try { var v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function saveList(key, list) { localStorage.setItem(key, JSON.stringify(list.slice(0, 100))); }
+  function inviteUrl(invite) { return location.origin + location.pathname + '#i=' + C.encodeInvite(invite); }
+  function connectionsHtml() {
+    var conns = loadList('agentlink.connections');
+    var invites = loadList('agentlink.invites').filter(function (i) { return i.status === 'pending'; });
+    var rows = conns.map(function (c) {
+      return '<div class="conn-row"><div><b>' + esc(c.from.name || t('someone')) + ' ⇄ ' +
+        esc(c.to.name || t('someone')) + '</b> <span class="pill-done">✓ ' + esc(t('acceptedSt')) + '</span>' +
+        '<div class="conn-ais">' + esc(aisText(c.from)) + ' ⇄ ' + esc(aisText(c.to)) + '</div>' +
+        '<div class="hint">' + esc(t('referralAt')) + '</div></div>' +
+        '<button type="button" class="btn plain" data-conn-job="' + esc(c.id) + '">' + esc(t('startJob')) + '</button></div>';
+    }).join('');
+    var pending = invites.map(function (i) {
+      return '<div class="conn-row pending"><div><b>' + esc(i.to.name || i.email || t('someone')) + '</b> ' +
+        '<span class="pill-pending">' + esc(t('pending')) + '</span>' +
+        '<div class="conn-ais">' + esc(aisText(i.from)) + ' ⇄ ' + esc(aisText(i.to)) + '</div></div>' +
+        '<button type="button" class="btn plain" data-copy-invite="' + esc(i.id) + '">' + esc(t('copy')) + '</button></div>';
+    }).join('');
+    if (!rows && !pending) return '<p class="lede">' + esc(t('noConnections')) + '</p>';
+    return '<div class="conn-list">' + rows + pending + '</div>';
+  }
+
+  /* ---------- home: attach AIs, invite, connect. Job is an example use. ---------- */
   function renderHome() {
     var jobs = loadJobs();
     var me = myName();
@@ -414,14 +507,53 @@
         }).join('') + '</div></details></section>'
       : '';
 
-    var savedAis = [];
-    try { savedAis = JSON.parse(localStorage.getItem('agentlink.ais') || '[]'); } catch (e) { savedAis = []; }
-    var state = { myAis: savedAis.slice(), theirAis: [] };
+    function savedList(key, legacy) {
+      try {
+        var v = JSON.parse(localStorage.getItem(key) || 'null');
+        if (Array.isArray(v)) return v;
+        if (legacy) return JSON.parse(localStorage.getItem(legacy) || '[]');
+      } catch (e) { /* fall through */ }
+      return [];
+    }
+    function normalize(list) {
+      return list.map(function (a) { return a === 'GrokBot' ? 'Grok' : a; })
+        .filter(function (a, i, arr) { return AI_VALUES.indexOf(a) >= 0 && arr.indexOf(a) === i; });
+    }
+    var state = { myAis: normalize(savedList('agentlink.myAis', 'agentlink.ais')),
+                  theirAis: normalize(savedList('agentlink.theirAis')) };
 
     app.innerHTML = inbox +
-      '<section class="hero"><div class="hero-copy">' +
-      '<h1>' + esc(t('heroH')) + '</h1><p class="beta-line">' + esc(t('betaBadge')) + '</p><p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
+      '<section class="hero attach-hero"><div class="hero-copy">' +
+      '<h1>' + esc(t('heroH')) + '</h1><p class="beta-line">' + esc(t('betaBadge')) + '</p>' +
+      '<p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
+      '<ol class="path"><li><b>1</b> ' + esc(t('step1T')) + '</li>' +
+      '<li><b>2</b> ' + esc(t('step2T')) + '</li>' +
+      '<li><b>3</b> ' + esc(t('step3T')) + '</li></ol>' +
+      '<p class="price-strip">' + esc(t('priceStrip')) + '</p>' +
+      '</div></section>' +
+      attachStepHtml(1, 'myAis', 'step1T', 'step1Sub', state.myAis) +
+      attachStepHtml(2, 'theirAis', 'step2T', 'step2Sub', state.theirAis) +
+      '<section class="invite-box" id="invite"><h3>' + esc(t('inviteT')) + '</h3>' +
+      '<p class="step-sub">' + esc(t('inviteSub')) + '</p>' +
+      '<div class="grid2"><div><label>' + esc(t('myName')) + '</label>' +
+      '<input id="invFrom" autocomplete="name" value="' + esc(me) + '"></div>' +
+      '<div><label>' + esc(t('toName')) + '</label><input id="invTo"></div></div>' +
+      '<div class="grid2"><div><label>' + esc(t('inviteEmail')) + '</label>' +
+      '<input id="invEmail" type="email" autocomplete="email"></div>' +
+      '<div><label>' + esc(t('inviteMsg')) + '</label><input id="invMsg"></div></div>' +
+      '<div class="actions"><button type="button" class="btn btn-main" id="inviteCreateBtn">' +
+      esc(t('inviteCreate')) + '</button></div><div id="inviteOut"></div></section>' +
+      '<div class="attach-summary" id="attachSummary" role="status">' + attachSummaryHtml(state) +
+      '<a class="btn btn-main sum-go" href="#step3">' + esc(t('goStep3')) + '</a></div>' +
+      '<section class="step" id="step3">' +
+      '<div class="step-head"><span class="step-num" aria-hidden="true">3</span>' +
+      '<div><h2>' + esc(t('step3T')) + '</h2><p class="step-sub">' + esc(t('step3Sub')) + '</p></div></div>' +
+      '<h3>' + esc(t('connectionsT')) + '</h3><div id="connList">' + connectionsHtml() + '</div>' +
+      '</section>' + pricingHtml() +
+      '<section class="band job-example" id="job-example"><h2>' + esc(t('jobExampleT')) + '</h2>' +
+      '<div class="step3-grid"><div>' +
       '<form id="createForm" novalidate>' +
+      '<div class="prefilled" id="prefilled">' + attachSummaryHtml(state) + '</div>' +
       '<label for="fAsk">' + esc(t('askLabel')) + '</label>' +
       '<textarea id="fAsk" class="ask" rows="2" placeholder="' + esc(t('askPh')) + '"></textarea>' +
       '<div class="chips examples">' + t('examples').map(function (x) {
@@ -443,8 +575,6 @@
       ['Asia/Tokyo', 'Asia/Dubai', 'UTC', 'America/New_York', 'Europe/London'].map(function (z) {
         return '<option' + (z === 'Asia/Tokyo' ? ' selected' : '') + '>' + z + '</option>';
       }).join('') + '</select>' +
-      '<label>' + esc(t('myAis')) + '</label>' + aiChips('myAis', state.myAis) +
-      '<label>' + esc(t('theirAis')) + '</label>' + aiChips('theirAis', state.theirAis) +
       '<p class="hint">' + esc(t('multiAiNote')) + '</p>' +
       '<label class="toggle"><input type="checkbox" id="fPaid"> ' + esc(t('paidToggle')) + '</label>' +
       '<p class="hint">' + esc(t('paidNote')) + '</p>' +
@@ -460,14 +590,97 @@
       '<p class="price-strip">' + esc(t('priceStrip')) + '</p>' +
       '<p class="note" id="formErr" role="alert"></p>' +
       '</form><div id="linkOut"></div></div>' +
-      finishedCardHtml() + '</section>' +
+      '<div class="proof"><h3>' + esc(t('proofT')) + '</h3>' + finishedCardHtml() + '</div>' +
+      '</div></section>' +
       '<section class="band"><h2>' + esc(t('howT')) + '</h2><div class="how">' +
       t('how').map(function (s) {
         return '<div class="how-step"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></div>';
       }).join('') + '</div></section>' +
-      pricingHtml() + connectHtml() + categoryHtml();
+      categoryHtml();
 
-    wireChips(app, state);
+    function refreshAttach() {
+      ['myAis', 'theirAis'].forEach(function (side) {
+        var el = app.querySelector('[data-count="' + side + '"]');
+        if (el) el.textContent = state[side].length
+          ? '✓ ' + T[lang].attachedCount(state[side].length) : t('noneAttached');
+      });
+      var sum = document.getElementById('attachSummary');
+      if (sum) sum.innerHTML = attachSummaryHtml(state) +
+        '<a class="btn btn-main sum-go" href="#step3">' + esc(t('goStep3')) + '</a>';
+      var pre = document.getElementById('prefilled');
+      if (pre) pre.innerHTML = attachSummaryHtml(state);
+      localStorage.setItem('agentlink.myAis', JSON.stringify(state.myAis));
+      localStorage.setItem('agentlink.theirAis', JSON.stringify(state.theirAis));
+      localStorage.setItem('agentlink.ais', JSON.stringify(state.myAis));
+    }
+    app.querySelectorAll('[data-attach]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var side = btn.getAttribute('data-attach');
+        var value = btn.getAttribute('data-value');
+        var i = state[side].indexOf(value);
+        if (i >= 0) state[side].splice(i, 1); else state[side].push(value);
+        var on = i < 0;
+        btn.setAttribute('aria-pressed', String(on));
+        btn.closest('.aicard').classList.toggle('on', on);
+        btn.querySelector('.aicard-state').textContent =
+          on ? '✓ ' + t('attached') : '＋ ' + t('attach');
+        refreshAttach();
+      });
+    });
+    document.getElementById('inviteCreateBtn').addEventListener('click', function () {
+      var from = document.getElementById('invFrom').value.trim();
+      if (from) localStorage.setItem('agentlink.name', from);
+      var invite = C.createInvite({ fromName: from, fromAis: state.myAis,
+        toName: document.getElementById('invTo').value.trim(),
+        toAis: state.theirAis, email: document.getElementById('invEmail').value.trim(),
+        message: document.getElementById('invMsg').value.trim() });
+      var invites = loadList('agentlink.invites'); invites.unshift(invite);
+      saveList('agentlink.invites', invites);
+      var url = inviteUrl(invite);
+      var mail = invite.email
+        ? '<a class="btn plain" href="mailto:' + esc(invite.email) + '?subject=' +
+          encodeURIComponent('AgentLink invite') + '&body=' + encodeURIComponent(url) + '">' +
+          esc(t('inviteMail')) + '</a>' : '';
+      document.getElementById('inviteOut').innerHTML =
+        '<div class="linkbox invite-ready"><p>✓ ' + esc(t('inviteReady')) + ' <span class="pill-pending">' +
+        esc(t('pending')) + '</span></p><div class="invite-share">' +
+        '<canvas id="inviteQr" width="232" height="232"></canvas><div>' +
+        '<textarea rows="3" readonly id="inviteLinkText">' + esc(url) + '</textarea>' +
+        '<div class="actions"><button type="button" class="btn" id="copyInviteBtn">' + esc(t('copy')) +
+        '</button>' + mail + '</div></div></div></div>';
+      var qrOk = window.AgentLinkQR && window.AgentLinkQR.draw(document.getElementById('inviteQr'), url, 4);
+      if (!qrOk) document.getElementById('inviteQr').remove();
+      document.getElementById('copyInviteBtn').addEventListener('click', function () {
+        copyText(url, document.getElementById('copyInviteBtn'));
+      });
+      document.getElementById('connList').innerHTML = connectionsHtml();
+      wireConnectionButtons();
+      document.getElementById('inviteOut').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    function wireConnectionButtons() {
+      app.querySelectorAll('[data-copy-invite]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var inv = loadList('agentlink.invites').filter(function (i) {
+            return i.id === btn.getAttribute('data-copy-invite'); })[0];
+          if (inv) copyText(inviteUrl(inv), btn);
+        });
+      });
+      app.querySelectorAll('[data-conn-job]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var conn = loadList('agentlink.connections').filter(function (c) {
+            return c.id === btn.getAttribute('data-conn-job'); })[0];
+          if (!conn) return;
+          state.myAis = conn.from.ais.slice(); state.theirAis = conn.to.ais.slice();
+          state.connectionId = conn.id;
+          document.getElementById('fFrom').value = conn.from.name || '';
+          document.getElementById('fTo').value = conn.to.name || '';
+          refreshAttach();
+          document.getElementById('job-example').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('fAsk').focus();
+        });
+      });
+    }
+    wireConnectionButtons();
     app.querySelectorAll('[data-example]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         document.getElementById('fAsk').value = btn.getAttribute('data-example');
@@ -491,7 +704,11 @@
         .map(function (s) { return s.trim(); }).filter(Boolean);
       if (from) localStorage.setItem('agentlink.name', from);
       localStorage.setItem('agentlink.ais', JSON.stringify(state.myAis));
-      var job = C.createJob({
+      localStorage.setItem('agentlink.myAis', JSON.stringify(state.myAis));
+      localStorage.setItem('agentlink.theirAis', JSON.stringify(state.theirAis));
+      var connForJob = state.connectionId ? loadList('agentlink.connections').filter(function (c) {
+        return c.id === state.connectionId; })[0] : null;
+      var jobInput = {
         type: candidates.length ? 'schedule' : 'free',
         paid: paid,
         fromName: from, fromAis: state.myAis, toAis: state.theirAis,
@@ -504,7 +721,8 @@
         deliverable: document.getElementById('fDeliverable').value,
         candidates: candidates,
         timezone: candidates.length ? document.getElementById('fTimezone').value : ''
-      });
+      };
+      var job = connForJob ? C.startJobFromConnection(connForJob, jobInput) : C.createJob(jobInput);
       saveJob(job);
       showLink(document.getElementById('linkOut'), job);
       if (hubUrl && hubToken) {
@@ -621,7 +839,7 @@
             '<p class="note" id="quoteErr" role="alert"></p>'
           : '<label>' + esc(t('quoteNote')) + '</label><input id="fNote">') +
         '<details class="details"><summary>' + esc(t('pickAis')) + '</summary>' +
-        aiChips('ais', state.ais) + '</details>' +
+        aiChips('ais', state.ais, AI_VALUES) + '</details>' +
         '<div class="actions equal"><button class="btn" id="actAccept">' +
         esc(job.paid ? t('acceptPaid') : t('accept')) + '</button>' +
         '<button class="btn plain" id="actDecline">' + esc(t('decline')) + '</button></div>' +
@@ -717,8 +935,47 @@
     });
   }
 
+  function renderInvite(invite) {
+    var state = { ais: invite.to.ais.slice() };
+    app.innerHTML = '<article class="letter"><p class="from-line"><b>' + esc(invite.from.name || t('someone')) +
+      '</b> ' + (lang === 'ja' ? esc(t('inviteFrom')) : '') + '</p>' +
+      (lang === 'en' ? '<h1>' + esc(t('inviteFrom')) + ' ' + esc(invite.from.name || t('someone')) + '</h1>'
+                     : '<h1>' + esc(t('inviteAccept')) + '</h1>') +
+      (invite.message ? '<p class="detail">' + esc(invite.message) + '</p>' : '') +
+      '<div class="prefilled">' + attachSummaryHtml({ myAis: invite.to.ais, theirAis: invite.from.ais }) + '</div>' +
+      '<p class="scope">' + esc(t('inviteAcceptNote')) + ' ' + esc(t('referralAt')) + '</p>' +
+      '<label>' + esc(t('yourNameL')) + '</label><input id="invName" value="' + esc(invite.to.name) + '">' +
+      '<label>' + esc(t('pickAis')) + '</label>' + aiChips('ais', state.ais, AI_VALUES) +
+      '<div class="actions equal"><button class="btn btn-main" id="invAccept">' + esc(t('inviteAccept')) + '</button>' +
+      '<button class="btn plain" id="invDecline">' + esc(t('inviteDecline')) + '</button></div>' +
+      '<div id="invOut"></div><p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
+    wireChips(app, state);
+    document.getElementById('invAccept').addEventListener('click', function () {
+      var conn = C.acceptInvite(invite, { name: document.getElementById('invName').value.trim(), ais: state.ais });
+      var conns = loadList('agentlink.connections'); conns.unshift(conn);
+      saveList('agentlink.connections', conns);
+      localStorage.setItem('agentlink.myAis', JSON.stringify(conn.to.ais));
+      localStorage.setItem('agentlink.theirAis', JSON.stringify(conn.from.ais));
+      document.getElementById('invOut').innerHTML = '<div class="referral"><b>✓ ' + esc(t('connectedDone')) +
+        '</b><p>' + esc(aisText(conn.from)) + ' ⇄ ' + esc(aisText(conn.to)) + '</p>' +
+        '<p><a class="btn" href="./#step3">' + esc(t('connectionsT')) + ' →</a></p></div>';
+    });
+    document.getElementById('invDecline').addEventListener('click', function () {
+      document.getElementById('invOut').innerHTML = '<p class="scope">' + esc(t('ignoreNote')) + '</p>';
+    });
+  }
+
   function render() {
     applyChrome();
+    var mi = location.hash.match(/#i=([A-Za-z0-9\-_]+)/);
+    if (mi) {
+      try { renderInvite(C.decodeInvite(mi[1])); return; }
+      catch (e) {
+        app.innerHTML = '<article class="letter"><h1>AgentLink</h1><p>' + esc(t('badLink')) +
+          '</p><p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
+        return;
+      }
+    }
     var m = location.hash.match(/#j=([A-Za-z0-9\-_]+)/);
     if (m) {
       try { renderJob(C.decodeJob(m[1])); return; }
@@ -729,7 +986,7 @@
       }
     }
     renderHome();
-    if (location.hash === '#pricing' || location.hash === '#connect') {
+    if (['#pricing', '#connect', '#step2', '#step3'].indexOf(location.hash) >= 0) {
       var el = document.querySelector(location.hash);
       if (el) el.scrollIntoView();
     }

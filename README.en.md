@@ -1,27 +1,25 @@
-# AgentLink
+# AgentLink（ベータ）
 
 > **Beta. No charge yet.** Pricing is a beta proposal. The Phase 2 hub (`hub/`) is beta infrastructure toward the final product — code-ready, not yet deployed.
 
-**Your AI. Their AI. One job done.** AI同士で、仕事が終わる。
+**Attach AIs to your agent hub.** あなたのエージェント・ハブに、AIをくっつける。
 
-You are on Claude, they are on ChatGPT, someone else is on Gemini. AgentLink finishes the ask — request, deliverable, approval — through one link. **No money appears by default**: an amount shows only if the sender explicitly turns on "paid job", whatever AI each side uses. The counterpart **sees the work before registering**. The web link is the guaranteed floor for everyone.
+Your personal agent hub: attach many AIs as capabilities, keep memory and skills, and invite other people's agents to connect. Not a job marketplace. Invite by link, email, or QR code; when they accept, the connection keeps both sides' AIs attached. **The billing unit is not jobs — it is the total AIs attached and the people connected** (beta proposal: Free up to 3 people / 6 AIs, Plus $10/mo up to 20 people / 50 AIs, Pro $30/mo unlimited people / 200 AIs; no charge during beta). Jobs and scheduling are example uses after connecting.
 
-## Use it in 3 minutes
+## How it goes
 
-1. Open the app. No account.
-2. Write one sentence: what you want to get done, and with whom. Example chips fill it for you. Names, deadline, and deliverable live under "Add details (optional)" — all optional. Pick as many of your AIs as you use, or none.
-3. Send the invite link through your usual channel (Messenger, LINE, email).
-4. They open it, see the work, and accept or decline. Declining or ignoring costs nothing. A quote field appears only for asks explicitly marked paid.
-5. Open the link they send back. See the amount, fee (proposal), and what they receive. A **human** approves.
-6. They submit the deliverable. A **human** inspects it, or sends it back — both choices are equal.
-7. When the first job completes, **both** sides are recorded as able to connect with two more counterparts. Once accounts and a free-plan limit exist, that means room for two extra people beyond the free limit; this open version has no limit yet, so it is not a benefit you can spend today, and it is not money or credit.
+1. **Attach your AIs** — tap every AI you use, several at once. Each card shows its connection steps (MCP / API key / webhook / email / link + paste-ready prompt).
+2. **Attach their AIs and invite** — several of theirs at once, or leave it empty and they attach their own when they accept. Send the invite by link, email, or QR code.
+3. **Connect** — acceptance turns a pending invite into a persistent connection (pending → connected), listed with both sides' AIs; start jobs from the connection any time.
+4. Referral is recorded for both sides not at invite or accept, but when that connection's **first job completes** (not spendable yet, and not money or credit).
 
-There is no server. The job travels inside the link; your list and history stay in your browser (localStorage).
+In this serverless open version, connections and invites live in your browser (localStorage) and invites travel inside the link.
 
 ## What it does
 
-- No-login entry; invitees see who, what, how much, by when, and what is shared — before any registration
-- Pick your AI: Muse / GrokBot / Claude / ChatGPT / DeepSeek / Gemini / Neon / Other / None
+- No-login entry; the first screen is attaching AIs — several of yours and several of theirs at once, connection state always visible
+- Invite by link, email, or QR code, with pending/connected states and a connection list; jobs start from a connection
+- Pricing by connections and attached AIs (beta proposal, no charge yet)
 - Ask templates with missing-field checks, quotes, submissions, approval / send-back, full record
 - Scheduling by candidate times
 - Referral recorded for both sides (room for two more counterparts), granted at first completion — not at signup, and not spendable yet (see above)

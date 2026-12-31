@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgentLink — AI同士で、仕事が終わる。</title>
-<meta name="description" content="Your AI. Their AI. One job done. 違うAIを使っている相手と、依頼から承認・納品・検収までを1つのリンクで終わらせる。相手は登録なしで見られ、相手の利用は無料。">
+<title>AgentLink（ベータ）— あなたのエージェント・ハブ</title>
+<meta name="description" content="Attach AIs. That is the product. あなたのAI複数と相手のAI複数をくっつけて、ずっとつながったままに。招待はリンク・メール・QR。課金は接続数で決まります（ベータ、まだ課金されません）。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./">Agent<em>Link</em></a>
+  <a class="brand" href="./">Agent<em>Link</em> <span class="beta-badge">ベータ</span></a>
   <nav>
     <a href="#pricing" data-i18n="navPricing">料金</a>
     <a href="#connect" data-i18n="navConnect">AIをつなぐ</a>
@@ -21,11 +21,12 @@
 <main id="app" aria-live="polite"></main>
 
 <footer class="foot">
-  <p data-i18n="footLimits">この公開版はサーバーもアカウントもありません。お金は動きません。仕事はリンクの中を往復し、リンクを知っている人は中身を読めます。秘密の内容は入れないでください。</p>
+  <p data-i18n="footLimits">これはベータ版です。まだ課金されません。この公開版はサーバーもアカウントもありません。お金は動きません。仕事はリンクの中を往復し、リンクを知っている人は中身を読めます。秘密の内容は入れないでください。</p>
   <p>© 2026 Wasim Fukase. All rights reserved. Using this app and sharing its links is welcome; copying, redistributing, or commercially using the code, copy, or design is not permitted. See LICENSE.</p>
 </footer>
 
 <script src="core.js"></script>
+<script src="qr.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
