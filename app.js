@@ -536,43 +536,20 @@
     return [];
   }
 
-  /* Original emblem: a halftone figure built from connected nodes.
-     White dots on the blue field; drawn for AgentLink, no borrowed art. */
+  /* Original emblem: two interlocking rings joined by a bridge bar,
+     geometric line work in brass and vermilion. No figure. */
   function emblemHtml() {
-    var dots = '';
-    var cx = 160, cy = 118;
-    /* head: concentric halftone rings */
-    for (var ring = 0; ring < 6; ring++) {
-      var r = 14 + ring * 13, n = 6 + ring * 6;
-      for (var i = 0; i < n; i++) {
-        var a = (i / n) * Math.PI * 2 + ring * 0.35;
-        dots += '<circle cx="' + (cx + Math.cos(a) * r).toFixed(1) + '" cy="' +
-          (cy + Math.sin(a) * r).toFixed(1) + '" r="' + (5.5 - ring * 0.55).toFixed(1) + '"/>';
-      }
-    }
-    dots += '<circle cx="' + cx + '" cy="' + cy + '" r="7"/>';
-    /* shoulders: halftone arc rows widening downward */
-    for (var row = 0; row < 7; row++) {
-      var y = 222 + row * 17, half = 52 + row * 15, m = 7 + row * 2;
-      for (var j = 0; j < m; j++) {
-        var x = cx - half + (2 * half) * (m === 1 ? 0.5 : j / (m - 1));
-        var edge = Math.abs(j / (m - 1) - 0.5) * 2;
-        dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="' +
-          (5.2 - edge * 2.4 - row * 0.25).toFixed(1) + '"/>';
-      }
-    }
-    /* orbit nodes joined to the figure */
-    var nodes = [[42, 66], [278, 58], [300, 168], [24, 188], [92, 300], [240, 306]];
-    var links = nodes.map(function (pt) {
-      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + pt[0] + '" y2="' + pt[1] + '"/>';
-    }).join('');
-    var nodeDots = nodes.map(function (pt) {
-      return '<circle class="emblem-node" cx="' + pt[0] + '" cy="' + pt[1] + '" r="9"/>' +
-        '<circle class="emblem-node-core" cx="' + pt[0] + '" cy="' + pt[1] + '" r="3.2"/>';
-    }).join('');
     return '<svg viewBox="0 0 320 340" role="presentation" focusable="false">' +
-      '<g class="emblem-links">' + links + '</g>' +
-      '<g class="emblem-dots">' + dots + '</g>' + nodeDots + '</svg>';
+      '<circle cx="118" cy="150" r="78" fill="none" stroke="#a87c2a" stroke-width="10"/>' +
+      '<circle cx="202" cy="150" r="78" fill="none" stroke="#c73e1d" stroke-width="10"/>' +
+      '<rect x="118" y="143" width="84" height="14" fill="#fff8ec"/>' +
+      '<circle cx="118" cy="150" r="14" fill="#fff8ec"/>' +
+      '<circle cx="202" cy="150" r="14" fill="#fff8ec"/>' +
+      '<line x1="60" y1="262" x2="260" y2="262" stroke="#a87c2a" stroke-width="3"/>' +
+      '<circle cx="60" cy="262" r="7" fill="#c73e1d"/>' +
+      '<circle cx="160" cy="262" r="7" fill="#fff8ec"/>' +
+      '<circle cx="260" cy="262" r="7" fill="#a87c2a"/>' +
+      '<text x="160" y="312" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="6" fill="#d8cbb2">AGENTLINK</text></svg>';
   }
 
   function renderHome() {

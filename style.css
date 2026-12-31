@@ -1,13 +1,13 @@
 /* AgentLink — stylish beta.
-   One bold saturated-blue field for the hero, white halftone emblem,
-   condensed headline, minimal buttons. The rest stays quiet paper
-   and ink so the blue is spent once. No gradients, no glow. */
+   Distinct identity: warm charcoal, vermilion seal, brass hairlines,
+   cream paper, interlocking-rings emblem. No blue field, no figure,
+   no condensed type. No gradients, no glow. */
 :root{
-  --paper:#f4f6fb; --surface:#ffffff; --ink:#0b1030; --ink2:#131a3d;
-  --grey:#454b63; --faint:#626a84; --line:#dde2ef; --line-strong:#b9c2dc;
-  --blue:#003cff; --blue-deep:#0026b8;
-  --brass:#003cff; --brass-soft:#d9e2ff; --accent:#003cff; --done:#1d6b4f;
-  --done-bg:#e7f0e9; --wash:#e7ebf7; --on-dark:#ffffff; --on-dark-grey:#c9d4ff;
+  --paper:#f6f1e7; --surface:#fffdf8; --ink:#211d18; --ink2:#332c24;
+  --grey:#575046; --faint:#6f665a; --line:#e3dac9; --line-strong:#c9bda3;
+  --blue:#c73e1d; --blue-deep:#9c2d12;
+  --brass:#a87c2a; --brass-soft:#f0e2c4; --accent:#c73e1d; --done:#2e6b4f;
+  --done-bg:#e7efe4; --wash:#efe7d6; --on-dark:#fff8ec; --on-dark-grey:#d8cbb2;
   --sans:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
@@ -60,26 +60,26 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
   gap:52px;padding:52px 0 8px;align-items:start}
 .connect-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
   gap:36px;align-items:center;margin-top:22px;padding:54px 52px 48px;
-  background:var(--blue);color:#fff;border-radius:26px;
-  box-shadow:0 24px 50px rgba(0,60,255,.28)}
+  background:var(--ink);color:var(--on-dark);border-radius:8px;border-top:6px solid var(--accent);
+  box-shadow:0 24px 50px rgba(33,29,24,.28)}
 .connect-hero .hero-copy{max-width:640px;min-width:0}
 .hero-emblem{min-width:0;text-align:center}
 .hero-emblem svg{width:100%;max-width:330px;height:auto;display:block;margin:0 auto}
-.emblem-dots{fill:#fff}
-.emblem-links line{stroke:rgba(255,255,255,.5);stroke-width:1.6}
-.emblem-node{fill:none;stroke:#fff;stroke-width:2.6}
-.emblem-node-core{fill:#fff}
+.emblem-dots{fill:var(--brass)}
+.emblem-links line{stroke:rgba(216,203,178,.55);stroke-width:1.6}
+.emblem-node{fill:none;stroke:var(--on-dark);stroke-width:2.6}
+.emblem-node-core{fill:var(--accent)}
 .eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;
-  letter-spacing:.28em;color:#dbe4ff;margin:0 0 16px;text-transform:uppercase}
-.hero h1{font-family:"Arial Narrow","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
-  font-stretch:condensed;font-size:52px;font-weight:900;line-height:1.08;
+  letter-spacing:.28em;color:var(--on-dark-grey);margin:0 0 16px;text-transform:uppercase}
+.hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:48px;font-weight:800;line-height:1.08;
   letter-spacing:-.03em;margin:0 0 18px}
 .hero-line{display:block}
 .hero-sub{font-size:15.5px;color:var(--grey);margin:0 0 26px;max-width:36em}
-.connect-hero .hero-sub{color:#dbe4ff;margin:20px 0 0}
+.connect-hero .hero-sub{color:var(--on-dark-grey);margin:20px 0 0}
 .connect-hero .hero-outcome{color:#fff}
 .beta-line{font-family:var(--mono);font-weight:700;font-size:12px;
-  letter-spacing:.12em;margin:0 0 14px;color:#dbe4ff}
+  letter-spacing:.12em;margin:0 0 14px;color:var(--on-dark-grey)}
 .actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 .btn{white-space:nowrap;background:var(--ink);color:var(--on-dark);border:1px solid var(--ink);
   border-radius:999px;padding:12px 26px;font-size:14.5px;font-weight:700;min-height:48px;
@@ -97,7 +97,7 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px;align-items:stretch}
 .plan{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:24px}
 .plan-main{background:var(--blue);color:#fff;border-color:var(--blue);
-  box-shadow:0 20px 44px rgba(0,60,255,.24)}
+  box-shadow:0 20px 44px rgba(199,62,29,.22)}
 .plan-cta{margin:18px 0 8px}
 .plan-cta .btn{width:100%;white-space:normal;text-align:center}
 .plan-cta-note{font-size:12.5px;color:var(--grey);margin:0}
@@ -106,11 +106,11 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 .plan-price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px;
   font-variant-numeric:tabular-nums}
 .plan-who{color:var(--grey);font-size:13.5px;margin-bottom:14px}
-.plan-main .plan-who{color:#dbe4ff}
+.plan-main .plan-who{color:var(--on-dark-grey)}
 .plan ul{padding:0;margin:0;list-style:none}
 .plan li{font-size:13.5px;color:var(--grey);margin:0;padding:7px 0;
   border-top:1px solid var(--line)}
-.plan-main li{color:#dbe4ff;border-top-color:rgba(255,255,255,.35)}
+.plan-main li{color:var(--on-dark-grey);border-top-color:rgba(255,255,255,.35)}
 .fee-example{margin-top:20px;background:var(--wash);border-radius:12px;padding:14px 16px;
   font-size:14px;font-variant-numeric:tabular-nums}
 .trust-strip{color:var(--grey);font-size:13px;border-top:1px solid var(--line);
@@ -142,18 +142,18 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 .aicard-mono{width:44px;height:38px;border-radius:999px;border:1px solid var(--line-strong);
   display:flex;align-items:center;justify-content:center;font-family:var(--mono);
   font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ink);margin-bottom:10px;flex:none}
-.aicard.on .aicard-mono{border-color:#8fb0ff;color:#fff}
+.aicard.on .aicard-mono{border-color:var(--brass);color:#fff}
 .aicard-name{font-weight:800;font-size:15.5px;line-height:1.35;letter-spacing:-.01em}
 .aicard-path{font-family:var(--mono);color:var(--faint);font-size:11px;letter-spacing:.05em}
-.aicard.on .aicard-path{color:#c9d4ff}
+.aicard.on .aicard-path{color:var(--on-dark-grey)}
 .aicard-state{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--accent)}
 .aicard.on .aicard-state{color:#fff}
 .aicard-steps{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
 .aicard.on .aicard-steps{border-top-color:rgba(255,255,255,.35)}
 .aicard-steps summary{cursor:pointer;font-size:12.5px;color:var(--grey);font-weight:600;min-height:32px}
-.aicard.on .aicard-steps summary{color:#dbe4ff}
+.aicard.on .aicard-steps summary{color:var(--on-dark-grey)}
 .aicard-steps p{font-size:12.5px;color:var(--grey);margin:4px 0 8px}
-.aicard.on .aicard-steps p{color:#dbe4ff}
+.aicard.on .aicard-steps p{color:var(--on-dark-grey)}
 
 /* ---------- invite / connections ---------- */
 .invite-box{margin-top:32px;background:var(--surface);border:1px solid var(--line-strong);
@@ -211,10 +211,10 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 .balance{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:26px;
   background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;font-size:14px}
 .bal-side{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
-.bal-side b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#9db8ff}
-.bal-track{display:inline-block;width:110px;height:8px;border-radius:99px;background:#232a52;overflow:hidden}
-.bal-fill{display:block;height:100%;background:#7ea2ff;border-radius:99px;transition:width .2s}
-.bal-note{width:100%;font-size:12.5px;color:#c9d4ff}
+.bal-side b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--brass-soft)}
+.bal-track{display:inline-block;width:110px;height:8px;border-radius:99px;background:#4a4236;overflow:hidden}
+.bal-fill{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
+.bal-note{width:100%;font-size:12.5px;color:var(--on-dark-grey)}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:26px;scroll-margin-top:84px}
 .side-panel{background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;padding:22px;min-width:0}
 .side-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -232,7 +232,7 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
   border-radius:14px;padding:12px 16px;font-size:14.5px;line-height:1.55;max-width:34em}
 .hero-actions{margin-top:22px}
 .connect-hero .btn-main{background:#fff;border-color:#fff;color:var(--blue-deep)}
-.connect-hero .btn-main:hover{background:#dbe4ff}
+.connect-hero .btn-main:hover{background:var(--brass-soft)}
 .hero-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
 .hero-ghost:hover{border-color:#fff}
 .nowrap{white-space:nowrap}
@@ -250,7 +250,7 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 .band{scroll-margin-top:84px}
 #faq,#pricing,#connections,#hubTools{scroll-margin-top:84px}
 .aicard-main:disabled{cursor:default;opacity:1}
-.free-first{font-size:16.5px;line-height:1.55;margin:0 0 18px;background:#e0e8ff;color:var(--blue-deep);border-radius:14px;padding:13px 16px}
+.free-first{font-size:16.5px;line-height:1.55;margin:0 0 18px;background:var(--wash);color:var(--blue-deep);border-radius:14px;padding:13px 16px}
 .downgrade-note{margin-top:14px}
 select{width:100%;padding:12px;margin:6px 0 16px;border:1px solid var(--line-strong,#ccc);border-radius:10px;background:var(--surface,#fff);color:inherit}
 
