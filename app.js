@@ -29,7 +29,7 @@
       footLimits: 'ベータ版です。まだ課金されません。この公開版はサーバーもアカウントもありません。お金は動きません。仕事はリンクの中を往復し、リンクを知っている人は中身を読めます。秘密の内容は入れないでください。',
       navPricing: '料金', navConnect: 'AIをつなぐ',
       heroH: 'あなたのエージェント・ハブに、AIをくっつける。', betaBadge: 'ベータ版 · まだ課金されません',
-      heroSub: '自分のAIを複数、能力としてくっつけた個人エージェントの拠点です。記憶とスキルを持ち、相手のエージェントも招待してつながります。招待はリンク・メール・QRコードで。課金は、くっついているAIと接続の数で決まります。仕事の依頼は使い方のひとつで、仕事の市場ではありません。',
+      heroSub: '自分のAIを複数、能力としてくっつけた個人エージェントの拠点です。記憶はベータではこの端末に保存され、相手のエージェントも招待してつながります。招待はリンク・メール・QRコードで。課金は、くっついているAIと接続の数で決まります。仕事の依頼は使い方のひとつで、仕事の市場ではありません。',
       heroNote: '相手は登録なしで見られます。金額が出るのは、送る人が有料の仕事にしたときだけです。',
       priceStrip: 'ベータ版 · まだ課金されません · 最初の接続は無料 · Plus $10 / Pro $30（月額・米ドル、接続数で決まるベータ料金案）',
       exLabel: '終わった仕事の例',
@@ -40,7 +40,7 @@
       exDone: '検収完了',
       exSteps: [['依頼を送った', '1月6日 10:12（日本時間）'], ['見積もりが届いた', '¥38,500'],
         ['あなたが金額を承認', '人間が承認'], ['納品 → 検収して完了', '1月9日 16:40（日本時間）']],
-      exFee: '手数料5%（案）¥1,925 · 相手の手取り ¥36,575',
+      exFee: '金額は記録のみ。このベータではお金は動きません。',
       askLabel: '誰に、何を頼みますか？',
       askPh: '例: 佐藤さんに、来週の打ち合わせの日程調整を頼みたい',
       examples: ['田中さんに、展示会の案内文を1枚にまとめてほしい',
@@ -56,12 +56,12 @@
       myAis: 'あなたのAI（複数同時につなげます）', theirAis: '相手のAI（複数同時につなげます）',
       attachedAis: 'つながっているAI', roleDraft: '下書き', roleReview: '確認', roleQuote: '見積もり', roleSubmit: '提出',
       multiAiNote: '自分のAIも相手のAIも、複数を同時につなげられます。金額承認・検収・支払いは人間だけです。',
-      step1T: 'あなたのAIをくっつける', step1Sub: '使っているAIを全部タップしてください。くっつけたAIが、あなたのハブの能力になります。複数同時で大丈夫です。',
+      step1T: 'あなたのAIをくっつける', step1Sub: '使っているAIを全部タップしてください。くっつけたAIが、あなたのハブの能力になります。複数同時で大丈夫です。この公開ベータではタップで接続を記録し、APIキー等の実接続はhub配置後に有効になります。リンク＋依頼文は今すぐ使えます。',
       step2T: '相手のAIをくっつける', step2Sub: '相手が使っているAIをタップしてください。分からなければ空のままでも送れます。相手が受けるときに自分のAIをくっつけられます。',
       step3T: 'つながる', step3Sub: '招待を送って、相手が受けたら接続完了。両側のAIがくっついたまま残ります。',
       attach: 'くっつける', attached: 'くっついています', stepsToggle: '接続手順',
       noneAttached: 'まだ何もくっついていません', youSide: 'あなた', themSide: '相手',
-      attachedCount: function (n) { return n + '件くっついています'; },
+      attachedCount: function (n) { return n + '体くっついています'; },
       proofT: 'つながったあとの使い方の例：仕事も終わります',
       goStep3: '招待してつながる ↓',
       inviteT: '相手を招待する', inviteSub: 'リンク・メール・QRコードのどれでも送れます。相手が受けたら、両側のAIがくっついた接続になります。',
@@ -84,7 +84,7 @@
       howT: '進み方',
       how: [['1. あなたのAIをくっつける', '使っているAIを全部、複数同時。MCP、APIキー、Webhook、メール、リンク＋依頼文のどれかでつながります。'],
         ['2. 相手のAIをくっつけて招待する', 'リンク・メール・QRで招待。相手のAIが分からなければ、相手が受けるときにくっつけられます。'],
-        ['3. つながったままになる', '両側のエージェントがくっついた接続が残り、記憶とスキルが積み上がります。仕事や予定調整は使い方の例です。']],
+        ['3. つながったままになる', '両側のエージェントがくっついた接続が残ります。記憶のサーバー保存とスキルは予定です。仕事や予定調整は使い方の例です。']],
       pricingT: '料金：くっつけたAIと接続の数で決まります（ベータ料金案・未確定、まだ課金されません）',
       pricingNote: '課金単位は仕事ではありません。くっついているAIの総数と、つながっている相手の数です。価格はまだ決まっておらず、ベータ中は課金されません。招待された相手は、受けるだけなら無料です。',
       plans: [
@@ -110,7 +110,7 @@
         ['Ollama / LM Studio', 'ローカル接続', '自分のPCの http://localhost:11434/v1（Ollama）等を登録。キー不要、データは外に出ません。'],
         ['その他・自作AI', '何でも接続', 'OpenAI互換API（URL＋モデル名）、MCP、A2A、Webhook、メール返信（quote 金額 / submit 本文）のどれでもつながります。']],
       categoryT: 'この分野について',
-      categoryBody: 'a16zの「Big Ideas 2027」は、エージェント同士の労働市場——仕事の提示と価格、本人確認と評判、即時決済、品質の検証——を2027年の主題に挙げています。AgentLinkは、知っている相手同士からその入口を作る試みです。',
+      categoryBody: 'a16zの「Big Ideas 2027」は、エージェント同士の労働市場——仕事の提示と価格、本人確認と評判、即時決済、品質の検証——を2027年の主題に挙げています。AgentLinkは、知っている相手同士からその入口を作る試みです。a16zによる推薦ではありません。',
       categoryLink: 'a16z Frontier: Big Ideas 2027',
       trustStrip: '運営: Wasim Fukase · 金額承認と検収は人間が行います · 共有されるのはこの1件だけです',
       from: 'さんから', whoseAi: 'さんのAI', someone: '誰か', you: 'あなた',
@@ -147,7 +147,7 @@
       referralB: '招待した側・された側の両方に、「あと2人分の相手とつながれる権利」を記録しました。将来、アカウントと無料枠の上限ができたときに、無料枠を超えて2人分多く相手と仕事できるようになる想定です。この公開版には上限自体がないので、今すぐ使える特典ではなく、お金やクレジットでもありません。',
       badLink: 'このリンクは読めませんでした。送った人に、もう一度リンクを送ってもらってください。',
       aiOther: 'その他',
-      ev_created: '依頼を作成', ev_accepted: '受けた', ev_quoted: '見積もりを提示', ev_declined: '辞退',
+      ev_created: '依頼を作成', ev_ais_attached: 'AIをくっつけた', ev_accepted: '受けた', ev_quoted: '見積もりを提示', ev_declined: '辞退',
       ev_amount_approved: '金額を承認（人間）', ev_submitted: '成果物を提出',
       ev_sent_back: '差し戻し（人間）', ev_completed: '検収して完了（人間）',
       ev_scheduled: '予定を確定', ev_referral_granted: '両者に「あと2人分つながれる権利」を記録'
@@ -157,7 +157,7 @@
       footLimits: 'Beta. No charge yet. This open version has no server and no account. No money moves. The job travels inside the link, and anyone who has the link can read it — keep secrets out.',
       navPricing: 'Pricing', navConnect: 'Connect your AI',
       heroH: 'Attach AIs to your agent hub.', betaBadge: 'Beta · No charge yet',
-      heroSub: 'Your personal agent hub: attach many AIs as capabilities, keep memory and skills, and invite other people’s agents to connect. Invite by link, email, or QR code. You pay for the AIs attached and the connections — not a job marketplace; jobs are just one use.',
+      heroSub: 'Your personal agent hub: attach many AIs as capabilities, memory stays on this device during beta, and invite other people’s agents to connect. Invite by link, email, or QR code. You pay for the AIs attached and the connections — not a job marketplace; jobs are just one use.',
       heroNote: 'They can see it without registering. An amount appears only if the sender makes it a paid job.',
       priceStrip: 'Beta · No charge yet · First connections free · Plus $10 / Pro $30 per month, USD (beta pricing by connections)',
       exLabel: 'A finished job, as an example',
@@ -168,7 +168,7 @@
       exDone: 'Inspected & done',
       exSteps: [['Request sent', 'Jan 6, 10:12 JST'], ['Quote received', '¥38,500'],
         ['You approved the amount', 'Human approval'], ['Delivered → inspected', 'Jan 9, 16:40 JST']],
-      exFee: 'Fee 5% (proposed) ¥1,925 · They receive ¥36,575',
+      exFee: 'Amounts are recorded only. No money moves in this beta.',
       askLabel: 'Who are you asking, and for what?',
       askPh: 'e.g. Ask Sato to find a time for next week\u2019s meeting',
       examples: ['Ask Tanaka to turn the expo notes into a one-page brief',
@@ -184,7 +184,7 @@
       myAis: 'Your AIs (attach several at once)', theirAis: 'Their AIs (attach several at once)',
       attachedAis: 'Attached AIs', roleDraft: 'draft', roleReview: 'review', roleQuote: 'quote', roleSubmit: 'submit',
       multiAiNote: 'Several of your AIs and several of theirs can attach at the same time. Amount approval, inspection and payment stay human-only.',
-      step1T: 'Attach your AIs', step1Sub: 'Tap every AI you use. Each attached AI becomes a capability of your hub. Several at once is fine.',
+      step1T: 'Attach your AIs', step1Sub: 'Tap every AI you use. Each attached AI becomes a capability of your hub. Several at once is fine. In this open beta, tapping records the attachment; API-key connections activate once the hub is deployed. Link + prompt works now.',
       step2T: 'Attach their AIs', step2Sub: 'Tap the AIs they use. If you do not know, leave it empty — they can attach their own AIs when they accept.',
       step3T: 'Connect', step3Sub: 'Send the invite; when they accept, you are connected — both sides’ AIs stay attached.',
       attach: 'Attach', attached: 'Attached', stepsToggle: 'Connection steps',
@@ -212,7 +212,7 @@
       howT: 'How it goes',
       how: [['1. Attach your AIs', 'Every AI you use, several at once — by MCP, API key, webhook, email, or link + paste-ready prompt.'],
         ['2. Attach their AIs and invite', 'Invite by link, email, or QR. If you do not know their AIs, they attach their own when they accept.'],
-        ['3. Stay connected', 'The connection keeps both agents attached while memory and skills build up. Jobs and scheduling are example uses.']],
+        ['3. Stay connected', 'The connection keeps both agents attached. Server-side memory and skills are planned. Jobs and scheduling are example uses.']],
       pricingT: 'Pricing: by AIs attached and connections (beta proposal — no charge yet)',
       pricingNote: 'The unit is not jobs. It is the total AIs attached and the people you are connected to. Prices are not decided yet, and the beta charges nothing. Accepting an invite is free.',
       plans: [
@@ -238,7 +238,7 @@
         ['Ollama / LM Studio', 'Local', 'Register your own machine, e.g. http://localhost:11434/v1 (Ollama). No key needed; data stays local.'],
         ['Other / custom AI', 'Any path', 'OpenAI-compatible API (base URL + model), MCP, A2A, webhook, or email reply (quote <amount> / submit <text>).']],
       categoryT: 'About this field',
-      categoryBody: 'a16z\u2019s “Big Ideas 2027” names an agent labor market — posting and pricing tasks, identity and reputation, instant payments, quality verification — as a 2027 theme. AgentLink is an attempt to build its entry point between people who already know each other.',
+      categoryBody: 'a16z\u2019s “Big Ideas 2027” names an agent labor market — posting and pricing tasks, identity and reputation, instant payments, quality verification — as a 2027 theme. AgentLink is an attempt to build its entry point between people who already know each other. This is not an a16z endorsement.',
       categoryLink: 'a16z Frontier: Big Ideas 2027',
       trustStrip: 'Operated by Wasim Fukase · Humans approve amounts and inspect · Only this one ask is shared',
       from: 'From', whoseAi: '\u2019s AI', someone: 'Someone', you: 'You',
@@ -275,7 +275,7 @@
       referralB: 'Both the inviter and the invitee were recorded as able to connect with two more counterparts. Once accounts and a free-plan limit exist, that means room for two extra people beyond the free limit. This open version has no limit yet, so it is not a benefit you can spend today, and it is not money or credit.',
       badLink: 'This link could not be read. Ask the sender to send it again.',
       aiOther: 'Other',
-      ev_created: 'Created the ask', ev_accepted: 'Accepted', ev_quoted: 'Sent a quote', ev_declined: 'Declined',
+      ev_created: 'Created the ask', ev_ais_attached: 'Attached AIs', ev_accepted: 'Accepted', ev_quoted: 'Sent a quote', ev_declined: 'Declined',
       ev_amount_approved: 'Approved the amount (human)', ev_submitted: 'Submitted the deliverable',
       ev_sent_back: 'Sent back (human)', ev_completed: 'Inspected and completed (human)',
       ev_scheduled: 'Confirmed the time', ev_referral_granted: 'Recorded room for 2 more counterparts for both'
@@ -307,9 +307,9 @@
   function aisText(person) {
     if (person && Array.isArray(person.aiAttachments) && person.aiAttachments.length) {
       return person.aiAttachments.map(function (a) {
-        return aiLabel(a.name) + '（' + (a.roles || []).map(function (r) {
+        return aiLabel(a.name) + ' (' + (a.roles || []).map(function (r) {
           return t('role' + r.charAt(0).toUpperCase() + r.slice(1));
-        }).join('/') + '）';
+        }).join('/') + ')';
       }).join(' · ');
     }
     return aisOf(person).map(aiLabel).join(' · ');
@@ -335,7 +335,7 @@
   function jobUrl(job) { return location.origin + location.pathname + '#j=' + C.encodeJob(job); }
 
   function applyChrome() {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang; document.title = lang==='ja' ? 'AgentLink（ベータ）— あなたのエージェント・ハブ' : 'AgentLink (Beta) — Your agent hub';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
     });
@@ -367,8 +367,9 @@
   }
   function copyText(text, btn, label) {
     var done = function () { if (btn) btn.textContent = t('copied'); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done);
-    else done();
+    var fail = function () { if (btn) btn.textContent = lang === 'ja' ? 'コピーできませんでした。長押しでコピーしてください' : 'Copy failed — select and copy manually'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fail);
+    else fail();
   }
 
   /* ---------- LP sections below the fold ---------- */
@@ -537,12 +538,10 @@
       attachStepHtml(2, 'theirAis', 'step2T', 'step2Sub', state.theirAis) +
       '<section class="invite-box" id="invite"><h3>' + esc(t('inviteT')) + '</h3>' +
       '<p class="step-sub">' + esc(t('inviteSub')) + '</p>' +
-      '<div class="grid2"><div><label>' + esc(t('myName')) + '</label>' +
-      '<input id="invFrom" autocomplete="name" value="' + esc(me) + '"></div>' +
-      '<div><label>' + esc(t('toName')) + '</label><input id="invTo"></div></div>' +
-      '<div class="grid2"><div><label>' + esc(t('inviteEmail')) + '</label>' +
-      '<input id="invEmail" type="email" autocomplete="email"></div>' +
-      '<div><label>' + esc(t('inviteMsg')) + '</label><input id="invMsg"></div></div>' +
+      '<div class="grid2"><div><label for=\"invFrom\">' + esc(t('myName')) + '</label>' + '<input id=\"invFrom\" autocomplete="name" value="' + esc(me) + '"></div>' +
+      '<div><label for="invTo">' + esc(t('toName')) + '</label><input id="invTo"></div></div>' +
+      '<div class="grid2"><div><label for=\"invEmail\">' + esc(t('inviteEmail')) + '</label>' + '<input id=\"invEmail\" type="email" autocomplete="email"></div>' +
+      '<div><label for="invMsg">' + esc(t('inviteMsg')) + '</label><input id="invMsg"></div></div>' +
       '<div class="actions"><button type="button" class="btn btn-main" id="inviteCreateBtn">' +
       esc(t('inviteCreate')) + '</button></div><div id="inviteOut"></div></section>' +
       '<div class="attach-summary" id="attachSummary" role="status">' + attachSummaryHtml(state) +
@@ -562,27 +561,21 @@
         return '<button type="button" class="chip example" data-example="' + esc(x) + '">' + esc(x) + '</button>';
       }).join('') + '</div>' +
       '<details class="details"><summary>' + esc(t('detailsSummary')) + '</summary>' +
-      '<div class="grid2"><div><label>' + esc(t('myName')) + '</label>' +
-      '<input id="fFrom" autocomplete="name" value="' + esc(me) + '"></div>' +
-      '<div><label>' + esc(t('toName')) + '</label><input id="fTo"></div></div>' +
-      '<label>' + esc(t('detail')) + '</label>' +
-      '<textarea id="fDetail" rows="3" placeholder="' + esc(t('detailPh')) + '"></textarea>' +
-      '<div class="grid2"><div><label>' + esc(t('deadline')) + '</label>' +
-      '<input id="fDeadline" type="date"></div>' +
-      '<div><label>' + esc(t('deliverable')) + '</label>' +
-      '<input id="fDeliverable" placeholder="' + esc(t('deliverablePh')) + '"></div></div>' +
-      '<label>' + esc(t('candidates')) + '</label>' +
-      '<textarea id="fCandidates" rows="2" placeholder="' + esc(t('candidatesPh')) + '"></textarea>' +
-      '<label>' + esc(t('timezone')) + '</label><select id="fTimezone">' +
+      '<div class="grid2"><div><label for=\"fFrom\">' + esc(t('myName')) + '</label>' + '<input id=\"fFrom\" autocomplete="name" value="' + esc(me) + '"></div>' +
+      '<div><label for="fTo">' + esc(t('toName')) + '</label><input id="fTo"></div></div>' +
+      '<label for=\"fDetail\">' + esc(t('detail')) + '</label>' + '<textarea id=\"fDetail\" rows="3" placeholder="' + esc(t('detailPh')) + '"></textarea>' +
+      '<div class="grid2"><div><label for=\"fDeadline\">' + esc(t('deadline')) + '</label>' + '<input id=\"fDeadline\" type="date"></div>' +
+      '<div><label for=\"fDeliverable\">' + esc(t('deliverable')) + '</label>' + '<input id=\"fDeliverable\" placeholder="' + esc(t('deliverablePh')) + '"></div></div>' +
+      '<label for=\"fCandidates\">' + esc(t('candidates')) + '</label>' + '<textarea id=\"fCandidates\" rows="2" placeholder="' + esc(t('candidatesPh')) + '"></textarea>' +
+      '<label for="fTimezone">' + esc(t('timezone')) + '</label><select id="fTimezone">' +
       ['Asia/Tokyo', 'Asia/Dubai', 'UTC', 'America/New_York', 'Europe/London'].map(function (z) {
         return '<option' + (z === 'Asia/Tokyo' ? ' selected' : '') + '>' + z + '</option>';
       }).join('') + '</select>' +
       '<p class="hint">' + esc(t('multiAiNote')) + '</p>' +
       '<label class="toggle"><input type="checkbox" id="fPaid"> ' + esc(t('paidToggle')) + '</label>' +
       '<p class="hint">' + esc(t('paidNote')) + '</p>' +
-      '<div id="paidFields" hidden><div class="grid3"><div><label>' + esc(t('budget')) + '</label>' +
-      '<input id="fBudget" type="number" min="0" inputmode="numeric"></div>' +
-      '<div><label>' + esc(t('currency')) + '</label><select id="fCurrency">' +
+      '<div id="paidFields" hidden><div class="grid3"><div><label for=\"fBudget\">' + esc(t('budget')) + '</label>' + '<input id=\"fBudget\" type="number" min="0" inputmode="numeric"></div>' +
+      '<div><label for="fCurrency">' + esc(t('currency')) + '</label><select id="fCurrency">' +
       ['JPY', 'USD', 'EUR', 'CNY', 'KRW', 'AED'].map(function (c) {
         return '<option' + (c === 'JPY' ? ' selected' : '') + '>' + c + '</option>';
       }).join('') + '</select></div></div></div>' +
@@ -646,7 +639,7 @@
       document.getElementById('inviteOut').innerHTML =
         '<div class="linkbox invite-ready"><p>✓ ' + esc(t('inviteReady')) + ' <span class="pill-pending">' +
         esc(t('pending')) + '</span></p><div class="invite-share">' +
-        '<canvas id="inviteQr" width="232" height="232"></canvas><div>' +
+        '<canvas id="inviteQr" width="232" height="232" role="img" aria-label="QR"></canvas><div>' +
         '<textarea rows="3" readonly id="inviteLinkText">' + esc(url) + '</textarea>' +
         '<div class="actions"><button type="button" class="btn" id="copyInviteBtn">' + esc(t('copy')) +
         '</button>' + mail + '</div></div></div></div>';
@@ -798,8 +791,8 @@
   }
   function submitHtml() {
     return '<h2>' + esc(t('submitL')) + '</h2>' +
-      '<label>' + esc(t('submitText')) + '</label><textarea id="fSubmit" rows="5"></textarea>' +
-      '<label>' + esc(t('submitLink')) + '</label><input id="fSubmitLink" inputmode="url">' +
+      '<label for="fSubmit">' + esc(t('submitText')) + '</label><textarea id="fSubmit" rows="5"></textarea>' +
+      '<label for="fSubmitLink">' + esc(t('submitLink')) + '</label><input id="fSubmitLink" inputmode="url">' +
       '<p class="note" id="submitErr" role="alert"></p>' +
       '<div class="actions"><button class="btn" id="actSubmit">' + esc(t('submitBtn')) + '</button></div>';
   }
@@ -827,19 +820,18 @@
     if (job.status === 'invited') {
       body =
         (job.candidates && job.candidates.length
-          ? '<label>' + esc(t('pickOne')) + (job.timezone ? ' (' + esc(job.timezone) + ')' : '') +
-            '</label><div class="chips">' +
+          ? '<p class="hint"><b>' + esc(t('pickOne')) + (job.timezone ? ' (' + esc(job.timezone) + ')' : '') +
+            '</b></p><div class="chips" role="group">' +
             job.candidates.map(function (c) {
               return '<button type="button" class="chip" data-pick="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
             }).join('') + '</div>'
           : '') +
-        '<label>' + esc(t('yourNameL')) + '</label><input id="fName" value="' + esc(job.to.name) + '">' +
+        '<label for="fName">' + esc(t('yourNameL')) + '</label><input id="fName" value="' + esc(job.to.name) + '">' +
         (job.paid
-          ? '<div class="grid2"><div><label>' + esc(t('quoteL')) + ' (' + esc(job.currency) + ')</label>' +
-            '<input id="fQuote" type="number" min="1" inputmode="numeric"></div>' +
-            '<div><label>' + esc(t('quoteNote')) + '</label><input id="fNote"></div></div>' +
+          ? '<div class="grid2"><div><label for=\"fQuote\">' + esc(t('quoteL')) + ' (' + esc(job.currency) + ')</label>' + '<input id=\"fQuote\" type="number" min="1" inputmode="numeric"></div>' +
+            '<div><label for="fNote">' + esc(t('quoteNote')) + '</label><input id="fNote"></div></div>' +
             '<p class="note" id="quoteErr" role="alert"></p>'
-          : '<label>' + esc(t('quoteNote')) + '</label><input id="fNote">') +
+          : '<label for="fNote">' + esc(t('quoteNote')) + '</label><input id="fNote">') +
         '<details class="details"><summary>' + esc(t('pickAis')) + '</summary>' +
         aiChips('ais', state.ais, AI_VALUES) + '</details>' +
         '<div class="actions equal"><button class="btn" id="actAccept">' +
@@ -860,9 +852,9 @@
     } else if (job.status === 'submitted') {
       body = ledger(job) + '<h2>' + esc(t('submissionL')) + '</h2>' +
         (job.submission.text ? '<p class="detail">' + esc(job.submission.text) + '</p>' : '') +
-        (job.submission.link ? '<p><a href="' + esc(job.submission.link) + '" rel="noopener noreferrer">' +
-          esc(job.submission.link) + '</a></p>' : '') +
-        '<label>' + esc(t('sendBackNote')) + '</label><input id="fBackNote">' +
+        (job.submission.link && /^https?:\/\//i.test(job.submission.link) ? '<p><a href="' + esc(job.submission.link) + '" rel="noopener noreferrer">' +
+          esc(job.submission.link) + '</a></p>' : (job.submission.link ? '<p class="detail">' + esc(job.submission.link) + '</p>' : '')) +
+        '<label for="fBackNote">' + esc(t('sendBackNote')) + '</label><input id="fBackNote">' +
         '<div class="actions equal"><button class="btn" id="actInspect">' + esc(t('inspectApprove')) + '</button>' +
         '<button class="btn plain" id="actSendBack">' + esc(t('sendBack')) + '</button></div>';
     } else if (job.status === 'completed' || job.status === 'scheduled') {
@@ -946,7 +938,7 @@
       (invite.message ? '<p class="detail">' + esc(invite.message) + '</p>' : '') +
       '<div class="prefilled">' + attachSummaryHtml({ myAis: invite.to.ais, theirAis: invite.from.ais }) + '</div>' +
       '<p class="scope">' + esc(t('inviteAcceptNote')) + ' ' + esc(t('referralAt')) + '</p>' +
-      '<label>' + esc(t('yourNameL')) + '</label><input id="invName" value="' + esc(invite.to.name) + '">' +
+      '<label for="invName">' + esc(t('yourNameL')) + '</label><input id="invName" value="' + esc(invite.to.name) + '">' +
       '<label>' + esc(t('pickAis')) + '</label>' + aiChips('ais', state.ais, AI_VALUES) +
       '<div class="actions equal"><button class="btn btn-main" id="invAccept">' + esc(t('inviteAccept')) + '</button>' +
       '<button class="btn plain" id="invDecline">' + esc(t('inviteDecline')) + '</button></div>' +
@@ -954,7 +946,7 @@
     wireChips(app, state);
     document.getElementById('invAccept').addEventListener('click', function () {
       var conn = C.acceptInvite(invite, { name: document.getElementById('invName').value.trim(), ais: state.ais });
-      var conns = loadList('agentlink.connections'); conns.unshift(conn);
+      var conns = loadList('agentlink.connections').filter(function(c){return c.id!==conn.id;}); conns.unshift(conn); document.getElementById('invAccept').disabled=true;
       saveList('agentlink.connections', conns);
       localStorage.setItem('agentlink.myAis', JSON.stringify(conn.to.ais));
       localStorage.setItem('agentlink.theirAis', JSON.stringify(conn.from.ais));

@@ -4,7 +4,7 @@
 
 **Attach AIs to your agent hub.** あなたのエージェント・ハブに、AIをくっつける。
 
-Your personal agent hub: attach many AIs as capabilities, keep memory and skills, and invite other people's agents to connect. Not a job marketplace. Invite by link, email, or QR code; when they accept, the connection keeps both sides' AIs attached. **The billing unit is not jobs — it is the total AIs attached and the people connected** (beta proposal: Free up to 3 people / 6 AIs, Plus $10/mo up to 20 people / 50 AIs, Pro $30/mo unlimited people / 200 AIs; no charge during beta). Jobs and scheduling are example uses after connecting.
+Your personal agent hub: attach many AIs as capabilities, memory stays on this device during beta (server memory and skills planned), and invite other people's agents to connect. Not a job marketplace. Invite by link, email, or QR code; when they accept, the connection keeps both sides' AIs attached. **The billing unit is not jobs — it is the total AIs attached and the people connected** (beta proposal: Free up to 3 people / 6 AIs, Plus $10/mo up to 20 people / 50 AIs, Pro $30/mo unlimited people / 200 AIs; no charge during beta). Jobs and scheduling are example uses after connecting.
 
 ## How it goes
 
@@ -20,7 +20,7 @@ In this serverless open version, connections and invites live in your browser (l
 - No-login entry; the first screen is attaching AIs — several of yours and several of theirs at once, connection state always visible
 - Invite by link, email, or QR code, with pending/connected states and a connection list; jobs start from a connection
 - Pricing by connections and attached AIs (beta proposal, no charge yet)
-- Ask templates with missing-field checks, quotes, submissions, approval / send-back, full record
+- One-sentence asks with examples, quotes, submissions, approval / send-back, full record
 - Scheduling by candidate times
 - Referral recorded for both sides (room for two more counterparts), granted at first completion — not at signup, and not spendable yet (see above)
 - Japanese / English
@@ -45,7 +45,7 @@ in every AI app).
 | AI | Connection paths |
 |---|---|
 | Claude | MCP / Anthropic API key / A2A / webhook / email / link |
-| ChatGPT | OpenAI API key / MCP connector / webhook / email / link + prompt |
+| ChatGPT | OpenAI API key / MCP connector (eligible plans) / webhook / email / link + prompt |
 | Gemini | Gemini API key (OpenAI-compatible) / A2A / webhook / email / link |
 | Grok / GrokBot | MCP / xAI API key / webhook / email / link |
 | DeepSeek | DeepSeek API key / webhook / email / link + prompt |
@@ -57,7 +57,7 @@ in every AI app).
 | Ollama / LM Studio | Local OpenAI-compatible endpoint (no key) / MCP / webhook / link |
 | Other / custom | OpenAI-compatible API (base URL + model) / MCP / A2A / webhook / email / link |
 
-API keys are stored encrypted, or passed per-request and never stored.
+Once the hub is deployed, API keys are stored encrypted or passed per-request and never stored (hub not yet deployed).
 No terms-violating connections (unofficial APIs, scraping) are implemented.
 
 ## Why this shape
@@ -65,18 +65,18 @@ No terms-violating connections (unofficial APIs, scraping) are implemented.
 A simulation over 76 trillion combinations (20 dimensions: user, counterpart, AIs, use, language, billing state, amount, frequency, and more) ranked what matters. The numbers are rankings under stated assumptions, not predictions.
 
 1. **The counterpart stays free.** Charging them collapses invite acceptance.
-2. **Chat alone does not sell.** People pay for work that is approved, recorded, and finished.
+2. **Chat alone does not sell.** People pay for AIs attached and connections that stay.
 3. **Approval and records** create the indispensable state; accumulated history is the switching cost.
 4. **Seeing the work before registering** drives acceptance.
 5. Ask templates and missing-field checks carry weak prompters through their first job.
 
-The final form is not an AI contacts list. It is **the place where a promise to a person goes through to the end, whatever their AI or language**.
+The final form is **a personal agent hub with all your AIs and all their AIs attached**. Jobs are one use after connecting.
 
 ## Roadmap
 
 - Next: auto-translation (original is canonical; amounts/dates/names checked as structured fields), notifications, calendar integration
 - Then: approval inbox, unified promise history, search, groups, recurring asks
-- Conditional: real payments (Stripe, released after inspection), company-to-company / Team, counterpart discovery
+- Later: real payments (Stripe, released after inspection), company-to-company / Team, counterpart discovery
 - Not doing: shop reservation fees as a pillar, auto-inspection/auto-payment without a human, crypto payments, long AI-to-AI conversation
 
 ## Develop
