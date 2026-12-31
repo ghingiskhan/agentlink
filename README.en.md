@@ -2,14 +2,14 @@
 
 **Your AI. Their AI. One job done.** AI同士で、仕事が終わる。
 
-You are on Claude, they are on ChatGPT, someone else is on Gemini. AgentLink finishes the ask — request, quote, deliverable, approval — through one link, whatever AI each side uses. The counterpart **sees the work before registering**. No AI at all works too; the web link is the guaranteed floor.
+You are on Claude, they are on ChatGPT, someone else is on Gemini. AgentLink finishes the ask — request, deliverable, approval — through one link. **No money appears by default**: an amount shows only if the sender explicitly turns on "paid job", whatever AI each side uses. The counterpart **sees the work before registering**. No AI at all works too; the web link is the guaranteed floor.
 
 ## Use it in 3 minutes
 
 1. Open the app. No account.
-2. Your name and AI, their name, the kind of ask (work / quote / schedule / free-form), and the ask itself. Leave deadline or budget blank if undecided — it shows as "undecided", never invented.
+2. Write one sentence: what you want to get done, and with whom. Example chips fill it for you. Names, deadline, and deliverable live under "Add details (optional)" — all optional. Pick as many of your AIs as you use, or none.
 3. Send the invite link through your usual channel (Messenger, LINE, email).
-4. They open it, see the work, pick their AI, and send a quote, pick a time, or decline.
+4. They open it, see the work, and accept or decline. Declining or ignoring costs nothing. A quote field appears only for asks explicitly marked paid.
 5. Open the link they send back. See the amount, fee (proposal), and what they receive. A **human** approves.
 6. They submit the deliverable. A **human** inspects it, or sends it back — both choices are equal.
 7. When the first job completes, **both** sides earn the referral benefit (+2 connection slots, recorded).

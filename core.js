@@ -19,18 +19,33 @@
     return String(s == null ? '' : s).trim().slice(0, max || 2000);
   }
 
+  function aiList(list, single) {
+    var out = [];
+    (Array.isArray(list) ? list : (single ? [single] : [])).forEach(function (a) {
+      a = clean(a, 30);
+      if (a && a !== 'None' && out.indexOf(a) < 0) out.push(a);
+    });
+    return out.slice(0, 9);
+  }
+
   function createJob(input) {
     input = input || {};
+    /* Money is opt-in only. Unless the sender explicitly marks a paid job,
+       no budget is stored and none is ever shown or asked for. */
+    var paid = input.paid === true;
+    var fromAis = aiList(input.fromAis, input.fromAi);
+    var toAis = aiList(input.toAis, input.toAi);
     var job = {
       v: 1,
       id: id(),
-      type: ['work', 'quote', 'schedule', 'free'].indexOf(input.type) >= 0 ? input.type : 'work',
-      from: { name: clean(input.fromName, 60), ai: clean(input.fromAi, 30) || 'None' },
-      to: { name: clean(input.toName, 60), ai: clean(input.toAi, 30) || '' },
-      title: clean(input.title, 140),
+      type: ['work', 'quote', 'schedule', 'free'].indexOf(input.type) >= 0 ? input.type : 'free',
+      paid: paid,
+      from: { name: clean(input.fromName, 60), ai: fromAis[0] || 'None', ais: fromAis },
+      to: { name: clean(input.toName, 60), ai: toAis[0] || '', ais: toAis },
+      title: clean(input.title, 280),
       detail: clean(input.detail, 4000),
       deadline: clean(input.deadline, 40),        // '' means undecided, never invented
-      budget: input.budget === '' || input.budget == null ? null : Number(input.budget),
+      budget: !paid || input.budget === '' || input.budget == null ? null : Number(input.budget),
       currency: clean(input.currency, 8) || 'JPY',
       deliverable: clean(input.deliverable, 200),
       candidates: Array.isArray(input.candidates) ? input.candidates.map(function (c) { return clean(c, 60); }).filter(Boolean).slice(0, 6) : [],
@@ -54,13 +69,21 @@
   function accept(job, opts) {
     opts = opts || {};
     var j = clone(job);
-    if (opts.ai) j.to.ai = clean(opts.ai, 30);
+    var ais = aiList(opts.ais, opts.ai);
+    if (ais.length) { j.to.ais = ais; j.to.ai = ais[0]; }
     if (opts.name) j.to.name = clean(opts.name, 60);
-    if (j.type === 'schedule') {
+    if (j.type === 'schedule' && opts.picked) {
       j.picked = clean(opts.picked, 60);
       j.status = 'scheduled';
       push(j, j.to.name, 'scheduled', j.picked);
       return completeReferral(j);
+    }
+    if (!j.paid) {
+      /* Unpaid ask: accepting never creates a quote or an amount. */
+      j.quote = null;
+      j.status = 'accepted';
+      push(j, j.to.name, 'accepted', clean(opts.note, 1000));
+      return j;
     }
     var amount = opts.quote === '' || opts.quote == null ? j.budget : Number(opts.quote);
     j.quote = { amount: amount, note: clean(opts.note, 1000), at: now() };
@@ -72,7 +95,8 @@
   function decline(job, opts) {
     opts = opts || {};
     var j = clone(job);
-    if (opts.ai) j.to.ai = clean(opts.ai, 30);
+    var ais = aiList(opts.ais, opts.ai);
+    if (ais.length) { j.to.ais = ais; j.to.ai = ais[0]; }
     j.status = 'declined';
     push(j, j.to.name, 'declined', clean(opts.note, 500));
     return j;
@@ -90,7 +114,7 @@
   function submit(job, opts) {
     opts = opts || {};
     var j = clone(job);
-    if (['amount_approved', 'sent_back', 'quoted'].indexOf(j.status) < 0) {
+    if (['accepted', 'amount_approved', 'sent_back', 'quoted'].indexOf(j.status) < 0) {
       throw new Error('submit requires an approved or sent-back job, got ' + j.status);
     }
     j.submission = { text: clean(opts.text, 6000), link: clean(opts.link, 500), at: now() };
@@ -160,7 +184,7 @@
     switch (job.status) {
       case 'invited': return iAmTo ? 'you' : 'them';
       case 'quoted': return iAmFrom ? 'you' : 'them';
-      case 'amount_approved': case 'sent_back': return iAmTo ? 'you' : 'them';
+      case 'accepted': case 'amount_approved': case 'sent_back': return iAmTo ? 'you' : 'them';
       case 'submitted': return iAmFrom ? 'you' : 'them';
       default: return 'done';
     }

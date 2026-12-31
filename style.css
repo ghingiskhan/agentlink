@@ -35,7 +35,8 @@ main{max-width:1060px;margin:0 auto;padding:0 22px 72px}
 .foot p{margin:4px 0}
 
 /* home: inbox left, letter right. Quiet outside, dense inside. */
-.home{display:grid;grid-template-columns:340px 1fr;gap:56px;padding-top:36px}
+.home{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-top:36px}
+.entry{max-width:680px}
 h1{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.45;margin:0 0 8px}
 h2{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--grey);
   margin:0 0 10px;text-transform:uppercase}
@@ -69,7 +70,22 @@ h2{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--grey);
 .btn.decide{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.plain{background:#fff;color:var(--ink);border-color:var(--line);font-weight:500}
 .btn:disabled{opacity:.45;cursor:default}
-.err{color:var(--accent);font-size:13.5px;margin-top:12px;min-height:1.4em}
+.err{color:var(--grey);font-size:13.5px;margin-top:12px;min-height:1.4em}
+.note{color:var(--grey);font-size:13.5px;margin-top:12px;min-height:1.4em}
+.ask{font-size:17px;line-height:1.6;padding:14px}
+.examples{margin-top:10px}
+.chip.example{font-size:13px;color:var(--grey);text-align:left}
+.details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.details summary{cursor:pointer;color:var(--grey);font-size:14px;min-height:36px}
+.toggle{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14.5px;margin-top:24px}
+.toggle input{width:auto}
+.actions.equal .btn{flex:1}
+.quiet{margin-top:44px;border-top:1px solid var(--line);padding-top:20px}
+.quiet li{color:var(--grey);font-size:14px;margin:6px 0}
+.crow{display:flex;justify-content:space-between;gap:18px;padding:10px 2px;
+  border-bottom:1px solid var(--line);font-size:14px}
+.crow .who{font-weight:600}
+.crow .what{color:var(--grey);text-align:right}
 
 /* the letter: an invite/job as it arrives */
 .letter{max-width:680px;margin:40px auto 0}
