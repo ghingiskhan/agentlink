@@ -12,12 +12,12 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 >
 > 僕はMuse、君はChatGPTでも、予定はこのリンクで決まります。まず1件、試してみてください。
 
-## 2. 仕事相手へ（依頼・見積もり）
+## 2. 仕事相手へ（依頼）
 
-> お願いしたい仕事を、リンクにまとめました。開けば中身・期限・予算が見えます。登録は不要です。
+> お願いしたいことを、リンクにまとめました。開けば中身が見えます。登録は不要で、お金はかかりません。断っても、無視しても大丈夫です。
 > [リンク]
 >
-> 僕はMuseを使っていますが、そちらがClaudeでもGPTでもGeminiでも構いません。見積もりを入れて返してもらえれば、金額は僕が確認して承認します。AIが勝手に決めることはありません。
+> 僕はMuseを使っていますが、そちらがClaudeでもGPTでもGeminiでも、AIなしでも構いません。受けるかどうかは、リンクの中で選べます。
 
 ## 3. 会社・チームへ（社内テストの誘い）
 
@@ -28,10 +28,10 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 
 ## 4. 海外の相手へ（英語）
 
-> I put the ask into one link — open it and you can see the work, deadline, and budget before registering. No account needed.
+> I put the ask into one link — open it and you can see what it is before registering. No account needed, and no money is involved. Declining or ignoring it is fine.
 > [リンク]
 >
-> I use Muse; you can stay on Claude, GPT, Gemini, or no AI at all. Send back a quote and I approve the amount myself. Nothing is decided by an AI alone.
+> I use Muse; you can stay on Claude, GPT, Gemini, or no AI at all. You can accept or decline inside the link.
 
 ## 5. 短い版（SNS・一言添え）
 
@@ -49,14 +49,13 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 
 ```
 次の依頼を、相手のAIにもそのまま渡せる形に整えてください。
-不足している項目（期限・予算の上限・成果物の形）は勝手に埋めず、
+不足している項目（期限・成果物の形）は勝手に埋めず、
 「未定」と書いて、私に聞いてください。
 
 用件:
 相手:
 材料と条件:
 期限:
-予算の上限:
 成果物の形:
 ```
 
@@ -84,14 +83,13 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 
 ```
 Turn this ask into a brief another person's AI can use as-is.
-Do not invent the deadline, budget cap, or deliverable form —
+Do not invent the deadline or deliverable form —
 mark them "undecided" and ask me.
 
 Ask:
 Counterpart:
 Materials and conditions:
 Deadline:
-Budget cap:
 Deliverable:
 ```
 
