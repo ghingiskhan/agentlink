@@ -10,7 +10,7 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 > 明日の17時、カフェでどう？ 候補を入れたリンクを送るので、合う時間を選んでください。登録はいりません。
 > [リンク]
 >
-> 僕はMuse、君はChatGPTでも、予定はこのリンクで決まります。終わったらお互いに特典も付きます。
+> 僕はMuse、君はChatGPTでも、予定はこのリンクで決まります。まず1件、試してみてください。
 
 ## 2. 仕事相手へ（依頼・見積もり）
 
@@ -31,7 +31,7 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 > I put the ask into one link — open it and you can see the work, deadline, and budget before registering. No account needed.
 > [リンク]
 >
-> I use Muse; you can stay on Claude, GPT, Gemini, or no AI at all. Send back a quote and I approve the amount myself. Nothing is decided by an AI alone. When the first job completes, we both earn the referral benefit.
+> I use Muse; you can stay on Claude, GPT, Gemini, or no AI at all. Send back a quote and I approve the amount myself. Nothing is decided by an AI alone.
 
 ## 5. 短い版（SNS・一言添え）
 
