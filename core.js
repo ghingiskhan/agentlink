@@ -28,7 +28,7 @@
       a = clean(a, 30);
       if (a && a !== 'None' && out.indexOf(a) < 0) out.push(a);
     });
-    return out.slice(0, 9);
+    return out.slice(0, 12);
   }
 
   /* Attachments: several AIs per side, each with roles. Strings get the
@@ -45,7 +45,7 @@
       out.push({ name: name, roles: roles.length ? roles : defaultRoles.slice(),
         provider: clean(a && a.provider, 30), model: clean(a && a.model, 80) });
     });
-    return out.slice(0, 9);
+    return out.slice(0, 12);
   }
   function syncAis(person) {
     person.ais = (person.aiAttachments || []).map(function (a) { return a.name; });
@@ -267,7 +267,7 @@
     var invite = {
       v: 1, kind: 'invite', id: 'i' + id().slice(1),
       from: person(input.fromName, input.fromAis, ['draft', 'review']),
-      to: person(input.toName, input.toAis, ['draft', 'review', 'quote', 'submit']),
+      to: person(input.toName, input.toAis, ['draft', 'review']),
       email: clean(input.email, 200).toLowerCase(),
       message: clean(input.message, 500),
       status: 'pending', createdAt: now(), events: []
@@ -281,7 +281,7 @@
     if (invite.status !== 'pending') throw new Error('invite is not pending: ' + invite.status);
     var to = person(opts.name || invite.to.name,
       (opts.ais && opts.ais.length) ? opts.ais : invite.to.ais,
-      ['draft', 'review', 'quote', 'submit']);
+      ['draft', 'review']);
     var connection = {
       v: 1, kind: 'connection', id: 'c' + id().slice(1), inviteId: invite.id,
       from: JSON.parse(JSON.stringify(invite.from)), to: to,
