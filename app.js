@@ -537,19 +537,19 @@
   }
 
   /* Original emblem: two interlocking rings joined by a bridge bar,
-     geometric line work in brass and vermilion. No figure. */
+     geometric line work in mint and deep teal. No figure. */
   function emblemHtml() {
     return '<svg viewBox="0 0 320 340" role="presentation" focusable="false">' +
-      '<circle cx="118" cy="150" r="78" fill="none" stroke="#a87c2a" stroke-width="10"/>' +
-      '<circle cx="202" cy="150" r="78" fill="none" stroke="#c73e1d" stroke-width="10"/>' +
-      '<rect x="118" y="143" width="84" height="14" fill="#fff8ec"/>' +
-      '<circle cx="118" cy="150" r="14" fill="#fff8ec"/>' +
-      '<circle cx="202" cy="150" r="14" fill="#fff8ec"/>' +
-      '<line x1="60" y1="262" x2="260" y2="262" stroke="#a87c2a" stroke-width="3"/>' +
-      '<circle cx="60" cy="262" r="7" fill="#c73e1d"/>' +
-      '<circle cx="160" cy="262" r="7" fill="#fff8ec"/>' +
-      '<circle cx="260" cy="262" r="7" fill="#a87c2a"/>' +
-      '<text x="160" y="312" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="6" fill="#d8cbb2">AGENTLINK</text></svg>';
+      '<circle cx="118" cy="150" r="78" fill="none" stroke="#3ec6a7" stroke-width="10"/>' +
+      '<circle cx="202" cy="150" r="78" fill="none" stroke="#83f2d4" stroke-width="10"/>' +
+      '<rect x="118" y="143" width="84" height="14" fill="#eafff7"/>' +
+      '<circle cx="118" cy="150" r="14" fill="#eafff7"/>' +
+      '<circle cx="202" cy="150" r="14" fill="#eafff7"/>' +
+      '<line x1="60" y1="262" x2="260" y2="262" stroke="#3ec6a7" stroke-width="3"/>' +
+      '<circle cx="60" cy="262" r="7" fill="#83f2d4"/>' +
+      '<circle cx="160" cy="262" r="7" fill="#eafff7"/>' +
+      '<circle cx="260" cy="262" r="7" fill="#3ec6a7"/>' +
+      '<text x="160" y="312" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="6" fill="#b7d8cc">AGENTLINK</text></svg>';
   }
 
   function renderHome() {
