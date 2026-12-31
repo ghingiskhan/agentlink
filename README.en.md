@@ -32,6 +32,11 @@ Cancelling does not delete connections or history. You shrink to the free tier (
 - The identical 12 AI cards on both sides, with counts always visible (e.g. your side 3/12 ⇄ their side 3/12)
 - Invite by link, email, or QR code, with pending/connected states and a connection list
 - Japanese / English switch
+- Portable context pack: write preferences, decisions, and constraints once; carry them to any AI as paste-ready text or JSON (export/import), with a per-connection share scope (none / summary / full)
+- Second opinion: one question becomes a paste-ready prompt for every attached AI on both sides; paste answers back and compare side by side
+- Pause-all kill switch, permission scope per AI (read / draft / act only with approval, same choices both sides), and a visible audit log (attach, invite, pause, and more)
+- AI cost tracker: monthly cost per AI, total, and an overlap warning for paid AIs in the same group
+- In the beta these run on this device (localStorage); automatic sync and hub-side enforcement come after hub deployment (planned). Evidence shown in-app: 77% multi-AI weekly, 60% rerun in a second tool (Glean 2026 via chatday), average 4 paid AIs at $66/mo (Bango)
 
 ## What it does not do (honestly)
 

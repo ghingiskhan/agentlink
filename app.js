@@ -38,7 +38,7 @@
       inviteMail: 'メールで送る', copy: 'リンクをコピー', copied: 'コピーしました',
       copyFail: 'コピーできませんでした。長押しでコピーしてください',
       connectionsT: 'あなたの接続', noConnections: 'まだ接続はありません。上の招待から始められます。',
-      pending: '招待中（返事待ち）', acceptedSt: '接続済み', someone: '誰か',
+      pending: '招待中（返事待ち）', acceptedSt: '接続済み', someone: '誰か', pausedPill: '一時停止中', pausedNote: '全接続を一時停止中です。再開すると招待を作れます。',
       inviteFrom: 'さんからの招待', inviteAccept: '受けてつながる', inviteDecline: '断る',
       inviteFreeFirst: 'あなたは無料です。課金は招待した側だけです。',
       inviteScopeT: '受ける前に見える範囲',
@@ -110,7 +110,7 @@
       inviteMail: 'Send by email', copy: 'Copy link', copied: 'Copied',
       copyFail: 'Copy failed — select and copy manually',
       connectionsT: 'Your connections', noConnections: 'No connections yet. Start with an invite above.',
-      pending: 'Invite pending', acceptedSt: 'Connected', someone: 'Someone',
+      pending: 'Invite pending', acceptedSt: 'Connected', someone: 'Someone', pausedPill: 'Paused', pausedNote: 'All connections are paused. Resume to create invites.',
       inviteFrom: 'Invite from', inviteAccept: 'Accept & connect', inviteDecline: 'Decline',
       inviteFreeFirst: 'You are free. Only the person who invited you pays.',
       inviteScopeT: 'What is visible before you accept',
@@ -265,6 +265,7 @@
     var rows = conns.map(function (c) {
       return '<div class="conn-row"><div><b>' + esc(c.from.name || t('someone')) + ' ⇄ ' +
         esc(c.to.name || t('someone')) + '</b> <span class="pill-done">✓ ' + esc(t('acceptedSt')) + '</span>' +
+        (window.AgentLinkHub && window.AgentLinkHub.isPaused() ? ' <span class="pill-pending">' + esc(t('pausedPill')) + '</span>' : '') +
         '<div class="conn-ais">' + esc(t('youSide')) + ' ' + (c.from.ais || []).length + ': ' + esc(aisText(c.from)) +
         ' ⇄ ' + esc(t('themSide')) + ' ' + (c.to.ais || []).length + ': ' + esc(aisText(c.to)) + '</div></div></div>';
     }).join('');
@@ -323,9 +324,11 @@
       '<input id="invEmail" type="email" autocomplete="email"></div>' +
       '<div><label for="invMsg">' + esc(t('inviteMsg')) + '</label><input id="invMsg"></div></div>' +
       '<div class="actions"><button type="button" class="btn btn-main" id="inviteCreateBtn">' +
-      esc(t('inviteCreate')) + '</button></div><div id="inviteOut"></div></section>' +
+      esc(t('inviteCreate')) + '</button></div><p class="note" id="pausedNote" role="status"></p>' +
+      '<div id="inviteOut"></div></section>' +
       '<section class="step" id="connections"><h2>' + esc(t('connectionsT')) + '</h2>' +
       '<div id="connList">' + connectionsHtml() + '</div></section>' +
+      '<div id="hubToolsWrap"></div>' +
       pricingHtml() +
       '<section class="band"><h2>' + esc(t('connectT')) + '</h2>' +
       '<p class="lede">' + esc(t('connectLede')) + '</p></section>' +
@@ -342,6 +345,32 @@
       localStorage.setItem('agentlink.theirAis', JSON.stringify(state.theirAis));
       localStorage.setItem('agentlink.ais', JSON.stringify(state.myAis));
     }
+    function hubCtx() {
+      return { lang: lang, myAis: state.myAis, theirAis: state.theirAis,
+        youSide: t('youSide'), themSide: t('themSide'), someone: t('someone'),
+        esc: esc, aiLabel: aiLabel, copyText: copyText,
+        connections: loadList('agentlink.connections'),
+        refreshHub: refreshHub,
+        onPausedChange: function () {
+          refreshHub();
+          document.getElementById('connList').innerHTML = connectionsHtml();
+          wireCopyInvite(); syncPaused();
+        } };
+    }
+    function refreshHub() {
+      var wrap = document.getElementById('hubToolsWrap');
+      if (!wrap || !window.AgentLinkHub) return;
+      wrap.innerHTML = window.AgentLinkHub.html(hubCtx());
+      window.AgentLinkHub.wire(hubCtx());
+    }
+    function syncPaused() {
+      var paused = window.AgentLinkHub && window.AgentLinkHub.isPaused();
+      var btn = document.getElementById('inviteCreateBtn');
+      if (btn) btn.disabled = !!paused;
+      var note = document.getElementById('pausedNote');
+      if (note) note.textContent = paused ? t('pausedNote') : '';
+    }
+    refreshHub(); syncPaused();
     app.querySelectorAll('[data-attach]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var side = btn.getAttribute('data-attach');
@@ -355,9 +384,12 @@
         btn.querySelector('.aicard-state').textContent =
           on ? '✓ ' + t('attached') : '＋ ' + t('attach');
         refresh();
+        if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'attach' : 'detach', side + ': ' + value);
+        refreshHub();
       });
     });
     document.getElementById('inviteCreateBtn').addEventListener('click', function () {
+      if (window.AgentLinkHub && window.AgentLinkHub.isPaused()) { syncPaused(); return; }
       var from = document.getElementById('invFrom').value.trim();
       if (from) localStorage.setItem('agentlink.name', from);
       var invite = C.createInvite({ fromName: from, fromAis: state.myAis,
@@ -384,8 +416,10 @@
       document.getElementById('copyInviteBtn').addEventListener('click', function () {
         copyText(url, this);
       });
+      if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_created',
+        (invite.to.name || invite.email || t('someone')));
       document.getElementById('connList').innerHTML = connectionsHtml();
-      wireCopyInvite();
+      wireCopyInvite(); refreshHub();
     });
     function wireCopyInvite() {
       app.querySelectorAll('[data-copy-invite]').forEach(function (btn) {
@@ -443,6 +477,7 @@
           if (el) el.textContent = T[lang].countOf(state[s].length);
         });
         document.getElementById('balanceTop').innerHTML = balanceHtml(state);
+        if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'attach' : 'detach', side + ': ' + value);
       });
     });
     document.getElementById('invAccept').addEventListener('click', function () {
@@ -454,6 +489,7 @@
       localStorage.setItem('agentlink.myAis', JSON.stringify(conn.to.ais));
       localStorage.setItem('agentlink.theirAis', JSON.stringify(conn.from.ais));
       localStorage.setItem('agentlink.scopeChoice.' + conn.id, document.getElementById('scopeChoice').value);
+      if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_accepted', conn.from.name || '');
       this.disabled = true;
       document.getElementById('invOut').innerHTML = '<div class="referral"><b>✓ ' +
         esc(t('connectedDone')) + '</b><p>' +
@@ -463,6 +499,7 @@
         '<p><a class="btn" href="./#connections">' + esc(t('connectionsT')) + ' →</a></p></div>';
     });
     document.getElementById('invDecline').addEventListener('click', function () {
+      if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_declined', invite.from.name || '');
       document.getElementById('invOut').innerHTML =
         '<p class="scope">' + esc(t('ignoreNote')) + '</p>';
     });
@@ -480,7 +517,7 @@
       }
     }
     renderHome();
-    if (['#pricing', '#connect', '#connections'].indexOf(location.hash) >= 0) {
+    if (['#pricing', '#connect', '#connections', '#hubTools'].indexOf(location.hash) >= 0) {
       var el = document.querySelector(location.hash);
       if (el) el.scrollIntoView();
     }

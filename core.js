@@ -389,6 +389,83 @@
     }
   }
 
+  /* --- portable context pack, second opinion, governance, costs ---
+     Pure helpers for the static beta: the browser keeps state in
+     localStorage; a deployed hub later enforces the same scopes. */
+  var SHARE_SCOPES = ['none', 'summary', 'full'];
+  var PERMISSION_SCOPES = ['read', 'draft', 'act'];
+  /* Capability groups used only to flag possible paid overlap. */
+  var AI_GROUPS = {
+    'Claude': 'general', 'ChatGPT': 'general', 'Gemini': 'general',
+    'Grok': 'general', 'DeepSeek': 'general', 'Mistral': 'general',
+    'Copilot': 'general', 'Meta AI': 'general', 'Muse': 'general',
+    'Perplexity': 'research', 'Ollama / LM Studio': 'local', 'Other': 'other'
+  };
+
+  function normalizeContextPack(pack) {
+    pack = pack && typeof pack === 'object' ? pack : {};
+    return {
+      v: 1,
+      preferences: clean(pack.preferences, 4000),
+      decisions: clean(pack.decisions, 4000),
+      constraints: clean(pack.constraints, 4000)
+    };
+  }
+  /* What a connection may see: none = nothing, summary = preferences
+     only, full = preferences + decisions + constraints. */
+  function contextPackForScope(pack, scope) {
+    var p = normalizeContextPack(pack);
+    if (scope === 'full') return p;
+    if (scope === 'summary') return { v: 1, preferences: p.preferences, decisions: '', constraints: '' };
+    return { v: 1, preferences: '', decisions: '', constraints: '' };
+  }
+  function contextPrompt(pack, scope, aiName, lang) {
+    var p = contextPackForScope(pack, scope || 'full');
+    var ja = lang !== 'en';
+    var lines = [ja ? '以下は私の共通コンテキストです。今後の回答で前提としてください。'
+                    : 'This is my shared context. Treat it as given in your answers.'];
+    if (aiName) lines.push((ja ? '宛先AI: ' : 'For: ') + clean(aiName, 40));
+    if (p.preferences) lines.push((ja ? '好み・進め方: ' : 'Preferences: ') + p.preferences);
+    if (p.decisions) lines.push((ja ? '決めたこと: ' : 'Decisions already made: ') + p.decisions);
+    if (p.constraints) lines.push((ja ? '制約・守ること: ' : 'Constraints: ') + p.constraints);
+    if (!p.preferences && !p.decisions && !p.constraints)
+      lines.push(ja ? '（共有する内容はありません）' : '(Nothing shared)');
+    return lines.join('\n');
+  }
+  function secondOpinionPrompt(question, pack, aiName, lang) {
+    var ja = lang !== 'en';
+    var lines = [contextPrompt(pack, 'full', aiName, lang), '',
+      (ja ? '質問: ' : 'Question: ') + clean(question, 4000), '',
+      ja ? '結論を最初に、根拠と反対意見も含めて短く答えてください。'
+         : 'Lead with your conclusion; keep it short and include reasons and the strongest counterpoint.'];
+    return lines.join('\n');
+  }
+  /* costs: {aiName: monthly USD}. Only attached AIs are counted. */
+  function costSummary(costs, ais) {
+    costs = costs && typeof costs === 'object' ? costs : {};
+    var total = 0, paid = [], byGroup = {};
+    (Array.isArray(ais) ? ais : []).forEach(function (ai) {
+      var n = Number(costs[ai]);
+      if (!isFinite(n) || n <= 0) return;
+      total += n; paid.push(ai);
+      var g = AI_GROUPS[ai] || 'other';
+      byGroup[g] = byGroup[g] || { group: g, ais: [], total: 0 };
+      byGroup[g].ais.push(ai); byGroup[g].total += n;
+    });
+    var overlaps = Object.keys(byGroup).map(function (g) { return byGroup[g]; })
+      .filter(function (x) { return x.ais.length >= 2; });
+    return { total: Math.round(total * 100) / 100,
+      yearly: Math.round(total * 12 * 100) / 100,
+      paidCount: paid.length, overlaps: overlaps };
+  }
+  /* Append one audit event; newest first, capped. Returns a new list. */
+  function auditEvent(list, event, detail) {
+    var out = Array.isArray(list) ? list.slice() : [];
+    out.unshift({ t: now(), event: clean(event, 40), detail: clean(detail, 200) });
+    return out.slice(0, 200);
+  }
+
+
   return {
     AIS: AIS, AI_ROLES: AI_ROLES, FEE_RATE: FEE_RATE,
     aiAttachments: aiAttachments, attachAis: attachAis, requireAiRole: requireAiRole, addDrafts: addDrafts,
@@ -400,6 +477,10 @@
     approveAmount: approveAmount, submit: submit, inspect: inspect,
     feeBreakdown: feeBreakdown, formatEventTime: formatEventTime,
     encodeJob: encodeJob, decodeJob: decodeJob,
-    turnOf: turnOf
+    turnOf: turnOf,
+    SHARE_SCOPES: SHARE_SCOPES, PERMISSION_SCOPES: PERMISSION_SCOPES, AI_GROUPS: AI_GROUPS,
+    normalizeContextPack: normalizeContextPack, contextPackForScope: contextPackForScope,
+    contextPrompt: contextPrompt, secondOpinionPrompt: secondOpinionPrompt,
+    costSummary: costSummary, auditEvent: auditEvent
   };
 });
