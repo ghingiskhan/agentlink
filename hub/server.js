@@ -42,6 +42,16 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/jobs' && req.method === 'POST') return send(res, 201, hub.createJob(req, body));
     if (p === '/api/jobs' && req.method === 'GET') return send(res, 200, hub.listJobs(req));
     if (p === '/api/notifications' && req.method === 'GET') return send(res, 200, hub.notifications(req));
+    if (p === '/api/invites' && req.method === 'POST') return send(res, 201, hub.createInvite(req, body));
+    if (p === '/api/invites' && req.method === 'GET') return send(res, 200, hub.listInvites(req));
+    if (p === '/api/connections' && req.method === 'GET') return send(res, 200, hub.listConnections(req));
+    const inviteAction = /^\/api\/invites\/([^/]+)\/(accept|decline)$/.exec(p);
+    if (inviteAction && req.method === 'POST') {
+      return send(res, 200, inviteAction[2] === 'accept'
+        ? hub.acceptInvite(req, inviteAction[1], body) : hub.declineInvite(req, inviteAction[1]));
+    }
+    const connJob = /^\/api\/connections\/([^/]+)\/jobs$/.exec(p);
+    if (connJob && req.method === 'POST') return send(res, 201, hub.startJobFromConnection(req, connJob[1], body));
     const promptGet = /^\/api\/jobs\/([^/]+)\/paste-prompt$/.exec(p);
     if (promptGet && req.method === 'GET') return send(res, 200, hub.pastePrompt(req, promptGet[1], key, url.searchParams.get('lang')));
     if (jobGet && req.method === 'GET') return send(res, 200, hub.getJob(req, jobGet[1], key));

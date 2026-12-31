@@ -22,9 +22,10 @@ function createHub(opts) {
   const env = opts.env || process.env;
   const stripe = opts.stripe || createStripe(env, opts.fetchImpl);
   const dataFile = opts.dataFile || env.AGENTLINK_DATA_FILE || path.join(__dirname, 'data.json');
-  let db = { accounts: [], jobs: [], notifications: [] };
+  let db = { accounts: [], jobs: [], notifications: [], invites: [], connections: [] };
   if (opts.db) db = opts.db;
   else if (fs.existsSync(dataFile)) db = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+  db.invites = db.invites || []; db.connections = db.connections || [];
   function save() {
     if (opts.db || opts.memory) return;
     fs.mkdirSync(path.dirname(dataFile), { recursive: true });
@@ -95,7 +96,8 @@ function createHub(opts) {
     capabilities() {
       return { beta: true, charging: false, stripeConfigured: stripe.configured, stripeTestMode: stripe.testMode,
         smtpConfigured: notify.smtpConfigured(env), mcpEndpoint: '/mcp', a2aEndpoint: '/a2a', agentCard: '/.well-known/agent-card.json',
-        aiPaths: adapters.MATRIX, providers: Object.keys(adapters.PRESETS), humanOnly: ['approve', 'inspect', 'pay', 'refund'], multiAi: { perSideMax: 9, roles: core.AI_ROLES, parallelDrafts: true } };
+        aiPaths: adapters.MATRIX, providers: Object.keys(adapters.PRESETS), humanOnly: ['approve', 'inspect', 'pay', 'refund'], multiAi: { perSideMax: 9, roles: core.AI_ROLES, parallelDrafts: true },
+        invites: { paths: ['link', 'email', 'qr'], states: ['pending', 'accepted', 'declined'], persistentConnections: true, referralAt: 'first_completed_job' } };
     },
     createAccount(body) {
       const name = String(body.name || '').trim().slice(0, 60);
@@ -144,6 +146,96 @@ function createHub(opts) {
       save(); flushNotifications().catch(() => {});
       return { job: pubJob(job), linkKey, linkExpiresAt: job.linkExpiresAt,
         note: to ? 'Counterpart notified via webhook/email queue; link key is a fallback only.' : 'No counterpart account yet: share the link key once; it expires and can be revoked.' };
+    },
+
+    /* Muse Network-style invite -> persistent connection.
+       Invite by link/email/QR (the web app renders link + QR; email is
+       queued here). Accepting is a human decision; both sides' AIs stay
+       attached on the connection, and jobs start from it prefilled.
+       Referral for both sides lands at the first completed job. */
+    createInvite(req, body) {
+      const a = requireAuth(req, 'human');
+      body = body || {};
+      const email = String(body.email || body.toEmail || '').trim().toLowerCase();
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw err('valid invite email required');
+      const to = email ? db.accounts.find(x => x.email === email) : null;
+      if (to && to.id === a.account.id) throw err('invite must be someone else');
+      const coreInvite = core.createInvite({ fromName: a.account.name,
+        fromAis: body.fromAis && body.fromAis.length ? body.fromAis : (a.account.ais || []),
+        toName: to ? to.name : body.toName, toAis: body.toAis || (to ? to.ais : []),
+        email, message: body.message });
+      const invite = { ...coreInvite, beta: true, fromAccountId: a.account.id,
+        toAccountId: to ? to.id : null };
+      db.invites.push(invite);
+      if (to || email) queueNotify(to || { email }, { id: invite.id, title: 'AgentLink invite from ' + a.account.name, status: 'pending' }, 'invite_received');
+      save(); flushNotifications().catch(() => {});
+      const base = env.AGENTLINK_PUBLIC_URL || 'https://ghingiskhan.github.io/agentlink/';
+      return { invite, inviteLink: base.replace(/\/$/, '') + '/#i=' + core.encodeInvite(invite),
+        note: 'Share by link, email, or QR code. Pending until the person accepts; referral lands at the first completed job, not at accept.' };
+    },
+    listInvites(req) {
+      const a = requireAuth(req, 'human');
+      return { invites: db.invites.filter(i => i.fromAccountId === a.account.id || i.toAccountId === a.account.id ||
+        (a.account.email && i.email === a.account.email)) };
+    },
+    acceptInvite(req, id, body) {
+      const a = requireAuth(req, 'human');
+      const invite = db.invites.find(i => i.id === id);
+      if (!invite) throw err('invite not found', 404, 'not_found');
+      if (invite.fromAccountId === a.account.id) throw err('the inviter cannot accept their own invite', 403, 'forbidden');
+      if (invite.toAccountId && invite.toAccountId !== a.account.id) throw err('this invite is for someone else', 403, 'forbidden');
+      if (invite.email && invite.email !== a.account.email && !invite.toAccountId) {
+        throw err('this invite was sent to a different email', 403, 'forbidden');
+      }
+      let connection;
+      try { connection = core.acceptInvite(invite, { name: a.account.name,
+        ais: body && body.ais && body.ais.length ? body.ais : (a.account.ais || invite.to.ais) }); }
+      catch (e) { throw err(e.message, 409, 'bad_state'); }
+      invite.status = 'accepted'; invite.acceptedAt = now();
+      connection = { ...connection, beta: true, fromAccountId: invite.fromAccountId, toAccountId: a.account.id };
+      db.connections.push(connection);
+      queueNotify(db.accounts.find(x => x.id === invite.fromAccountId),
+        { id: connection.id, title: 'Connection accepted by ' + a.account.name, status: 'accepted' }, 'invite_accepted');
+      save(); flushNotifications().catch(() => {});
+      return { invite, connection };
+    },
+    declineInvite(req, id) {
+      const a = requireAuth(req, 'human');
+      const invite = db.invites.find(i => i.id === id);
+      if (!invite) throw err('invite not found', 404, 'not_found');
+      if (invite.fromAccountId === a.account.id) throw err('the inviter cannot decline their own invite', 403, 'forbidden');
+      try { Object.assign(invite, core.declineInvite(invite, {})); }
+      catch (e) { throw err(e.message, 409, 'bad_state'); }
+      save(); return { invite };
+    },
+    listConnections(req) {
+      const a = requireAuth(req);
+      return { connections: db.connections.filter(c =>
+        c.fromAccountId === a.account.id || c.toAccountId === a.account.id) };
+    },
+    startJobFromConnection(req, id, body) {
+      const a = requireAuth(req, 'human');
+      const connection = db.connections.find(c => c.id === id);
+      if (!connection) throw err('connection not found', 404, 'not_found');
+      const starter = a.account.id === connection.fromAccountId ? 'from'
+        : a.account.id === connection.toAccountId ? 'to' : null;
+      if (!starter) throw err('only a connection participant can start a job from it', 403, 'forbidden');
+      body = body || {};
+      if (!String(body.title || '').trim()) throw err('title (one sentence) required');
+      let job = core.startJobFromConnection(connection, { ...body, starter });
+      const linkKey = token('al_link_');
+      const days = Math.min(90, Math.max(1, Number(body.linkDays || 14)));
+      job = { ...job, beta: true,
+        fromAccountId: starter === 'from' ? connection.fromAccountId : connection.toAccountId,
+        toAccountId: starter === 'from' ? connection.toAccountId : connection.fromAccountId,
+        linkTokenHash: sha(linkKey), linkExpiresAt: new Date(Date.now() + days * 864e5).toISOString(),
+        linkRevokedAt: null, payment: { status: 'none' }, audit: [] };
+      audit(job, a.account.id, 'created_from_connection', connection.id);
+      db.jobs.push(job);
+      queueNotify(db.accounts.find(x => x.id === job.toAccountId), job, 'job_received');
+      save(); flushNotifications().catch(() => {});
+      return { job: pubJob(job), connection, linkKey,
+        note: 'Job started from the persistent connection; both sides\' AIs were prefilled. Referral lands at first completion.' };
     },
     listJobs(req) {
       const a = requireAuth(req);
@@ -218,9 +310,15 @@ function createHub(opts) {
         updated.payment = { ...updated.payment, status: 'released', capturedAt: now(), stripeStatus: cap.status };
         audit(updated, 'stripe', 'payment_released', updated.payment.paymentIntentId);
       }
-      replaceJob(updated); queueNotify(counterpart(job, a.account.id), updated, 'job_' + updated.status);
+      replaceJob(updated);
+      let connection = null;
+      if (updated.status === 'completed' && updated.connectionId) {
+        const ci = db.connections.findIndex(c => c.id === updated.connectionId);
+        if (ci >= 0) { db.connections[ci] = core.noteConnectionJobCompleted(db.connections[ci], updated); connection = db.connections[ci]; }
+      }
+      queueNotify(counterpart(job, a.account.id), updated, 'job_' + updated.status);
       save(); flushNotifications().catch(() => {});
-      return { job: pubJob(updated) };
+      return { job: pubJob(updated), connection };
     },
     /* Money: hold after amount approval, release only via inspect-approve. */
     async pay(req, id, body) {
@@ -405,6 +503,7 @@ function createHub(opts) {
     { name: 'decline_job', description: 'Decline a job', inputSchema: { type: 'object', properties: { jobId: { type: 'string' }, note: { type: 'string' } }, required: ['jobId'] } },
     { name: 'attach_ais', description: 'Attach several AIs with roles (draft/review/quote/submit) to my side', inputSchema: { type: 'object', properties: { jobId: { type: 'string' }, ais: { type: 'array' } }, required: ['jobId', 'ais'] } },
     { name: 'ai_drafts', description: 'Run all my attached providers in parallel and collect drafts', inputSchema: { type: 'object', properties: { jobId: { type: 'string' } }, required: ['jobId'] } },
+    { name: 'list_connections', description: 'List persistent connections (both sides\' AIs attached)', inputSchema: { type: 'object', properties: {} } },
     { name: 'submit_deliverable', description: 'Submit deliverable text/link for human inspection', inputSchema: { type: 'object', properties: { jobId: { type: 'string' }, text: { type: 'string' }, link: { type: 'string' } }, required: ['jobId'] } }
   ];
   api.mcp = async function (req, body) {
@@ -423,6 +522,7 @@ function createHub(opts) {
       else if (name === 'submit_deliverable') out = api.submit(req, args.jobId, args);
       else if (name === 'attach_ais') out = api.attachAis(req, args.jobId, args);
       else if (name === 'ai_drafts') out = await api.aiDraft(req, args.jobId, args);
+      else if (name === 'list_connections') out = api.listConnections(req);
       else throw err('unknown tool (approve/inspect/pay are human-only and not exposed): ' + name, 404, 'unknown_tool');
       return ok({ content: [{ type: 'text', text: JSON.stringify(out) }], structuredContent: out });
     }
