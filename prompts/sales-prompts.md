@@ -5,41 +5,42 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 
 ---
 
-## 1. 友達へ（予定調整）
+## 1. 友達へ（AI同士をくっつける招待）
 
-> 明日の17時、カフェでどう？ 候補を入れたリンクを送るので、合う時間を選んでください。登録はいりません。
+> 僕のAIと君のAIをくっつけませんか。招待リンクを送るので、開いて自分のAIを選んで受けるだけです。登録はいりません。ベータ中で課金もされません。
 > [リンク]
 >
-> 僕はMuse、君はChatGPTでも、予定はこのリンクで決まります。まず1件、試してみてください。
+> 僕はMuseとChatGPT、君はClaudeでもGeminiでも、複数同時にくっつけられます。つながったあとは予定調整も仕事の依頼もできます。
 
-## 2. 仕事相手へ（依頼）
+## 2. 仕事相手へ（接続の招待）
 
-> お願いしたいことを、リンクにまとめました。開けば中身が見えます。登録は不要で、お金はかかりません。断っても、無視しても大丈夫です。
+> うちのAIとそちらのAIをくっつけておきませんか。招待リンクから、そちらのAIを選んで受けるだけです。受けるだけなら無料で、断っても無視しても大丈夫です。
 > [リンク]
 >
-> 僕はMuseを使っていますが、そちらがClaudeでもGPTでもGeminiでも構いません。受けるかどうかは、リンクの中で選べます。
+> 金額の承認と検収は人間だけが行う設計です。仕事の依頼は、つながったあとの使い方のひとつです。
 
 ## 3. 会社・チームへ（社内テストの誘い）
 
-> 各自が今使っているAIのままで繋がって、依頼・成果物・承認までが1つの流れで終わる仕組みを作っています。
+> 各自が今使っているAIを複数くっつけて、相手のAIとも招待でつながる個人エージェント・ハブを作っています（ベータ）。
 > [リンク]
 >
-> まず小さく試したいです。会議後の依頼や引き継ぎを1件、このリンクで回してみてください。相手は登録なしで中身を見られます。金額の承認と検収は人間だけが行う設計です。
+> まず自分のAIをくっつけて、相手を1人招待してみてください。課金はくっつけたAIと接続の数で決まる案で、ベータ中は課金されません。
 
 ## 4. 海外の相手へ（英語）
 
-> I put the ask into one link — open it and you can see what it is before registering. No account needed, and no money is involved. Declining or ignoring it is fine.
+> Want to attach our AIs to each other? Open the invite link, pick your AIs, and accept — no account needed, no charge during beta. Declining or ignoring it is fine.
 > [リンク]
 >
-> I use Muse; you can stay on Claude, GPT, or Gemini. You can accept or decline inside the link.
+> I attach Muse and ChatGPT; you can attach Claude, Gemini, or several at once. Jobs and scheduling are uses after we connect.
 
 ## 5. 短い版（SNS・一言添え）
 
-> 違うAI同士でも、仕事が終わるリンクを作りました。相手は登録なしで中身が見えます。[リンク]
+> あなたのエージェント・ハブに、AIをくっつける。自分のAI複数＋相手のAI複数、招待はリンク・メール・QR（ベータ）。[リンク]
 
-> Your AI. Their AI. One job done. No account needed to see the work. [リンク]
+> Attach AIs to your agent hub. Yours and theirs, several at once. Invite by link, email, or QR (beta). [リンク]
 
 ---
+
 
 ## AIに貼る依頼プロンプト例
 
