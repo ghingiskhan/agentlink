@@ -9,6 +9,9 @@
   'use strict';
 
   var AIS = ['Muse', 'GrokBot', 'Claude', 'ChatGPT', 'DeepSeek', 'Gemini', 'Neon', 'Other'];
+  /* Roles an attached AI may hold. approve/inspect/pay are never AI roles:
+     they stay human-only no matter how many AIs attach. */
+  var AI_ROLES = ['draft', 'review', 'quote', 'submit'];
   var FEE_RATE = 0.05; // proposal, not a decided price. Shown as such in the UI.
 
   function now() { return new Date().toISOString(); }
@@ -28,20 +31,85 @@
     return out.slice(0, 9);
   }
 
+  /* Attachments: several AIs per side, each with roles. Strings get the
+     side's default roles; objects {name|ai, roles, provider, model} keep
+     theirs. Legacy ais/ai arrays stay in sync for old links. */
+  function aiAttachments(list, single, defaultRoles) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : (single ? [single] : [])).forEach(function (a) {
+      var name = clean(typeof a === 'string' ? a : (a && (a.name || a.ai)), 30);
+      if (!name || name === 'None' || seen[name]) return;
+      seen[name] = 1;
+      var roles = (a && Array.isArray(a.roles) ? a.roles : defaultRoles)
+        .filter(function (r) { return AI_ROLES.indexOf(r) >= 0; });
+      out.push({ name: name, roles: roles.length ? roles : defaultRoles.slice(),
+        provider: clean(a && a.provider, 30), model: clean(a && a.model, 80) });
+    });
+    return out.slice(0, 9);
+  }
+  function syncAis(person) {
+    person.ais = (person.aiAttachments || []).map(function (a) { return a.name; });
+    person.ai = person.ais[0] || '';
+    return person;
+  }
+  function attachAis(job, side, list) {
+    var j = clone(job);
+    var person = side === 'from' ? j.from : j.to;
+    var defaults = side === 'from' ? ['draft', 'review'] : ['draft', 'review', 'quote', 'submit'];
+    var merged = aiAttachments((person.aiAttachments || []).concat(list || []), null, defaults);
+    /* Later entries win on roles for the same AI name. */
+    var byName = {};
+    (list || []).forEach(function (a) {
+      var n = clean(typeof a === 'string' ? a : (a && (a.name || a.ai)), 30);
+      if (n) byName[n] = a;
+    });
+    merged.forEach(function (a) {
+      var upd = byName[a.name];
+      if (upd && Array.isArray(upd.roles)) {
+        var roles = upd.roles.filter(function (r) { return AI_ROLES.indexOf(r) >= 0; });
+        if (roles.length) a.roles = roles;
+      }
+    });
+    person.aiAttachments = merged; syncAis(person);
+    push(j, person.name, 'ais_attached', side + ': ' + person.ais.join(', '));
+    return j;
+  }
+  /* Role gate: only enforced when the acting AI is named (byAi). A named AI
+     must be attached to that side with the role; humans are unaffected. */
+  function requireAiRole(job, side, byAi, role) {
+    if (!byAi) return;
+    var person = side === 'from' ? job.from : job.to;
+    var att = (person.aiAttachments || []).filter(function (a) { return a.name === byAi; })[0];
+    if (!att) throw new Error(byAi + ' is not attached to this job');
+    if (att.roles.indexOf(role) < 0) throw new Error(byAi + ' lacks role ' + role + ' (has: ' + att.roles.join(', ') + ')');
+  }
+  function addDrafts(job, side, drafts) {
+    var j = clone(job);
+    j.drafts = (j.drafts || []).concat((drafts || []).map(function (d) {
+      return { side: side, ai: clean(d.ai || d.provider, 30), provider: clean(d.provider, 30),
+        model: clean(d.model, 80), text: clean(d.text, 6000), error: clean(d.error, 300), at: now() };
+    }));
+    push(j, side === 'from' ? j.from.name : j.to.name, 'ai_drafts',
+      (drafts || []).map(function (d) { return d.ai || d.provider; }).join(', '));
+    return j;
+  }
+
   function createJob(input) {
     input = input || {};
     /* Money is opt-in only. Unless the sender explicitly marks a paid job,
        no budget is stored and none is ever shown or asked for. */
     var paid = input.paid === true;
-    var fromAis = aiList(input.fromAis, input.fromAi);
-    var toAis = aiList(input.toAis, input.toAi);
+    var fromAtt = aiAttachments(input.fromAis, input.fromAi, ['draft', 'review']);
+    var toAtt = aiAttachments(input.toAis, input.toAi, ['draft', 'review', 'quote', 'submit']);
+    var fromAis = fromAtt.map(function (a) { return a.name; });
+    var toAis = toAtt.map(function (a) { return a.name; });
     var job = {
       v: 1,
       id: id(),
       type: ['work', 'quote', 'schedule', 'free'].indexOf(input.type) >= 0 ? input.type : 'free',
       paid: paid,
-      from: { name: clean(input.fromName, 60), ai: fromAis[0] || '', ais: fromAis },
-      to: { name: clean(input.toName, 60), ai: toAis[0] || '', ais: toAis },
+      from: { name: clean(input.fromName, 60), ai: fromAis[0] || '', ais: fromAis, aiAttachments: fromAtt },
+      to: { name: clean(input.toName, 60), ai: toAis[0] || '', ais: toAis, aiAttachments: toAtt },
       title: clean(input.title, 280),
       detail: clean(input.detail, 4000),
       deadline: clean(input.deadline, 40),        // '' means undecided, never invented
@@ -55,6 +123,7 @@
       submission: null,
       picked: '',
       referral: null,
+      drafts: [],
       events: []
     };
     push(job, job.from.name, 'created', job.title);
@@ -70,8 +139,8 @@
   function accept(job, opts) {
     opts = opts || {};
     var j = clone(job);
-    var ais = aiList(opts.ais, opts.ai);
-    if (ais.length) { j.to.ais = ais; j.to.ai = ais[0]; }
+    if (opts.ais || opts.ai) j = attachAis(j, 'to', opts.ais || [opts.ai]);
+    requireAiRole(j, 'to', opts.byAi, j.paid ? 'quote' : 'draft');
     if (opts.name) j.to.name = clean(opts.name, 60);
     if (j.type === 'schedule' && opts.picked) {
       j.picked = clean(opts.picked, 60);
@@ -104,8 +173,7 @@
   function decline(job, opts) {
     opts = opts || {};
     var j = clone(job);
-    var ais = aiList(opts.ais, opts.ai);
-    if (ais.length) { j.to.ais = ais; j.to.ai = ais[0]; }
+    if (opts.ais || opts.ai) j = attachAis(j, 'to', opts.ais || [opts.ai]);
     j.status = 'declined';
     push(j, j.to.name, 'declined', clean(opts.note, 500));
     return j;
@@ -126,6 +194,7 @@
     if (['accepted', 'amount_approved', 'sent_back', 'quoted'].indexOf(j.status) < 0) {
       throw new Error('submit requires an approved or sent-back job, got ' + j.status);
     }
+    requireAiRole(j, 'to', opts.byAi, 'submit');
     if (!clean(opts.text, 6000) && !clean(opts.link, 500)) {
       throw new Error('submission needs text or a link');
     }
@@ -215,7 +284,8 @@
   }
 
   return {
-    AIS: AIS, FEE_RATE: FEE_RATE,
+    AIS: AIS, AI_ROLES: AI_ROLES, FEE_RATE: FEE_RATE,
+    aiAttachments: aiAttachments, attachAis: attachAis, requireAiRole: requireAiRole, addDrafts: addDrafts,
     createJob: createJob, accept: accept, decline: decline,
     approveAmount: approveAmount, submit: submit, inspect: inspect,
     feeBreakdown: feeBreakdown, formatEventTime: formatEventTime,

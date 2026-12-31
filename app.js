@@ -52,7 +52,9 @@
       deadline: '期限', deliverable: '成果物の形', deliverablePh: '例: A4 1枚のPDF',
       candidates: '候補日時（1行に1つ）', candidatesPh: '明日 17:00\n明後日 12:30',
       timezone: '候補日時のタイムゾーン',
-      myAis: 'あなたのAI（いくつでも選べます）',
+      myAis: 'あなたのAI（複数同時につなげます）', theirAis: '相手のAI（複数同時につなげます）',
+      attachedAis: 'つながっているAI', roleDraft: '下書き', roleReview: '確認', roleQuote: '見積もり', roleSubmit: '提出',
+      multiAiNote: '自分のAIも相手のAIも、複数を同時につなげられます。金額承認・検収・支払いは人間だけです。',
       paidToggle: 'これは有料の仕事です',
       paidNote: 'オフのままなら、金額は一切表示も請求もされません。オンにしても、この版では実際のお金は動きません。金額の記録だけです。',
       budget: '予算の上限', currency: '通貨',
@@ -94,7 +96,7 @@
       from: 'さんから', whoseAi: 'さんのAI', someone: '誰か', you: 'あなた',
       scope: '共有されているのはこの1件だけです。お金は動きません。断っても、無視しても、費用はかかりません。',
       undecided: '未定', deadlineL: '期限', budgetL: '予算の上限', deliverableL: '成果物',
-      pickAis: 'あなたのAI（いくつでも選べます）',
+      pickAis: 'あなたのAI（複数同時につなげます）',
       yourNameL: 'あなたの名前',
       quoteL: '見積もり金額', quoteNote: 'ひとこと',
       quoteRequired: '見積もり金額を入力してください。空欄のままでは、予算の上限が自動で見積もりになることはありません。',
@@ -159,7 +161,9 @@
       deadline: 'Deadline', deliverable: 'Deliverable', deliverablePh: 'e.g. One-page PDF',
       candidates: 'Candidate times (one per line)', candidatesPh: 'Tomorrow 17:00\nDay after 12:30',
       timezone: 'Timezone for candidate times',
-      myAis: 'Your AIs (pick as many as you use)',
+      myAis: 'Your AIs (attach several at once)', theirAis: 'Their AIs (attach several at once)',
+      attachedAis: 'Attached AIs', roleDraft: 'draft', roleReview: 'review', roleQuote: 'quote', roleSubmit: 'submit',
+      multiAiNote: 'Several of your AIs and several of theirs can attach at the same time. Amount approval, inspection and payment stay human-only.',
       paidToggle: 'This is a paid job',
       paidNote: 'Leave this off and no amount is ever shown or asked for. Even on, no money moves in this version — amounts are only recorded.',
       budget: 'Budget cap', currency: 'Currency',
@@ -201,7 +205,7 @@
       from: 'From', whoseAi: '\u2019s AI', someone: 'Someone', you: 'You',
       scope: 'Only this one ask is shared. No money moves. Declining or ignoring it costs nothing.',
       undecided: 'Undecided', deadlineL: 'Deadline', budgetL: 'Budget cap', deliverableL: 'Deliverable',
-      pickAis: 'Your AIs (pick as many as you use)',
+      pickAis: 'Your AIs (attach several at once)',
       yourNameL: 'Your name',
       quoteL: 'Your quote', quoteNote: 'A note',
       quoteRequired: 'Enter your quote amount. Leaving it blank never turns the budget cap into your quote.',
@@ -261,7 +265,24 @@
     return person.ai && person.ai !== 'None' ? [person.ai] : [];
   }
   /* Unset AI is not a label. Show nothing rather than naming the absence. */
-  function aisText(person) { return aisOf(person).map(aiLabel).join(' · '); }
+  function aisText(person) {
+    if (person && Array.isArray(person.aiAttachments) && person.aiAttachments.length) {
+      return person.aiAttachments.map(function (a) {
+        return aiLabel(a.name) + '（' + (a.roles || []).map(function (r) {
+          return t('role' + r.charAt(0).toUpperCase() + r.slice(1));
+        }).join('/') + '）';
+      }).join(' · ');
+    }
+    return aisOf(person).map(aiLabel).join(' · ');
+  }
+  function attachedHtml(job) {
+    var rows = [[job.from.name || t('someone'), job.from], [job.to.name || t('you'), job.to]]
+      .filter(function (r) { return aisOf(r[1]).length; });
+    if (!rows.length) return '';
+    return '<div class="attached"><b>' + esc(t('attachedAis')) + '</b> ' +
+      rows.map(function (r) { return esc(r[0]) + ': ' + esc(aisText(r[1])); }).join('　') +
+      '<p class="hint">' + esc(t('multiAiNote')) + '</p></div>';
+  }
 
   function loadJobs() {
     try { return JSON.parse(localStorage.getItem('agentlink.jobs') || '[]'); } catch (e) { return []; }
@@ -395,7 +416,7 @@
 
     var savedAis = [];
     try { savedAis = JSON.parse(localStorage.getItem('agentlink.ais') || '[]'); } catch (e) { savedAis = []; }
-    var state = { myAis: savedAis.slice() };
+    var state = { myAis: savedAis.slice(), theirAis: [] };
 
     app.innerHTML = inbox +
       '<section class="hero"><div class="hero-copy">' +
@@ -423,6 +444,8 @@
         return '<option' + (z === 'Asia/Tokyo' ? ' selected' : '') + '>' + z + '</option>';
       }).join('') + '</select>' +
       '<label>' + esc(t('myAis')) + '</label>' + aiChips('myAis', state.myAis) +
+      '<label>' + esc(t('theirAis')) + '</label>' + aiChips('theirAis', state.theirAis) +
+      '<p class="hint">' + esc(t('multiAiNote')) + '</p>' +
       '<label class="toggle"><input type="checkbox" id="fPaid"> ' + esc(t('paidToggle')) + '</label>' +
       '<p class="hint">' + esc(t('paidNote')) + '</p>' +
       '<div id="paidFields" hidden><div class="grid3"><div><label>' + esc(t('budget')) + '</label>' +
@@ -471,7 +494,7 @@
       var job = C.createJob({
         type: candidates.length ? 'schedule' : 'free',
         paid: paid,
-        fromName: from, fromAis: state.myAis,
+        fromName: from, fromAis: state.myAis, toAis: state.theirAis,
         toName: document.getElementById('fTo').value.trim(),
         title: ask,
         detail: document.getElementById('fDetail').value,
@@ -491,7 +514,7 @@
           currency: document.getElementById('fCurrency').value,
           deadline: document.getElementById('fDeadline').value,
           deliverable: document.getElementById('fDeliverable').value,
-          candidates: candidates }).then(function (d) {
+          candidates: candidates, fromAis: state.myAis, toAis: state.theirAis }).then(function (d) {
             err.textContent = (lang === 'ja' ? 'ベータhubにも作成しました（相手へ通知）。仕事ID: ' : 'Also created on the beta hub (counterpart notified). Job ID: ') + d.job.id;
           }).catch(function (e) {
             err.textContent = (lang === 'ja' ? 'hub作成に失敗（リンク版は使えます）: ' : 'Hub create failed (link version still works): ') + e.message;
@@ -570,9 +593,7 @@
 
     var head =
       '<p class="from-line"><b>' + esc(fromName) + '</b> ' + esc(t('from')) +
-      (fromAis ? '（' + esc(fromName) + esc(t('whoseAi')) + ': ' + esc(fromAis) + '）' : '') +
-      ' → <b>' + esc(toName) + '</b>' +
-      (toAis ? '（' + esc(toName) + esc(t('whoseAi')) + ': ' + esc(toAis) + '）' : '') + '</p>' +
+      ' → <b>' + esc(toName) + '</b></p>' +
       '<h1>' + esc(job.title) + '</h1>' +
       (job.detail ? '<p class="detail">' + esc(job.detail) + '</p>' : '') +
       '<p class="status-line">' + esc(t('status')) + ': <b>' + esc(t('st_' + job.status)) + '</b>' +
@@ -580,7 +601,7 @@
       (job.paid && job.budget != null ? '　' + esc(t('budgetL')) + ': ' + esc(money(job.budget, job.currency)) : '') +
       (job.deliverable ? '　' + esc(t('deliverableL')) + ': ' + esc(job.deliverable) : '') +
       (job.picked ? '　' + esc(job.picked) + (job.timezone ? ' (' + esc(job.timezone) + ')' : '') : '') + '</p>' +
-      '<p class="scope">' + esc(t('scope')) + '</p>';
+      '<p class="scope">' + esc(t('scope')) + '</p>' + attachedHtml(job);
 
     var body = '';
     if (job.status === 'invited') {
