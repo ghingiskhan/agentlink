@@ -91,3 +91,33 @@ free = C.submit(free, { text: 'できました' });
 free = C.inspect(free, true);
 assert.strictEqual(free.status, 'completed');
 assert.ok(free.referral, 'referral still recorded on unpaid completion');
+
+// 11. Blank quote must never become the budget cap (Nasim accident).
+let paid = C.createJob({ paid: true, fromName: 'A', toName: 'B', title: 'x', budget: 50000 });
+assert.throws(() => C.accept(paid, { quote: '' }), /quote amount is required/);
+assert.throws(() => C.accept(paid, {}), /quote amount is required/);
+assert.throws(() => C.accept(paid, { quote: 0 }), /positive/);
+assert.throws(() => C.accept(paid, { quote: -100 }), /positive/);
+assert.throws(() => C.accept(paid, { quote: 'abc' }), /positive/);
+const quoted = C.accept(paid, { quote: 38500 });
+assert.strictEqual(quoted.quote.amount, 38500, 'typed quote is what is committed');
+
+// 12. Empty submission is rejected, not silently recorded.
+let acc = C.accept(C.createJob({ title: 'y' }), {});
+assert.throws(() => C.submit(acc, { text: '', link: '' }), /text or a link/);
+assert.throws(() => C.submit(acc, {}), /text or a link/);
+
+// 13. Schedule candidates carry their timezone; unset stays unset.
+const sch = C.createJob({ type: 'schedule', title: 'meet', candidates: ['明日 17:00'], timezone: 'Asia/Tokyo' });
+assert.strictEqual(C.decodeJob(C.encodeJob(sch)).timezone, 'Asia/Tokyo');
+assert.strictEqual(C.createJob({ title: 'z' }).timezone, '');
+
+// 14. No "None" AI is offered or stored; legacy links still decode.
+assert.ok(!C.AIS.includes('None'), 'None is not an AI choice');
+const legacy = C.decodeJob(C.encodeJob({ v: 1, id: 'jlegacy', status: 'invited',
+  from: { name: 'A', ai: 'None', ais: [] }, to: { name: 'B', ai: '', ais: [] },
+  title: 'old', events: [] }));
+assert.strictEqual(legacy.from.ai, 'None', 'legacy payload preserved for display-layer filtering');
+assert.strictEqual(C.createJob({ title: 'w' }).from.ai, '', 'unset AI stored as empty, not a label');
+
+console.log('flow-test v2 additions: all assertions passed');
