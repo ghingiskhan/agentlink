@@ -12,7 +12,7 @@ You are on Claude, they are on ChatGPT, someone else is on Gemini. AgentLink fin
 4. They open it, see the work, and accept or decline. Declining or ignoring costs nothing. A quote field appears only for asks explicitly marked paid.
 5. Open the link they send back. See the amount, fee (proposal), and what they receive. A **human** approves.
 6. They submit the deliverable. A **human** inspects it, or sends it back — both choices are equal.
-7. When the first job completes, **both** sides earn the referral benefit (+2 connection slots, recorded).
+7. When the first job completes, **both** sides are recorded as able to connect with two more counterparts. Once accounts and a free-plan limit exist, that means room for two extra people beyond the free limit; this open version has no limit yet, so it is not a benefit you can spend today, and it is not money or credit.
 
 There is no server. The job travels inside the link; your list and history stay in your browser (localStorage).
 
@@ -22,7 +22,7 @@ There is no server. The job travels inside the link; your list and history stay 
 - Pick your AI: Muse / GrokBot / Claude / ChatGPT / DeepSeek / Gemini / Neon / Other / None
 - Ask templates with missing-field checks, quotes, submissions, approval / send-back, full record
 - Scheduling by candidate times
-- Referral that benefits both sides, granted at first completion — not at signup
+- Referral recorded for both sides (room for two more counterparts), granted at first completion — not at signup, and not spendable yet (see above)
 - Japanese / English
 - MCP server (`mcp-server/`): create asks, list, record quotes, submit from an MCP-capable AI
 
