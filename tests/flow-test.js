@@ -7,7 +7,7 @@ const C = require('../core.js');
 
 // 1. Creator makes the ask. Deadline/budget may stay undecided.
 let job = C.createJob({
-  type: 'work', fromName: 'Wasim', fromAi: 'Muse',
+  type: 'work', paid: true, fromName: 'Wasim', fromAis: ['Muse', 'GrokBot'],
   toName: 'Tanaka', toAi: 'Claude',
   title: '展示会の案内文を1枚にまとめてほしい',
   detail: '材料は添付のメモ。A4 1枚。',
@@ -15,6 +15,7 @@ let job = C.createJob({
   deliverable: 'A4 1枚のPDF'
 });
 assert.strictEqual(job.status, 'invited');
+assert.deepStrictEqual(job.from.ais, ['Muse', 'GrokBot'], 'several AIs at once');
 
 // 2. The link carries the whole job; the counterpart sees it pre-registration.
 const link1 = 'https://example.github.io/agentlink/#j=' + C.encodeJob(job);
@@ -76,3 +77,17 @@ assert.throws(() => C.decodeJob('not-a-job'));
 
 console.log('flow-test: all assertions passed');
 console.log('events:', job.events.map(e => e.action).join(' -> '));
+
+// 10. Default is unpaid: no budget stored, no quote created, accept -> submit.
+let free = C.createJob({ title: '田中さんと案内文をまとめたい', budget: 99999 });
+assert.strictEqual(free.paid, false);
+assert.strictEqual(free.budget, null, 'money never stored unless paid is explicit');
+assert.deepStrictEqual(free.from.ais, [], 'no AI selected is fine');
+free = C.accept(free, { ais: ['Claude', 'ChatGPT'], quote: 12345 });
+assert.strictEqual(free.status, 'accepted');
+assert.strictEqual(free.quote, null, 'accepting an unpaid ask creates no amount');
+assert.deepStrictEqual(free.to.ais, ['Claude', 'ChatGPT']);
+free = C.submit(free, { text: 'できました' });
+free = C.inspect(free, true);
+assert.strictEqual(free.status, 'completed');
+assert.ok(free.referral, 'referral still recorded on unpaid completion');
