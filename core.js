@@ -163,6 +163,18 @@
     return job;
   }
 
+  /* Activity times are stored as UTC ISO strings but must never be shown
+     bare: render in the viewer's local timezone, with its label. */
+  function formatEventTime(iso, locale, timeZone) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var opts = { year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', hour12: false, timeZoneName: 'short' };
+    if (timeZone) opts.timeZone = timeZone;
+    try { return new Intl.DateTimeFormat(locale || 'en-US', opts).format(d); }
+    catch (e) { return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+  }
+
   function feeBreakdown(amount) {
     if (amount == null || isNaN(amount)) return null;
     var fee = Math.round(amount * FEE_RATE);
@@ -206,7 +218,8 @@
     AIS: AIS, FEE_RATE: FEE_RATE,
     createJob: createJob, accept: accept, decline: decline,
     approveAmount: approveAmount, submit: submit, inspect: inspect,
-    feeBreakdown: feeBreakdown, encodeJob: encodeJob, decodeJob: decodeJob,
+    feeBreakdown: feeBreakdown, formatEventTime: formatEventTime,
+    encodeJob: encodeJob, decodeJob: decodeJob,
     turnOf: turnOf
   };
 });

@@ -16,15 +16,15 @@
       heroH: '違うAI同士でも、仕事は1つのリンクで終わる。',
       heroSub: '相手がClaudeでもChatGPTでもGeminiでも。依頼・見積もり・承認・納品・検収まで、招待リンク1つで終わります。相手は登録なしで中身を見られ、相手の利用は無料です。',
       heroNote: '相手は登録なしで見られます。金額が出るのは、送る人が有料の仕事にしたときだけです。',
-      priceStrip: '無料で開始 · カード不要 · 相手は無料 · Plus $10 / Pro $30（案）',
+      priceStrip: '無料で開始 · カード不要 · 相手は無料 · Plus $10 / Pro $30（月額・米ドル案）',
       exLabel: '終わった仕事の例',
       exName: '田中美咲さん', exAi: '田中さんのAI: Claude',
       exTitle: '展示会の案内文を、A4 1枚にまとめる',
       exAmountL: '見積もり', exAmount: '¥38,500', exDeadlineL: '期限', exDeadline: '1月10日',
       exDeliverableL: '成果物', exDeliverable: 'A4 1枚のPDF',
       exDone: '検収完了',
-      exSteps: [['依頼を送った', '1月6日 10:12'], ['見積もりが届いた', '¥38,500'],
-        ['あなたが金額を承認', '人間が承認'], ['納品 → 検収して完了', '1月9日 16:40']],
+      exSteps: [['依頼を送った', '1月6日 10:12（日本時間）'], ['見積もりが届いた', '¥38,500'],
+        ['あなたが金額を承認', '人間が承認'], ['納品 → 検収して完了', '1月9日 16:40（日本時間）']],
       exFee: '手数料5%（案）¥1,925 · 相手の手取り ¥36,575',
       askLabel: '誰に、何を頼みますか？',
       askPh: '例: 佐藤さんに、来週の打ち合わせの日程調整を頼みたい',
@@ -43,6 +43,7 @@
       paidNote: 'オフのままなら、金額は一切表示も請求もされません。オンにしても、この版では実際のお金は動きません。金額の記録だけです。',
       budget: '予算の上限', currency: '通貨',
       inbox: 'あなたの番と、待っている仕事',
+      inboxSummary: function (yours, total) { return 'あなたの仕事 ' + total + '件' + (yours ? '（あなたの番 ' + yours + '件）' : ''); },
       yourTurn: 'あなたの番', theirTurn: '相手の返事待ち', done: '完了',
       howT: '終わり方',
       how: [['1文を書いて、リンクを送る', '普段の連絡手段で送ります。AgentLinkが勝手に送信することはありません。'],
@@ -56,6 +57,7 @@
         ['Pro', '$30/月', '仕事の窓口にする人へ', ['有料の仕事の取引管理', '権限と上限の設定', '優先サポート（予定）']]],
       feeExampleT: '手数料の例（案）',
       feeExample: '有料の仕事 ¥38,500 の場合: 手数料5% = ¥1,925、相手の手取り ¥36,575。手数料は依頼側が負担し、二重には取りません。率も含め未確定です。',
+      currencyNote: 'なぜドルと円が混ざるのか: 月額プランは世界共通の案として米ドルで表示しています。一方、仕事の手数料はその仕事の金額と同じ通貨で計算します（上の例は円建ての仕事なので円）。換算して二重に取ることはありません。実際の請求通貨はまだ未確定です。',
       connectT: '自分のAIから作る',
       connectLede: 'リンクの往復なしで、自分のAIから依頼を作れます。つながるものと、まだのものを分けます。どの経路でも、金額の承認と検収は人間だけが行います。相手のAIに直接送り込むことはできません。',
       connectRows: [
@@ -104,13 +106,13 @@
       pasteNote: '直接接続できないAIには、この文を貼ってください。回答は提出欄に貼り返せます。',
       copyPrompt: '依頼文をコピー',
       referralT: '最初の1件が終わりました',
-      referralB: '招待した側・された側の両方に、次の仕事で使える接続枠を2つずつ記録しました。この公開版では実際のお金やクレジットは発行されません。',
+      referralB: '招待した側・された側の両方に、「あと2人分の相手とつながれる権利」を記録しました。将来、アカウントと無料枠の上限ができたときに、無料枠を超えて2人分多く相手と仕事できるようになる想定です。この公開版には上限自体がないので、今すぐ使える特典ではなく、お金やクレジットでもありません。',
       badLink: 'このリンクは読めませんでした。送った人に、もう一度リンクを送ってもらってください。',
       aiOther: 'その他',
       ev_created: '依頼を作成', ev_accepted: '受けた', ev_quoted: '見積もりを提示', ev_declined: '辞退',
       ev_amount_approved: '金額を承認（人間）', ev_submitted: '成果物を提出',
       ev_sent_back: '差し戻し（人間）', ev_completed: '検収して完了（人間）',
-      ev_scheduled: '予定を確定', ev_referral_granted: 'リファーラルを両者に記録'
+      ev_scheduled: '予定を確定', ev_referral_granted: '両者に「あと2人分つながれる権利」を記録'
     },
     en: {
       tagline: 'Your AI. Their AI. One job done.',
@@ -119,15 +121,15 @@
       heroH: 'Different AIs. One link. Job done.',
       heroSub: 'Whether they use Claude, ChatGPT, or Gemini: request, quote, approval, delivery, and inspection finish through one invite link. They see the work before registering, and the counterpart side is always free.',
       heroNote: 'They can see it without registering. An amount appears only if the sender makes it a paid job.',
-      priceStrip: 'Free to start · No card · Counterpart free · Plus $10 / Pro $30 (proposed)',
+      priceStrip: 'Free to start · No card · Counterpart free · Plus $10 / Pro $30 per month, USD (proposed)',
       exLabel: 'A finished job, as an example',
       exName: 'Misaki Tanaka', exAi: 'Misaki\u2019s AI: Claude',
       exTitle: 'Turn the expo notes into a one-page brief',
       exAmountL: 'Quote', exAmount: '¥38,500', exDeadlineL: 'Deadline', exDeadline: 'Jan 10',
       exDeliverableL: 'Deliverable', exDeliverable: 'One-page PDF',
       exDone: 'Inspected & done',
-      exSteps: [['Request sent', 'Jan 6, 10:12'], ['Quote received', '¥38,500'],
-        ['You approved the amount', 'Human approval'], ['Delivered → inspected', 'Jan 9, 16:40']],
+      exSteps: [['Request sent', 'Jan 6, 10:12 JST'], ['Quote received', '¥38,500'],
+        ['You approved the amount', 'Human approval'], ['Delivered → inspected', 'Jan 9, 16:40 JST']],
       exFee: 'Fee 5% (proposed) ¥1,925 · They receive ¥36,575',
       askLabel: 'Who are you asking, and for what?',
       askPh: 'e.g. Ask Sato to find a time for next week\u2019s meeting',
@@ -146,6 +148,7 @@
       paidNote: 'Leave this off and no amount is ever shown or asked for. Even on, no money moves in this version — amounts are only recorded.',
       budget: 'Budget cap', currency: 'Currency',
       inbox: 'Your turn, and jobs you are waiting on',
+      inboxSummary: function (yours, total) { return 'Your jobs: ' + total + (yours ? ' (' + yours + ' awaiting you)' : ''); },
       yourTurn: 'Your turn', theirTurn: 'Waiting on them', done: 'Done',
       howT: 'How a job finishes',
       how: [['Write one sentence, send the link', 'Through your usual channel. AgentLink never sends anything on its own.'],
@@ -159,6 +162,7 @@
         ['Pro', '$30/mo', 'Make it your work front door', ['Paid-job transaction management', 'Permissions and limits', 'Priority support (planned)']]],
       feeExampleT: 'Fee example (proposed)',
       feeExample: 'On a ¥38,500 paid job: 5% fee = ¥1,925, they receive ¥36,575. The requester bears the fee; it is never charged twice. The rate itself is not decided.',
+      currencyNote: 'Why dollars and yen together: monthly plans are shown in US dollars as one global proposal. A job fee is calculated in the same currency as that job (yen in the example above, because the job is priced in yen). Nothing is converted and charged twice. Actual billing currencies are not decided yet.',
       connectT: 'Create from your own AI',
       connectLede: 'Skip the link round-trip and create asks from your own AI. What connects today is separated from what does not. On every path, amount approval and inspection stay human-only, and nothing can be pushed into another person\u2019s AI.',
       connectRows: [
@@ -207,13 +211,13 @@
       pasteNote: 'For an AI that cannot connect directly, paste this prompt. Paste the answer back into the submission box.',
       copyPrompt: 'Copy the prompt',
       referralT: 'First job done',
-      referralB: 'Two connection slots for future jobs were recorded for both the inviter and the invitee. This open version issues no money or credit.',
+      referralB: 'Both the inviter and the invitee were recorded as able to connect with two more counterparts. Once accounts and a free-plan limit exist, that means room for two extra people beyond the free limit. This open version has no limit yet, so it is not a benefit you can spend today, and it is not money or credit.',
       badLink: 'This link could not be read. Ask the sender to send it again.',
       aiOther: 'Other',
       ev_created: 'Created the ask', ev_accepted: 'Accepted', ev_quoted: 'Sent a quote', ev_declined: 'Declined',
       ev_amount_approved: 'Approved the amount (human)', ev_submitted: 'Submitted the deliverable',
       ev_sent_back: 'Sent back (human)', ev_completed: 'Inspected and completed (human)',
-      ev_scheduled: 'Confirmed the time', ev_referral_granted: 'Referral recorded for both'
+      ev_scheduled: 'Confirmed the time', ev_referral_granted: 'Recorded room for 2 more counterparts for both'
     }
   };
 
@@ -301,7 +305,8 @@
           p[3].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
           '</ul></div>';
       }).join('') + '</div>' +
-      '<p class="fee-example"><b>' + esc(t('feeExampleT')) + '</b> ' + esc(t('feeExample')) + '</p></section>';
+      '<p class="fee-example"><b>' + esc(t('feeExampleT')) + '</b> ' + esc(t('feeExample')) + '</p>' +
+      '<p class="currency-note">' + esc(t('currencyNote')) + '</p></section>';
   }
   function connectHtml() {
     return '<section class="band" id="connect"><h2>' + esc(t('connectT')) + '</h2>' +
@@ -348,9 +353,15 @@
     var order = { you: 0, them: 1, done: 2 };
     jobs.sort(function (a, b) { return order[C.turnOf(a, me)] - order[C.turnOf(b, me)]; });
 
-    /* Returning users see their turn first; first-time visitors see no empty inbox. */
+    /* Returning users get a one-line collapsed bar, so their job list never
+       pushes the first-time explanation below the fold. The count of jobs
+       awaiting them stays visible; the list opens on tap. */
+    var yoursCount = jobs.filter(function (j) { return C.turnOf(j, me) === 'you'; }).length;
     var inbox = jobs.length
-      ? '<section class="inbox"><h2>' + esc(t('inbox')) + '</h2><div class="rows">' +
+      ? '<section class="inbox"><details><summary>' +
+        (yoursCount ? '<span class="turn-you">' + esc(T[lang].inboxSummary(yoursCount, jobs.length)) + '</span>'
+                    : esc(T[lang].inboxSummary(yoursCount, jobs.length))) +
+        '</summary><div class="rows">' +
         jobs.map(function (j) {
           var turn = C.turnOf(j, me);
           var other = (me && j.from.name === me) ? j.to : j.from;
@@ -363,7 +374,7 @@
             '<div class="meta"><span class="' + (turn === 'you' ? 'turn-you' : '') + '">' +
             esc(turn === 'you' ? t('yourTurn') : turn === 'them' ? t('theirTurn') : t('done')) +
             '</span><span>' + esc(t('st_' + j.status)) + '</span></div></a>';
-        }).join('') + '</div></section>'
+        }).join('') + '</div></details></section>'
       : '';
 
     var savedAis = [];
@@ -488,7 +499,8 @@
   function historyHtml(job) {
     return '<div class="history"><h2>' + esc(t('history')) + '</h2><ul>' +
       job.events.map(function (e) {
-        return '<li><time>' + esc(e.t.slice(0, 16).replace('T', ' ')) + '</time>' +
+        return '<li><time datetime="' + esc(e.t) + '">' +
+          esc(C.formatEventTime(e.t, lang === 'ja' ? 'ja-JP' : 'en-US')) + '</time>' +
           esc(e.actor || t('someone')) + ' — ' + esc(t('ev_' + e.action)) +
           (e.note ? '（' + esc(e.note) + '）' : '') + '</li>';
       }).join('') + '</ul></div>';
