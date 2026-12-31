@@ -17,7 +17,7 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 > お願いしたいことを、リンクにまとめました。開けば中身が見えます。登録は不要で、お金はかかりません。断っても、無視しても大丈夫です。
 > [リンク]
 >
-> 僕はMuseを使っていますが、そちらがClaudeでもGPTでもGeminiでも、AIなしでも構いません。受けるかどうかは、リンクの中で選べます。
+> 僕はMuseを使っていますが、そちらがClaudeでもGPTでもGeminiでも構いません。受けるかどうかは、リンクの中で選べます。
 
 ## 3. 会社・チームへ（社内テストの誘い）
 
@@ -31,7 +31,7 @@ Wasimがそのままコピーして送れる文面です。`[リンク]` をAgen
 > I put the ask into one link — open it and you can see what it is before registering. No account needed, and no money is involved. Declining or ignoring it is fine.
 > [リンク]
 >
-> I use Muse; you can stay on Claude, GPT, Gemini, or no AI at all. You can accept or decline inside the link.
+> I use Muse; you can stay on Claude, GPT, or Gemini. You can accept or decline inside the link.
 
 ## 5. 短い版（SNS・一言添え）
 
