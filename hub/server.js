@@ -26,7 +26,7 @@ const server = http.createServer(async (req, res) => {
   }
   const url = new URL(req.url, 'http://x');
   const p = url.pathname, key = url.searchParams.get('k') || body.linkKey;
-  const jobAction = /^\/api\/jobs\/([^/]+)\/(\w+)$/.exec(p);
+  const jobAction = /^\/api\/jobs\/([^/]+)\/([\w-]+)$/.exec(p);
   const jobGet = /^\/api\/jobs\/([^/]+)$/.exec(p);
   try {
     if (p === '/healthz') return send(res, 200, { ok: true, service: 'agentlink-hub', ...hub.capabilities() });
@@ -51,7 +51,8 @@ const server = http.createServer(async (req, res) => {
         submit: () => hub.submit(req, id, body, key), approve: () => hub.approve(req, id),
         inspect: () => hub.inspect(req, id, body), pay: () => hub.pay(req, id, body),
         refund: () => hub.refund(req, id), revoke: () => hub.revokeLink(req, id),
-        'confirm-hold': () => hub.confirmHold(req, id, body), 'ai-draft': () => hub.aiDraft(req, id, body) }[action];
+        'confirm-hold': () => hub.confirmHold(req, id, body), 'ai-draft': () => hub.aiDraft(req, id, body),
+        'ai-drafts': () => hub.aiDraft(req, id, body), 'attach-ais': () => hub.attachAis(req, id, body) }[action];
       if (!fn) return send(res, 404, { error: 'unknown action' });
       return send(res, 200, await fn());
     }

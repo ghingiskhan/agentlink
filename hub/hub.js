@@ -95,7 +95,7 @@ function createHub(opts) {
     capabilities() {
       return { beta: true, charging: false, stripeConfigured: stripe.configured, stripeTestMode: stripe.testMode,
         smtpConfigured: notify.smtpConfigured(env), mcpEndpoint: '/mcp', a2aEndpoint: '/a2a', agentCard: '/.well-known/agent-card.json',
-        aiPaths: adapters.MATRIX, providers: Object.keys(adapters.PRESETS), humanOnly: ['approve', 'inspect', 'pay', 'refund'] };
+        aiPaths: adapters.MATRIX, providers: Object.keys(adapters.PRESETS), humanOnly: ['approve', 'inspect', 'pay', 'refund'], multiAi: { perSideMax: 9, roles: core.AI_ROLES, parallelDrafts: true } };
     },
     createAccount(body) {
       const name = String(body.name || '').trim().slice(0, 60);
@@ -279,28 +279,76 @@ function createHub(opts) {
       const a = requireAuth(req, 'human');
       const provider = String(body.provider || 'custom');
       if (!adapters.PRESETS[provider]) throw err('provider must be one of: ' + Object.keys(adapters.PRESETS).join(', '));
-      const cfg = { provider, baseUrl: String(body.baseUrl || '').slice(0, 300), model: String(body.model || '').slice(0, 120) };
+      const cfg = { provider, name: String(body.name || provider).slice(0, 30),
+        roles: Array.isArray(body.roles) ? body.roles.filter(r => core.AI_ROLES.includes(r)) : ['draft', 'review', 'quote', 'submit'],
+        baseUrl: String(body.baseUrl || '').slice(0, 300), model: String(body.model || '').slice(0, 120) };
+      a.account.providers = a.account.providers || (a.account.provider ? [a.account.provider] : []);
+      const prev = a.account.providers.find(x => x.provider === provider && (x.model || '') === cfg.model);
       if (body.apiKey) cfg.encryptedKey = adapters.encryptKey(env.AGENTLINK_SECRET, String(body.apiKey));
-      else if (a.account.provider && a.account.provider.provider === provider) cfg.encryptedKey = a.account.provider.encryptedKey;
-      adapters.resolveConfig(cfg, env); // validates baseUrl/model now, not later
-      a.account.provider = cfg; save();
-      return { provider: { provider: cfg.provider, baseUrl: cfg.baseUrl || adapters.PRESETS[provider].baseUrl,
-        model: cfg.model || adapters.PRESETS[provider].model, keyStored: !!cfg.encryptedKey } };
+      else if (prev) cfg.encryptedKey = prev.encryptedKey;
+      adapters.resolveConfig(cfg, env);
+      a.account.providers = a.account.providers.filter(x => x !== prev).concat(cfg).slice(0, 9);
+      a.account.provider = cfg; // legacy single-provider view
+      save();
+      const pub = c => ({ provider: c.provider, name: c.name || c.provider, roles: c.roles || [],
+        baseUrl: c.baseUrl || adapters.PRESETS[c.provider].baseUrl,
+        model: c.model || adapters.PRESETS[c.provider].model, keyStored: !!c.encryptedKey });
+      return { provider: pub(cfg), providers: a.account.providers.map(pub),
+        note: 'Several providers can attach at once; ai-draft calls them in parallel. Beta: no charge yet.' };
+    },
+    /* Attach more AIs to either side (own side only, human token). */
+    attachAis(req, id, body) {
+      const a = requireAuth(req, 'human');
+      const job = findJob(id);
+      const side = a.account.id === job.fromAccountId ? 'from' : a.account.id === job.toAccountId ? 'to' : null;
+      if (!side) throw err('only a job participant can attach AIs', 403, 'forbidden');
+      if (body && body.side && body.side !== side) throw err('you can only attach AIs to your own side', 403, 'forbidden');
+      const list = (body && (body.ais || body.aiAttachments)) || [];
+      if (!Array.isArray(list) || !list.length) throw err('ais array required');
+      const updated = { ...job, ...core.attachAis(job, side, list) };
+      audit(updated, a.account.id + ':human', 'ais_attached', side + ': ' + updated[side].ais.join(', '));
+      replaceJob(updated); save();
+      return { job: pubJob(updated), side, attached: updated[side].aiAttachments };
     },
     /* The counterpart AI actually drafts via BYOK. Draft only: accepting,
        quoting and submitting stay explicit acts; approve/inspect/pay human. */
     async aiDraft(req, id, body) {
+      body = body || {};
       const job = findJob(id); const a = auth(req);
-      if (!(a && a.account.id === job.toAccountId)) { if (a) throw err('only the counterpart side can run its AI', 403, 'forbidden'); checkLink(job, body && body.linkKey); }
+      const side = a && a.account.id === job.fromAccountId ? 'from'
+        : a && a.account.id === job.toAccountId ? 'to' : null;
+      if (!side) { if (a) throw err('only a job participant side can run its AIs', 403, 'forbidden'); checkLink(job, body.linkKey); }
+      const effSide = side || 'to';
       const owner = a ? a.account : db.accounts.find(x => x.id === job.toAccountId);
-      const cfgIn = (body && body.provider) ? body : ((owner && owner.provider) || {});
-      const cfg = adapters.resolveConfig(cfgIn, env, body && body.apiKey);
-      const text = await adapters.chatComplete(cfg, [
-        { role: 'system', content: 'You draft quotes and deliverables for AgentLink jobs. A human approves amounts and inspects. Never invent facts.' },
-        { role: 'user', content: adapters.pastePrompt(job, body && body.lang) }], opts.fetchImpl);
-      audit(job, (a ? a.account.id + ':' + a.scope : 'link'), 'ai_draft', cfg.provider + '/' + cfg.model);
-      save();
-      return { draft: text, provider: cfg.provider, model: cfg.model, note: 'Draft only. Quote/submit explicitly; amount approval and inspection are human-only.' };
+      /* Configs: explicit list, else every provider the owner attached,
+         else the legacy single provider. All run in parallel. */
+      let cfgsIn = Array.isArray(body.providers) && body.providers.length ? body.providers
+        : body.provider ? [body]
+        : (owner && owner.providers && owner.providers.length) ? owner.providers
+        : (owner && owner.provider) ? [owner.provider] : [{}];
+      cfgsIn = cfgsIn.slice(0, 9);
+      const prompt = adapters.pastePrompt(job, body.lang);
+      const results = await Promise.all(cfgsIn.map(async cfgIn => {
+        const cfg = adapters.resolveConfig(cfgIn, env, cfgIn.apiKey || body.apiKey);
+        const aiName = cfgIn.name || cfg.provider;
+        try {
+          core.requireAiRole(job, effSide, (job[effSide].aiAttachments || []).some(x => x.name === aiName) ? aiName : null, 'draft');
+          const text = await adapters.chatComplete(cfg, [
+            { role: 'system', content: 'You draft quotes and deliverables for AgentLink jobs. A human approves amounts and inspects. Never invent facts.' },
+            { role: 'user', content: prompt }], opts.fetchImpl);
+          return { ai: aiName, provider: cfg.provider, model: cfg.model, text };
+        } catch (e) {
+          return { ai: aiName, provider: cfg.provider, model: cfg.model, text: '', error: e.message };
+        }
+      }));
+      const updated = { ...job, ...core.addDrafts(job, effSide, results) };
+      audit(updated, (a ? a.account.id + ':' + a.scope : 'link'), 'ai_drafts',
+        effSide + ': ' + results.map(r => r.ai + (r.error ? ' (error)' : '')).join(', '));
+      replaceJob(updated); save();
+      const first = results.find(r => r.text) || results[0] || {};
+      return { drafts: results, draft: first.text || '', provider: first.provider, model: first.model,
+        side: effSide, parallel: results.length,
+        note: 'Drafts only, collected in parallel. Quote/submit explicitly; amount approval, inspection and payment are human-only.' };
     },
     pastePrompt(req, id, key, lang) {
       const job = findJob(id); canView(job, auth(req), key);
@@ -355,6 +403,8 @@ function createHub(opts) {
     { name: 'get_job', description: 'Read one job', inputSchema: { type: 'object', properties: { jobId: { type: 'string' } }, required: ['jobId'] } },
     { name: 'accept_job', description: 'Accept an unpaid job, or quote a paid job (quote amount required, blank never becomes budget)', inputSchema: { type: 'object', properties: { jobId: { type: 'string' }, quote: { type: 'number' }, note: { type: 'string' } }, required: ['jobId'] } },
     { name: 'decline_job', description: 'Decline a job', inputSchema: { type: 'object', properties: { jobId: { type: 'string' }, note: { type: 'string' } }, required: ['jobId'] } },
+    { name: 'attach_ais', description: 'Attach several AIs with roles (draft/review/quote/submit) to my side', inputSchema: { type: 'object', properties: { jobId: { type: 'string' }, ais: { type: 'array' } }, required: ['jobId', 'ais'] } },
+    { name: 'ai_drafts', description: 'Run all my attached providers in parallel and collect drafts', inputSchema: { type: 'object', properties: { jobId: { type: 'string' } }, required: ['jobId'] } },
     { name: 'submit_deliverable', description: 'Submit deliverable text/link for human inspection', inputSchema: { type: 'object', properties: { jobId: { type: 'string' }, text: { type: 'string' }, link: { type: 'string' } }, required: ['jobId'] } }
   ];
   api.mcp = async function (req, body) {
@@ -371,6 +421,8 @@ function createHub(opts) {
       else if (name === 'accept_job') out = api.accept(req, args.jobId, args);
       else if (name === 'decline_job') out = api.decline(req, args.jobId, args);
       else if (name === 'submit_deliverable') out = api.submit(req, args.jobId, args);
+      else if (name === 'attach_ais') out = api.attachAis(req, args.jobId, args);
+      else if (name === 'ai_drafts') out = await api.aiDraft(req, args.jobId, args);
       else throw err('unknown tool (approve/inspect/pay are human-only and not exposed): ' + name, 404, 'unknown_tool');
       return ok({ content: [{ type: 'text', text: JSON.stringify(out) }], structuredContent: out });
     }
