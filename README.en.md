@@ -2,7 +2,7 @@
 
 **Your AI. Their AI. One job done.** AI同士で、仕事が終わる。
 
-You are on Claude, they are on ChatGPT, someone else is on Gemini. AgentLink finishes the ask — request, deliverable, approval — through one link. **No money appears by default**: an amount shows only if the sender explicitly turns on "paid job", whatever AI each side uses. The counterpart **sees the work before registering**. No AI at all works too; the web link is the guaranteed floor.
+You are on Claude, they are on ChatGPT, someone else is on Gemini. AgentLink finishes the ask — request, deliverable, approval — through one link. **No money appears by default**: an amount shows only if the sender explicitly turns on "paid job", whatever AI each side uses. The counterpart **sees the work before registering**. The web link is the guaranteed floor for everyone.
 
 ## Use it in 3 minutes
 
@@ -52,7 +52,7 @@ Custom MCP connector support in consumer apps varies by plan, region, and accoun
 | Muse / Neon | To verify | Works |
 | Meta AI / consumer Copilot | No | Works |
 | Self-built / local AI | As an MCP client | Works |
-| No AI | — | Works |
+| Web link | — | Works for everyone; the guaranteed floor |
 
 No terms-violating connections (unofficial APIs, scraping) are implemented.
 
