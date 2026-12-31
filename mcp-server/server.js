@@ -56,16 +56,17 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        fromName: { type: 'string' }, fromAi: { type: 'string', description: 'Muse, GrokBot, Claude, ChatGPT, DeepSeek, Gemini, Neon, Other, None' },
+        fromName: { type: 'string' }, fromAis: { type: 'array', items: { type: 'string' }, description: 'All AIs the sender uses, e.g. ["Muse","GrokBot"]. Optional; empty is fine.' },
         toName: { type: 'string' }, toAi: { type: 'string' },
         type: { type: 'string', enum: ['work', 'quote', 'schedule', 'free'] },
         title: { type: 'string' }, detail: { type: 'string' },
         deadline: { type: 'string', description: 'Leave empty if undecided. Never invent one.' },
-        budget: { type: 'number', description: 'Budget cap. Omit if undecided. Never invent one.' },
+        paid: { type: 'boolean', description: 'Only true if the sender explicitly said this is a paid job. Default false: no amount is shown or asked.' },
+        budget: { type: 'number', description: 'Budget cap, paid jobs only. Omit if undecided. Never invent one.' },
         currency: { type: 'string' }, deliverable: { type: 'string' },
         candidates: { type: 'array', items: { type: 'string' }, description: 'For schedule: candidate times.' }
       },
-      required: ['fromName', 'toName', 'title']
+      required: ['title']
     }
   },
   {
