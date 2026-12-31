@@ -8,7 +8,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var AIS = ['Muse', 'GrokBot', 'Claude', 'ChatGPT', 'DeepSeek', 'Gemini', 'Neon', 'Other', 'None'];
+  var AIS = ['Muse', 'GrokBot', 'Claude', 'ChatGPT', 'DeepSeek', 'Gemini', 'Neon', 'Other'];
   var FEE_RATE = 0.05; // proposal, not a decided price. Shown as such in the UI.
 
   function now() { return new Date().toISOString(); }
@@ -40,7 +40,7 @@
       id: id(),
       type: ['work', 'quote', 'schedule', 'free'].indexOf(input.type) >= 0 ? input.type : 'free',
       paid: paid,
-      from: { name: clean(input.fromName, 60), ai: fromAis[0] || 'None', ais: fromAis },
+      from: { name: clean(input.fromName, 60), ai: fromAis[0] || '', ais: fromAis },
       to: { name: clean(input.toName, 60), ai: toAis[0] || '', ais: toAis },
       title: clean(input.title, 280),
       detail: clean(input.detail, 4000),
@@ -49,6 +49,7 @@
       currency: clean(input.currency, 8) || 'JPY',
       deliverable: clean(input.deliverable, 200),
       candidates: Array.isArray(input.candidates) ? input.candidates.map(function (c) { return clean(c, 60); }).filter(Boolean).slice(0, 6) : [],
+      timezone: clean(input.timezone, 40),   // shown with schedule candidates; '' = not stated
       status: 'invited',
       quote: null,
       submission: null,
@@ -85,7 +86,15 @@
       push(j, j.to.name, 'accepted', clean(opts.note, 1000));
       return j;
     }
-    var amount = opts.quote === '' || opts.quote == null ? j.budget : Number(opts.quote);
+    /* A blank quote must never silently become the budget cap.
+       The counterpart types the amount they are committing to, or nothing moves. */
+    if (opts.quote === '' || opts.quote == null) {
+      throw new Error('quote amount is required for a paid job');
+    }
+    var amount = Number(opts.quote);
+    if (!isFinite(amount) || amount <= 0) {
+      throw new Error('quote amount must be a positive number');
+    }
     j.quote = { amount: amount, note: clean(opts.note, 1000), at: now() };
     j.status = 'quoted';
     push(j, j.to.name, 'quoted', amount == null ? '' : String(amount));
@@ -116,6 +125,9 @@
     var j = clone(job);
     if (['accepted', 'amount_approved', 'sent_back', 'quoted'].indexOf(j.status) < 0) {
       throw new Error('submit requires an approved or sent-back job, got ' + j.status);
+    }
+    if (!clean(opts.text, 6000) && !clean(opts.link, 500)) {
+      throw new Error('submission needs text or a link');
     }
     j.submission = { text: clean(opts.text, 6000), link: clean(opts.link, 500), at: now() };
     j.status = 'submitted';

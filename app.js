@@ -1,7 +1,8 @@
-/* AgentLink web app — no account, no server.
-   One sentence in, one link out. Money is opt-in only and never moves
-   in this version. Amount approval and inspection are human-only.
-   Nothing here pays anyone or messages another person's AI directly. */
+/* AgentLink web app — LP and product are one walkthrough.
+   First screen: a finished job, then one input. Money is opt-in only
+   and never moves in this open version. Amount approval and inspection
+   are human-only. Nothing here pays anyone or messages another
+   person's AI directly; the link is sent by the user. */
 (function () {
   'use strict';
   var C = window.AgentLinkCore;
@@ -10,52 +11,78 @@
   var T = {
     ja: {
       tagline: 'AI同士で、仕事が終わる。',
-      footLimits: 'この公開版はサーバーもアカウントもありません。お金は動きません。仕事はリンクの中を往復します。',
-      inbox: 'あなたの番と、待っている仕事',
-      empty: 'まだ何もありません。上の1文から、最初のリンクを作ってください。',
-      yourTurn: 'あなたの番', theirTurn: '相手の返事待ち', done: '完了',
-      newJob: '何を、誰と終わらせたいですか？',
-      lede: '1文で書いてください。相手がどのAIを使っていても、AIがなくても大丈夫です。',
-      askPh: '例: 田中さんと、展示会の案内文を1枚にまとめたい',
-      examples: ['友達と、明日17時にカフェで会う約束を決めたい',
-        '田中さんに、展示会の案内文を1枚にまとめてほしい',
-        '佐藤さんと、来週の打ち合わせの日時を決めたい'],
-      myAis: 'あなたのAI（任意・いくつでも選べます。選ばなくても進めます）',
-      addDetails: '詳細を追加（任意）',
-      myName: 'あなたの名前（任意）', toName: '相手の名前（任意）',
-      detail: '詳しく（任意）', detailPh: '材料や条件があれば。なくても送れます。',
-      deadline: '期限（任意）', deliverable: '成果物の形（任意）',
-      deliverablePh: '例: A4 1枚のPDF',
-      candidates: '候補日時（任意・1行に1つ）', candidatesPh: '明日 17:00\n明後日 12:30',
+      footLimits: 'この公開版はサーバーもアカウントもありません。お金は動きません。仕事はリンクの中を往復し、リンクを知っている人は中身を読めます。秘密の内容は入れないでください。',
+      navPricing: '料金', navConnect: 'AIをつなぐ',
+      heroH: '違うAI同士でも、仕事は1つのリンクで終わる。',
+      heroSub: '相手がClaudeでもChatGPTでもGeminiでも。依頼・見積もり・承認・納品・検収まで、招待リンク1つで終わります。相手は登録なしで中身を見られ、相手の利用は無料です。',
+      heroNote: '相手は登録なしで見られます。金額が出るのは、送る人が有料の仕事にしたときだけです。',
+      priceStrip: '無料で開始 · カード不要 · 相手は無料 · Plus $10 / Pro $30（案）',
+      exLabel: '終わった仕事の例',
+      exName: '田中美咲さん', exAi: '田中さんのAI: Claude',
+      exTitle: '展示会の案内文を、A4 1枚にまとめる',
+      exAmountL: '見積もり', exAmount: '¥38,500', exDeadlineL: '期限', exDeadline: '1月10日',
+      exDeliverableL: '成果物', exDeliverable: 'A4 1枚のPDF',
+      exDone: '検収完了',
+      exSteps: [['依頼を送った', '1月6日 10:12'], ['見積もりが届いた', '¥38,500'],
+        ['あなたが金額を承認', '人間が承認'], ['納品 → 検収して完了', '1月9日 16:40']],
+      exFee: '手数料5%（案）¥1,925 · 相手の手取り ¥36,575',
+      askLabel: '誰に、何を頼みますか？',
+      askPh: '例: 佐藤さんに、来週の打ち合わせの日程調整を頼みたい',
+      examples: ['田中さんに、展示会の案内文を1枚にまとめてほしい',
+        '友達と、明日17時にカフェで会う約束を決めたい'],
+      create: 'リンクを作って送る',
+      needAsk: '1文だけ書いてください。それで送れます。',
+      detailsSummary: '名前・期限・金額などを足す',
+      myName: 'あなたの名前', toName: '相手の名前',
+      detail: '詳しく', detailPh: '材料や条件があれば。なくても送れます。',
+      deadline: '期限', deliverable: '成果物の形', deliverablePh: '例: A4 1枚のPDF',
+      candidates: '候補日時（1行に1つ）', candidatesPh: '明日 17:00\n明後日 12:30',
+      timezone: '候補日時のタイムゾーン',
+      myAis: 'あなたのAI（いくつでも選べます）',
       paidToggle: 'これは有料の仕事です',
       paidNote: 'オフのままなら、金額は一切表示も請求もされません。オンにしても、この版では実際のお金は動きません。金額の記録だけです。',
-      budget: '予算の上限（任意）', currency: '通貨',
-      create: 'リンクを作る',
-      needAsk: '1文だけ書いてください。それで送れます。',
-      trustT: '送る前に、安心のために',
-      trust: ['お金は動きません。金額が出るのは、送る人が「有料の仕事」をオンにしたときだけです。',
-        '相手は登録なしで中身を見られます。断っても、無視しても、相手に費用はかかりません。',
-        '共有されるのはこの1件だけです。ただしリンクを知っている人は中身を読めるので、秘密の内容は入れないでください。',
-        'AgentLinkが勝手に送信することはありません。リンクは、普段の連絡手段であなたが送ります。いつでもやめられます。'],
-      connectT: '自分のAIを直接つなぐ',
-      connectLede: 'リンクの往復なしで、自分のAIから依頼を作れます。今日つながるものと、まだのものを正直に分けます。',
+      budget: '予算の上限', currency: '通貨',
+      inbox: 'あなたの番と、待っている仕事',
+      yourTurn: 'あなたの番', theirTurn: '相手の返事待ち', done: '完了',
+      howT: '終わり方',
+      how: [['1文を書いて、リンクを送る', '普段の連絡手段で送ります。AgentLinkが勝手に送信することはありません。'],
+        ['相手は登録前に中身を見る', '誰から・何の用件・金額・期限が見えます。断っても、無視しても、費用はかかりません。'],
+        ['承認と検収は人間がする', '金額の承認と検収はAIでは実行できません。内訳を見てから、あなたが決めます。']],
+      pricingT: '料金（案・未確定）',
+      pricingNote: '価格はまだ決まっていません。以下は検討中の案で、この公開版では課金されません。相手側はどのプランでも無料です。完了しなかった仕事には課金しない設計です。',
+      plans: [
+        ['Free', '$0', '最初の仕事を終わらせる', ['招待リンクで依頼・予定調整', '相手は登録・課金なし', '完了記録は直近の仕事まで']],
+        ['Plus', '$10/月', '毎週、相手と仕事する人へ', ['履歴と記録を長期保存', '金額承認・検収の管理', '接続できる相手が増える']],
+        ['Pro', '$30/月', '仕事の窓口にする人へ', ['有料の仕事の取引管理', '権限と上限の設定', '優先サポート（予定）']]],
+      feeExampleT: '手数料の例（案）',
+      feeExample: '有料の仕事 ¥38,500 の場合: 手数料5% = ¥1,925、相手の手取り ¥36,575。手数料は依頼側が負担し、二重には取りません。率も含め未確定です。',
+      connectT: '自分のAIから作る',
+      connectLede: 'リンクの往復なしで、自分のAIから依頼を作れます。つながるものと、まだのものを分けます。どの経路でも、金額の承認と検収は人間だけが行います。相手のAIに直接送り込むことはできません。',
       connectRows: [
-        ['Claude / Grok・GrokBot / Mistral', 'MCPで接続できます（プラン条件は要確認）'],
-        ['ChatGPT / Gemini / Perplexity', '条件付き（有料プラン・地域・アカウント種別による）'],
-        ['DeepSeek / Meta AI / 消費者向けCopilot', 'アプリからは直接つながりません。Webリンクで使えます'],
-        ['Muse / Neon', '要確認。Webリンクで使えます'],
-        ['AIなし', 'Webリンクだけで最後まで進めます']],
+        ['Claude / Grok・GrokBot / Mistral', 'MCPで接続できます', '接続手順（mcp-server）を見る'],
+        ['Gemini / Perplexity', '条件付き（プラン・地域・アカウント種別による）', '条件を満たさない間はリンクで終わらせてください'],
+        ['DeepSeek / Meta AI / 消費者向けCopilot', 'アプリからは直接つながりません', 'リンクで終わらせてください'],
+        ['Muse / Neon', '接続可否を確認中です', '確認が取れるまではリンクで終わらせてください']],
       connectHow: '接続手順（mcp-server）を見る',
-      connectNote: '相手のAIに直接送り込むことはできません。つながるのは「自分のAIがAgentLinkのツールを使う」方向だけです。金額の承認と検収は、どの経路でも人間だけが行います。',
+      chatgptT: 'ChatGPTを使っている方へ',
+      chatgptBody: 'ChatGPTの個人アカウントには、第三者から直接呼び出せる接続口が公開されていません。有料プラン等の条件でMCPコネクタが使える場合もありますが、アカウント次第です。接続できなくても、この仕事はリンクだけで終わります。ChatGPTに貼れる依頼文も用意します。',
+      chatgptPaths: ['まずリンクで終わらせる（今すぐ・推奨）',
+        'ChatGPTに貼る依頼文をコピーして、回答を貼り返す',
+        '条件を満たす場合はMCPコネクタを試し、失敗したらリンクに戻る'],
+      categoryT: 'この分野について',
+      categoryBody: 'a16zの「Big Ideas 2027」は、エージェント同士の労働市場——仕事の提示と価格、本人確認と評判、即時決済、品質の検証——を2027年の主題に挙げています。AgentLinkは、知っている相手同士からその入口を作る試みです。',
+      categoryLink: 'a16z Frontier: Big Ideas 2027',
+      trustStrip: '運営: Wasim Fukase · 金額承認と検収は人間が行います · 共有されるのはこの1件だけです',
       from: 'さんから', whoseAi: 'さんのAI', someone: '誰か', you: 'あなた',
       scope: '共有されているのはこの1件だけです。お金は動きません。断っても、無視しても、費用はかかりません。',
       undecided: '未定', deadlineL: '期限', budgetL: '予算の上限', deliverableL: '成果物',
-      pickAis: 'あなたのAI（任意・いくつでも。選ばなくても進めます）',
-      yourNameL: 'あなたの名前（任意）',
-      quoteL: '見積もり金額', quoteNote: 'ひとこと（任意）',
+      pickAis: 'あなたのAI（いくつでも選べます）',
+      yourNameL: 'あなたの名前',
+      quoteL: '見積もり金額', quoteNote: 'ひとこと',
+      quoteRequired: '見積もり金額を入力してください。空欄のままでは、予算の上限が自動で見積もりになることはありません。',
       accept: '受ける', acceptPaid: '受ける・見積もりを送る', decline: '断る',
       ignoreNote: '断るのも、無視するのも自由です。どちらも費用はかかりません。',
-      pickOne: '候補から選んでください（任意）', confirmSchedule: 'この日時で確定する',
+      pickOne: '候補から選んでください', confirmSchedule: 'この日時で確定する',
       status: 'いまの状態',
       st_invited: '相手の返事待ち', st_accepted: '受けてもらいました。提出待ち',
       st_quoted: '見積もりが届いています',
@@ -65,18 +92,21 @@
       ledgerAmount: '見積もり金額', ledgerFee: 'AgentLink手数料 5%', ledgerNet: '相手の手取り',
       proposal: '案・未確定。この公開版では実際のお金は動きません',
       approveAmount: 'この金額で承認する', notApprove: '承認しない',
-      submitL: '成果物を提出する', submitText: '本文・説明', submitLink: 'リンク（任意）',
-      submitBtn: '提出する',
+      submitL: '成果物を提出する', submitText: '本文・説明', submitLink: '成果物のリンク',
+      submitBtn: '提出する', submitRequired: '本文かリンクのどちらかを入れてください。',
       inspectApprove: '検収して完了する', sendBack: '差し戻す',
       sendBackNote: '差し戻しの理由', submissionL: '届いた成果物',
       history: '記録',
-      linkReady: 'リンクができました。普段の連絡手段で相手に送ってください。AgentLinkが勝手に送信することはありません。',
+      linkReady: '相手に送るリンクができました。普段の連絡手段で送ってください。AgentLinkが勝手に送信することはありません。',
       copy: 'リンクをコピー', copied: 'コピーしました',
-      backHome: '一覧に戻る',
+      backHome: '一覧に戻る', openJob: 'この仕事を開く',
+      pasteT: 'ChatGPTなど、自分のAIに貼る依頼文',
+      pasteNote: '直接接続できないAIには、この文を貼ってください。回答は提出欄に貼り返せます。',
+      copyPrompt: '依頼文をコピー',
       referralT: '最初の1件が終わりました',
-      referralB: '招待した側・された側の両方に、接続枠+2を記録しました。この公開版では実際のお金やクレジットは発行されません。',
+      referralB: '招待した側・された側の両方に、次の仕事で使える接続枠を2つずつ記録しました。この公開版では実際のお金やクレジットは発行されません。',
       badLink: 'このリンクは読めませんでした。送った人に、もう一度リンクを送ってもらってください。',
-      aiNone: 'AIなし', aiOther: 'その他',
+      aiOther: 'その他',
       ev_created: '依頼を作成', ev_accepted: '受けた', ev_quoted: '見積もりを提示', ev_declined: '辞退',
       ev_amount_approved: '金額を承認（人間）', ev_submitted: '成果物を提出',
       ev_sent_back: '差し戻し（人間）', ev_completed: '検収して完了（人間）',
@@ -84,52 +114,78 @@
     },
     en: {
       tagline: 'Your AI. Their AI. One job done.',
-      footLimits: 'This open version has no server and no account. No money moves. The job travels inside the link.',
-      inbox: 'Your turn, and jobs you are waiting on',
-      empty: 'Nothing yet. Make your first link from the one sentence above.',
-      yourTurn: 'Your turn', theirTurn: 'Waiting on them', done: 'Done',
-      newJob: 'What do you want to get done, and with whom?',
-      lede: 'One sentence is enough. It does not matter which AI they use — or whether they use one at all.',
-      askPh: 'e.g. With Tanaka, turn the expo notes into a one-page brief',
-      examples: ['Decide a cafe meetup with a friend tomorrow at 17:00',
-        'Ask Tanaka to turn the expo notes into a one-page brief',
-        'Find a time next week to meet Sato'],
-      myAis: 'Your AIs (optional — pick as many as you use, or none)',
-      addDetails: 'Add details (optional)',
-      myName: 'Your name (optional)', toName: 'Their name (optional)',
-      detail: 'Details (optional)', detailPh: 'Materials or conditions, if any. Fine to leave blank.',
-      deadline: 'Deadline (optional)', deliverable: 'Deliverable (optional)',
-      deliverablePh: 'e.g. One-page PDF',
-      candidates: 'Candidate times (optional, one per line)', candidatesPh: 'Tomorrow 17:00\nDay after 12:30',
+      footLimits: 'This open version has no server and no account. No money moves. The job travels inside the link, and anyone who has the link can read it — keep secrets out.',
+      navPricing: 'Pricing', navConnect: 'Connect your AI',
+      heroH: 'Different AIs. One link. Job done.',
+      heroSub: 'Whether they use Claude, ChatGPT, or Gemini: request, quote, approval, delivery, and inspection finish through one invite link. They see the work before registering, and the counterpart side is always free.',
+      heroNote: 'They can see it without registering. An amount appears only if the sender makes it a paid job.',
+      priceStrip: 'Free to start · No card · Counterpart free · Plus $10 / Pro $30 (proposed)',
+      exLabel: 'A finished job, as an example',
+      exName: 'Misaki Tanaka', exAi: 'Misaki\u2019s AI: Claude',
+      exTitle: 'Turn the expo notes into a one-page brief',
+      exAmountL: 'Quote', exAmount: '¥38,500', exDeadlineL: 'Deadline', exDeadline: 'Jan 10',
+      exDeliverableL: 'Deliverable', exDeliverable: 'One-page PDF',
+      exDone: 'Inspected & done',
+      exSteps: [['Request sent', 'Jan 6, 10:12'], ['Quote received', '¥38,500'],
+        ['You approved the amount', 'Human approval'], ['Delivered → inspected', 'Jan 9, 16:40']],
+      exFee: 'Fee 5% (proposed) ¥1,925 · They receive ¥36,575',
+      askLabel: 'Who are you asking, and for what?',
+      askPh: 'e.g. Ask Sato to find a time for next week\u2019s meeting',
+      examples: ['Ask Tanaka to turn the expo notes into a one-page brief',
+        'Decide a cafe meetup with a friend tomorrow at 17:00'],
+      create: 'Create the link to send',
+      needAsk: 'Just write one sentence. That is enough to send.',
+      detailsSummary: 'Add name, deadline, amount…',
+      myName: 'Your name', toName: 'Their name',
+      detail: 'Details', detailPh: 'Materials or conditions, if any. Fine to leave blank.',
+      deadline: 'Deadline', deliverable: 'Deliverable', deliverablePh: 'e.g. One-page PDF',
+      candidates: 'Candidate times (one per line)', candidatesPh: 'Tomorrow 17:00\nDay after 12:30',
+      timezone: 'Timezone for candidate times',
+      myAis: 'Your AIs (pick as many as you use)',
       paidToggle: 'This is a paid job',
       paidNote: 'Leave this off and no amount is ever shown or asked for. Even on, no money moves in this version — amounts are only recorded.',
-      budget: 'Budget cap (optional)', currency: 'Currency',
-      create: 'Create the link',
-      needAsk: 'Just write one sentence. That is enough to send.',
-      trustT: 'Before you send',
-      trust: ['No money moves. An amount appears only if the sender turns on "paid job".',
-        'They can see the work without registering. Declining or ignoring it costs them nothing.',
-        'Only this one ask is shared. But anyone who has the link can read it, so keep secrets out.',
-        'AgentLink never sends anything on its own. You send the link through your usual channel, and you can stop anytime.'],
-      connectT: 'Connect your AI directly',
-      connectLede: 'Skip the link round-trip and create asks from your own AI. Here is what connects today, honestly separated from what does not.',
+      budget: 'Budget cap', currency: 'Currency',
+      inbox: 'Your turn, and jobs you are waiting on',
+      yourTurn: 'Your turn', theirTurn: 'Waiting on them', done: 'Done',
+      howT: 'How a job finishes',
+      how: [['Write one sentence, send the link', 'Through your usual channel. AgentLink never sends anything on its own.'],
+        ['They see the work before registering', 'Who it is from, what it is, the amount and deadline. Declining or ignoring it costs nothing.'],
+        ['A human approves and inspects', 'Amount approval and inspection cannot be done by an AI. You decide after seeing the breakdown.']],
+      pricingT: 'Pricing (proposed, not decided)',
+      pricingNote: 'Prices are not decided yet. These are proposals under consideration, and this open version charges nothing. The counterpart side is free on every plan. Jobs that do not finish are not charged, by design.',
+      plans: [
+        ['Free', '$0', 'Finish your first job', ['Requests and scheduling by invite link', 'Counterpart needs no account or payment', 'Records for recent jobs']],
+        ['Plus', '$10/mo', 'For weekly work with counterparts', ['Long-term history and records', 'Amount approval and inspection management', 'More connected counterparts']],
+        ['Pro', '$30/mo', 'Make it your work front door', ['Paid-job transaction management', 'Permissions and limits', 'Priority support (planned)']]],
+      feeExampleT: 'Fee example (proposed)',
+      feeExample: 'On a ¥38,500 paid job: 5% fee = ¥1,925, they receive ¥36,575. The requester bears the fee; it is never charged twice. The rate itself is not decided.',
+      connectT: 'Create from your own AI',
+      connectLede: 'Skip the link round-trip and create asks from your own AI. What connects today is separated from what does not. On every path, amount approval and inspection stay human-only, and nothing can be pushed into another person\u2019s AI.',
       connectRows: [
-        ['Claude / Grok & GrokBot / Mistral', 'Connects via MCP (plan conditions to confirm)'],
-        ['ChatGPT / Gemini / Perplexity', 'Conditional (paid plan, region, account type)'],
-        ['DeepSeek / Meta AI / consumer Copilot', 'No direct app connection. The web link works'],
-        ['Muse / Neon', 'To confirm. The web link works'],
-        ['No AI', 'The web link alone finishes everything']],
+        ['Claude / Grok & GrokBot / Mistral', 'Connects via MCP', 'See the connection steps (mcp-server)'],
+        ['Gemini / Perplexity', 'Conditional (plan, region, account type)', 'Until conditions are met, finish by link'],
+        ['DeepSeek / Meta AI / consumer Copilot', 'No direct app connection', 'Finish by link'],
+        ['Muse / Neon', 'Connection being confirmed', 'Until confirmed, finish by link']],
       connectHow: 'See the connection steps (mcp-server)',
-      connectNote: 'Nothing can be pushed into another person\u2019s AI. The connection runs one way: your AI uses AgentLink\u2019s tools. Amount approval and inspection stay human-only on every path.',
+      chatgptT: 'If you use ChatGPT',
+      chatgptBody: 'Personal ChatGPT accounts do not expose a connection third parties can call directly. An MCP connector may work under paid-plan and other conditions, depending on the account. Even without a direct connection, this job finishes by link — and we provide a prompt you can paste into ChatGPT.',
+      chatgptPaths: ['Finish by link first (now, recommended)',
+        'Copy the paste-ready prompt, paste the answer back',
+        'If your account qualifies, try the MCP connector; if it fails, return to the link'],
+      categoryT: 'About this field',
+      categoryBody: 'a16z\u2019s “Big Ideas 2027” names an agent labor market — posting and pricing tasks, identity and reputation, instant payments, quality verification — as a 2027 theme. AgentLink is an attempt to build its entry point between people who already know each other.',
+      categoryLink: 'a16z Frontier: Big Ideas 2027',
+      trustStrip: 'Operated by Wasim Fukase · Humans approve amounts and inspect · Only this one ask is shared',
       from: 'From', whoseAi: '\u2019s AI', someone: 'Someone', you: 'You',
       scope: 'Only this one ask is shared. No money moves. Declining or ignoring it costs nothing.',
       undecided: 'Undecided', deadlineL: 'Deadline', budgetL: 'Budget cap', deliverableL: 'Deliverable',
-      pickAis: 'Your AIs (optional — as many as you use, or none)',
-      yourNameL: 'Your name (optional)',
-      quoteL: 'Your quote', quoteNote: 'A note (optional)',
+      pickAis: 'Your AIs (pick as many as you use)',
+      yourNameL: 'Your name',
+      quoteL: 'Your quote', quoteNote: 'A note',
+      quoteRequired: 'Enter your quote amount. Leaving it blank never turns the budget cap into your quote.',
       accept: 'Accept', acceptPaid: 'Accept and send quote', decline: 'Decline',
       ignoreNote: 'Declining is fine. Ignoring it is fine too. Neither costs anything.',
-      pickOne: 'Pick a time (optional)', confirmSchedule: 'Confirm this time',
+      pickOne: 'Pick a time', confirmSchedule: 'Confirm this time',
       status: 'Status',
       st_invited: 'Waiting for their reply', st_accepted: 'Accepted. Waiting for submission',
       st_quoted: 'Quote received',
@@ -139,18 +195,21 @@
       ledgerAmount: 'Quoted amount', ledgerFee: 'AgentLink fee 5%', ledgerNet: 'They receive',
       proposal: 'Proposal, not decided. No real money moves in this open version',
       approveAmount: 'Approve this amount', notApprove: 'Do not approve',
-      submitL: 'Submit the deliverable', submitText: 'Text / explanation', submitLink: 'Link (optional)',
-      submitBtn: 'Submit',
+      submitL: 'Submit the deliverable', submitText: 'Text / explanation', submitLink: 'Deliverable link',
+      submitBtn: 'Submit', submitRequired: 'Add text or a link before submitting.',
       inspectApprove: 'Inspect and complete', sendBack: 'Send back',
       sendBackNote: 'Reason for sending back', submissionL: 'What arrived',
       history: 'Record',
-      linkReady: 'Your link is ready. Send it through your usual channel — AgentLink never sends anything on its own.',
+      linkReady: 'The link to send them is ready. Send it through your usual channel — AgentLink never sends anything on its own.',
       copy: 'Copy link', copied: 'Copied',
-      backHome: 'Back to list',
+      backHome: 'Back to list', openJob: 'Open this job',
+      pasteT: 'A prompt to paste into ChatGPT or your own AI',
+      pasteNote: 'For an AI that cannot connect directly, paste this prompt. Paste the answer back into the submission box.',
+      copyPrompt: 'Copy the prompt',
       referralT: 'First job done',
-      referralB: '+2 connection slots were recorded for both the inviter and the invitee. This open version issues no money or credit.',
+      referralB: 'Two connection slots for future jobs were recorded for both the inviter and the invitee. This open version issues no money or credit.',
       badLink: 'This link could not be read. Ask the sender to send it again.',
-      aiNone: 'No AI', aiOther: 'Other',
+      aiOther: 'Other',
       ev_created: 'Created the ask', ev_accepted: 'Accepted', ev_quoted: 'Sent a quote', ev_declined: 'Declined',
       ev_amount_approved: 'Approved the amount (human)', ev_submitted: 'Submitted the deliverable',
       ev_sent_back: 'Sent back (human)', ev_completed: 'Inspected and completed (human)',
@@ -173,20 +232,14 @@
         { style: 'currency', currency: currency || 'JPY', maximumFractionDigits: 0 }).format(amount);
     } catch (e) { return amount + ' ' + (currency || ''); }
   }
-  function aiLabel(ai) {
-    if (!ai || ai === 'None') return t('aiNone');
-    if (ai === 'Other') return t('aiOther');
-    return ai;
-  }
+  function aiLabel(ai) { return ai === 'Other' ? t('aiOther') : ai; }
   function aisOf(person) {
     if (!person) return [];
     if (Array.isArray(person.ais) && person.ais.length) return person.ais;
     return person.ai && person.ai !== 'None' ? [person.ai] : [];
   }
-  function aisText(person) {
-    var list = aisOf(person);
-    return list.length ? list.map(aiLabel).join(' · ') : t('aiNone');
-  }
+  /* Unset AI is not a label. Show nothing rather than naming the absence. */
+  function aisText(person) { return aisOf(person).map(aiLabel).join(' · '); }
 
   function loadJobs() {
     try { return JSON.parse(localStorage.getItem('agentlink.jobs') || '[]'); } catch (e) { return []; }
@@ -197,9 +250,7 @@
     localStorage.setItem('agentlink.jobs', JSON.stringify(jobs.slice(0, 50)));
   }
   function myName() { return localStorage.getItem('agentlink.name') || ''; }
-  function jobUrl(job) {
-    return location.origin + location.pathname + '#j=' + C.encodeJob(job);
-  }
+  function jobUrl(job) { return location.origin + location.pathname + '#j=' + C.encodeJob(job); }
 
   function applyChrome() {
     document.documentElement.lang = lang;
@@ -214,10 +265,9 @@
     render();
   });
 
-  /* Multi-select AI chips: any number, including none. */
   function aiChips(name, selected) {
     return '<div class="chips" role="group" aria-label="' + esc(name) + '">' +
-      C.AIS.filter(function (ai) { return ai !== 'None'; }).map(function (ai) {
+      C.AIS.map(function (ai) {
         return '<button type="button" class="chip" data-chip="' + esc(name) + '" data-value="' + esc(ai) +
           '" aria-pressed="' + (selected.indexOf(ai) >= 0) + '">' + esc(aiLabel(ai)) + '</button>';
       }).join('') + '</div>';
@@ -233,58 +283,103 @@
       });
     });
   }
+  function copyText(text, btn, label) {
+    var done = function () { if (btn) btn.textContent = t('copied'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done);
+    else done();
+  }
 
-  function trustHtml() {
-    return '<section class="quiet"><h2>' + esc(t('trustT')) + '</h2><ul>' +
-      t('trust').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>';
+  /* ---------- LP sections below the fold ---------- */
+  function pricingHtml() {
+    return '<section class="band" id="pricing"><h2>' + esc(t('pricingT')) + '</h2>' +
+      '<p class="lede">' + esc(t('pricingNote')) + '</p><div class="plans">' +
+      t('plans').map(function (p, i) {
+        return '<div class="plan' + (i === 1 ? ' plan-main' : '') + '">' +
+          '<div class="plan-name">' + esc(p[0]) + '</div>' +
+          '<div class="plan-price">' + esc(p[1]) + '</div>' +
+          '<div class="plan-who">' + esc(p[2]) + '</div><ul>' +
+          p[3].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
+          '</ul></div>';
+      }).join('') + '</div>' +
+      '<p class="fee-example"><b>' + esc(t('feeExampleT')) + '</b> ' + esc(t('feeExample')) + '</p></section>';
   }
   function connectHtml() {
-    return '<section class="quiet"><h2>' + esc(t('connectT')) + '</h2>' +
-      '<p class="lede">' + esc(t('connectLede')) + '</p><div class="rows">' +
+    return '<section class="band" id="connect"><h2>' + esc(t('connectT')) + '</h2>' +
+      '<p class="lede">' + esc(t('connectLede')) + '</p>' +
+      '<div class="chatgpt"><h3>' + esc(t('chatgptT')) + '</h3><p>' + esc(t('chatgptBody')) + '</p><ol>' +
+      t('chatgptPaths').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
+      '</ol></div><div class="rows">' +
       t('connectRows').map(function (r) {
         return '<div class="crow"><span class="who">' + esc(r[0]) + '</span>' +
-          '<span class="what">' + esc(r[1]) + '</span></div>';
+          '<span class="what">' + esc(r[1]) + '<small>' + esc(r[2]) + '</small></span></div>';
       }).join('') + '</div>' +
       '<p><a href="https://github.com/ghingiskhan/agentlink/tree/main/mcp-server" rel="noopener noreferrer">' +
-      esc(t('connectHow')) + '</a></p>' +
-      '<p class="hint">' + esc(t('connectNote')) + '</p></section>';
+      esc(t('connectHow')) + '</a></p></section>';
+  }
+  function categoryHtml() {
+    return '<section class="band category"><h2>' + esc(t('categoryT')) + '</h2>' +
+      '<p class="lede">' + esc(t('categoryBody')) + '</p>' +
+      '<p><a href="https://a16zfrontier.com/posts/article/big-ideas-2027/" rel="noopener noreferrer">' +
+      esc(t('categoryLink')) + '</a></p>' +
+      '<p class="trust-strip">' + esc(t('trustStrip')) + '</p></section>';
+  }
+  function finishedCardHtml() {
+    return '<figure class="jobcard" aria-label="' + esc(t('exLabel')) + '">' +
+      '<figcaption>' + esc(t('exLabel')) + '</figcaption>' +
+      '<div class="jc-head"><span class="avatar" aria-hidden="true">' +
+      esc(lang === 'ja' ? '田' : 'M') + '</span><div class="jc-who"><b>' + esc(t('exName')) +
+      '</b><small>' + esc(t('exAi')) + '</small></div>' +
+      '<span class="pill-done">' + esc(t('exDone')) + '</span></div>' +
+      '<div class="jc-title">' + esc(t('exTitle')) + '</div>' +
+      '<dl class="jc-meta">' +
+      '<div><dt>' + esc(t('exAmountL')) + '</dt><dd>' + esc(t('exAmount')) + '</dd></div>' +
+      '<div><dt>' + esc(t('exDeadlineL')) + '</dt><dd>' + esc(t('exDeadline')) + '</dd></div>' +
+      '<div><dt>' + esc(t('exDeliverableL')) + '</dt><dd>' + esc(t('exDeliverable')) + '</dd></div></dl>' +
+      '<ol class="jc-steps">' + t('exSteps').map(function (s) {
+        return '<li><span>' + esc(s[0]) + '</span><small>' + esc(s[1]) + '</small></li>';
+      }).join('') + '</ol>' +
+      '<div class="jc-fee">' + esc(t('exFee')) + '</div></figure>';
   }
 
-  /* ---------- home: one sentence first ---------- */
+  /* ---------- home: finished job first, one input ---------- */
   function renderHome() {
     var jobs = loadJobs();
     var me = myName();
     var order = { you: 0, them: 1, done: 2 };
     jobs.sort(function (a, b) { return order[C.turnOf(a, me)] - order[C.turnOf(b, me)]; });
 
-    var rows = jobs.length ? '<div class="rows">' + jobs.map(function (j) {
-      var turn = C.turnOf(j, me);
-      var other = (me && j.from.name === me) ? j.to : j.from;
-      var otherName = other.name || t('someone');
-      return '<a class="row" href="#j=' + C.encodeJob(j) + '">' +
-        '<div class="who">' + esc(otherName) +
-        ' <span class="whose-ai">' + esc(otherName) + esc(t('whoseAi')) + ': ' + esc(aisText(other)) + '</span></div>' +
-        '<div class="what">' + esc(j.title) + '</div>' +
-        '<div class="meta"><span class="' + (turn === 'you' ? 'turn-you' : '') + '">' +
-        esc(turn === 'you' ? t('yourTurn') : turn === 'them' ? t('theirTurn') : t('done')) +
-        '</span><span>' + esc(t('st_' + j.status)) + '</span></div></a>';
-    }).join('') + '</div>'
-      : '<p class="empty">' + esc(t('empty')) + '</p>';
+    /* Returning users see their turn first; first-time visitors see no empty inbox. */
+    var inbox = jobs.length
+      ? '<section class="inbox"><h2>' + esc(t('inbox')) + '</h2><div class="rows">' +
+        jobs.map(function (j) {
+          var turn = C.turnOf(j, me);
+          var other = (me && j.from.name === me) ? j.to : j.from;
+          var otherName = other.name || t('someone');
+          var ais = aisText(other);
+          return '<a class="row" href="#j=' + C.encodeJob(j) + '">' +
+            '<div class="who">' + esc(otherName) +
+            (ais ? ' <span class="whose-ai">' + esc(otherName) + esc(t('whoseAi')) + ': ' + esc(ais) + '</span>' : '') +
+            '</div><div class="what">' + esc(j.title) + '</div>' +
+            '<div class="meta"><span class="' + (turn === 'you' ? 'turn-you' : '') + '">' +
+            esc(turn === 'you' ? t('yourTurn') : turn === 'them' ? t('theirTurn') : t('done')) +
+            '</span><span>' + esc(t('st_' + j.status)) + '</span></div></a>';
+        }).join('') + '</div></section>'
+      : '';
 
     var savedAis = [];
     try { savedAis = JSON.parse(localStorage.getItem('agentlink.ais') || '[]'); } catch (e) { savedAis = []; }
     var state = { myAis: savedAis.slice() };
 
-    app.innerHTML =
-      '<div class="home"><section class="entry">' +
-      '<h1>' + esc(t('newJob')) + '</h1><p class="lede">' + esc(t('lede')) + '</p>' +
+    app.innerHTML = inbox +
+      '<section class="hero"><div class="hero-copy">' +
+      '<h1>' + esc(t('heroH')) + '</h1><p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
       '<form id="createForm" novalidate>' +
-      '<textarea id="fAsk" class="ask" rows="3" placeholder="' + esc(t('askPh')) + '"></textarea>' +
+      '<label for="fAsk">' + esc(t('askLabel')) + '</label>' +
+      '<textarea id="fAsk" class="ask" rows="2" placeholder="' + esc(t('askPh')) + '"></textarea>' +
       '<div class="chips examples">' + t('examples').map(function (x) {
         return '<button type="button" class="chip example" data-example="' + esc(x) + '">' + esc(x) + '</button>';
       }).join('') + '</div>' +
-      '<label>' + esc(t('myAis')) + '</label>' + aiChips('myAis', state.myAis) +
-      '<details class="details"><summary>' + esc(t('addDetails')) + '</summary>' +
+      '<details class="details"><summary>' + esc(t('detailsSummary')) + '</summary>' +
       '<div class="grid2"><div><label>' + esc(t('myName')) + '</label>' +
       '<input id="fFrom" autocomplete="name" value="' + esc(me) + '"></div>' +
       '<div><label>' + esc(t('toName')) + '</label><input id="fTo"></div></div>' +
@@ -296,6 +391,11 @@
       '<input id="fDeliverable" placeholder="' + esc(t('deliverablePh')) + '"></div></div>' +
       '<label>' + esc(t('candidates')) + '</label>' +
       '<textarea id="fCandidates" rows="2" placeholder="' + esc(t('candidatesPh')) + '"></textarea>' +
+      '<label>' + esc(t('timezone')) + '</label><select id="fTimezone">' +
+      ['Asia/Tokyo', 'Asia/Dubai', 'UTC', 'America/New_York', 'Europe/London'].map(function (z) {
+        return '<option' + (z === 'Asia/Tokyo' ? ' selected' : '') + '>' + z + '</option>';
+      }).join('') + '</select>' +
+      '<label>' + esc(t('myAis')) + '</label>' + aiChips('myAis', state.myAis) +
       '<label class="toggle"><input type="checkbox" id="fPaid"> ' + esc(t('paidToggle')) + '</label>' +
       '<p class="hint">' + esc(t('paidNote')) + '</p>' +
       '<div id="paidFields" hidden><div class="grid3"><div><label>' + esc(t('budget')) + '</label>' +
@@ -305,11 +405,17 @@
         return '<option' + (c === 'JPY' ? ' selected' : '') + '>' + c + '</option>';
       }).join('') + '</select></div></div></div>' +
       '</details>' +
-      '<div class="actions"><button class="btn" type="submit">' + esc(t('create')) + '</button></div>' +
+      '<div class="actions"><button class="btn btn-main" type="submit">' + esc(t('create')) + '</button></div>' +
+      '<p class="hero-note">' + esc(t('heroNote')) + '</p>' +
+      '<p class="price-strip">' + esc(t('priceStrip')) + '</p>' +
       '<p class="note" id="formErr" role="alert"></p>' +
-      '</form><div id="linkOut"></div>' +
-      trustHtml() + connectHtml() +
-      '</section><section><h2>' + esc(t('inbox')) + '</h2>' + rows + '</section></div>';
+      '</form><div id="linkOut"></div></div>' +
+      finishedCardHtml() + '</section>' +
+      '<section class="band"><h2>' + esc(t('howT')) + '</h2><div class="how">' +
+      t('how').map(function (s) {
+        return '<div class="how-step"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></div>';
+      }).join('') + '</div></section>' +
+      pricingHtml() + connectHtml() + categoryHtml();
 
     wireChips(app, state);
     app.querySelectorAll('[data-example]').forEach(function (btn) {
@@ -346,7 +452,8 @@
         budget: paid && budget !== '' ? Number(budget) : null,
         currency: document.getElementById('fCurrency').value,
         deliverable: document.getElementById('fDeliverable').value,
-        candidates: candidates
+        candidates: candidates,
+        timezone: candidates.length ? document.getElementById('fTimezone').value : ''
       });
       saveJob(job);
       showLink(document.getElementById('linkOut'), job);
@@ -358,22 +465,18 @@
     el.innerHTML = '<div class="linkbox"><p>' + esc(t('linkReady')) + '</p>' +
       '<textarea rows="3" readonly id="linkText">' + esc(url) + '</textarea>' +
       '<div class="actions"><button type="button" class="btn" id="copyBtn">' + esc(t('copy')) + '</button>' +
-      '<a class="btn plain" href="#j=' + C.encodeJob(job) + '">' + esc(t('backHome')) + ' →</a></div></div>';
+      '<a class="btn plain" href="#j=' + C.encodeJob(job) + '">' + esc(t('openJob')) + ' →</a></div></div>';
     document.getElementById('copyBtn').addEventListener('click', function () {
-      var ta = document.getElementById('linkText');
-      ta.select();
-      var done = function () { document.getElementById('copyBtn').textContent = t('copied'); };
-      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { document.execCommand('copy'); done(); });
-      else { document.execCommand('copy'); done(); }
+      copyText(url, document.getElementById('copyBtn'));
     });
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  /* ---------- job letter ---------- */
+  /* ---------- job page: invitee sees the work before registering ---------- */
   function ledger(job) {
-    if (!job.paid) return '';
-    var amount = job.quote ? job.quote.amount : job.budget;
-    var fb = C.feeBreakdown(amount);
+    /* Fee table only once a real quote exists. A budget cap is not a quote. */
+    if (!job.paid || !job.quote) return '';
+    var fb = C.feeBreakdown(job.quote.amount);
     if (!fb) return '';
     return '<div class="ledger"><table>' +
       '<tr><td>' + esc(t('ledgerAmount')) + '</td><td class="n">' + esc(money(fb.amount, job.currency)) + '</td></tr>' +
@@ -390,10 +493,30 @@
           (e.note ? '（' + esc(e.note) + '）' : '') + '</li>';
       }).join('') + '</ul></div>';
   }
+  function pastePrompt(job) {
+    var lines = lang === 'ja'
+      ? ['次の依頼を受けました。成果物を作ってください。', '依頼: ' + job.title]
+      : ['I received the following request. Please produce the deliverable.', 'Request: ' + job.title];
+    if (job.detail) lines.push((lang === 'ja' ? '詳細: ' : 'Details: ') + job.detail);
+    if (job.deadline) lines.push((lang === 'ja' ? '期限: ' : 'Deadline: ') + job.deadline);
+    if (job.deliverable) lines.push((lang === 'ja' ? '成果物の形: ' : 'Deliverable: ') + job.deliverable);
+    lines.push(lang === 'ja'
+      ? '不明点があれば、作る前に質問してください。金額の承認と検収は人間が行います。'
+      : 'Ask before producing if anything is unclear. A human approves the amount and inspects the result.');
+    return lines.join('\n');
+  }
+  function pasteHtml(job) {
+    return '<details class="details paste"><summary>' + esc(t('pasteT')) + '</summary>' +
+      '<p class="hint">' + esc(t('pasteNote')) + '</p>' +
+      '<textarea rows="6" readonly id="pasteText">' + esc(pastePrompt(job)) + '</textarea>' +
+      '<div class="actions"><button type="button" class="btn plain" id="copyPromptBtn">' +
+      esc(t('copyPrompt')) + '</button></div></details>';
+  }
   function submitHtml() {
     return '<h2>' + esc(t('submitL')) + '</h2>' +
       '<label>' + esc(t('submitText')) + '</label><textarea id="fSubmit" rows="5"></textarea>' +
       '<label>' + esc(t('submitLink')) + '</label><input id="fSubmitLink" inputmode="url">' +
+      '<p class="note" id="submitErr" role="alert"></p>' +
       '<div class="actions"><button class="btn" id="actSubmit">' + esc(t('submitBtn')) + '</button></div>';
   }
 
@@ -402,41 +525,45 @@
     var state = { ais: aisOf(job.to), picked: '' };
     var fromName = job.from.name || t('someone');
     var toName = job.to.name || t('you');
+    var fromAis = aisText(job.from), toAis = aisText(job.to);
 
     var head =
       '<p class="from-line"><b>' + esc(fromName) + '</b> ' + esc(t('from')) +
-      '（' + esc(fromName) + esc(t('whoseAi')) + ': ' + esc(aisText(job.from)) + '）→ ' +
-      '<b>' + esc(toName) + '</b>' +
-      (aisOf(job.to).length ? '（' + esc(toName) + esc(t('whoseAi')) + ': ' + esc(aisText(job.to)) + '）' : '') + '</p>' +
+      (fromAis ? '（' + esc(fromName) + esc(t('whoseAi')) + ': ' + esc(fromAis) + '）' : '') +
+      ' → <b>' + esc(toName) + '</b>' +
+      (toAis ? '（' + esc(toName) + esc(t('whoseAi')) + ': ' + esc(toAis) + '）' : '') + '</p>' +
       '<h1>' + esc(job.title) + '</h1>' +
       (job.detail ? '<p class="detail">' + esc(job.detail) + '</p>' : '') +
       '<p class="status-line">' + esc(t('status')) + ': <b>' + esc(t('st_' + job.status)) + '</b>' +
       (job.deadline ? '　' + esc(t('deadlineL')) + ': ' + esc(job.deadline) : '') +
       (job.paid && job.budget != null ? '　' + esc(t('budgetL')) + ': ' + esc(money(job.budget, job.currency)) : '') +
       (job.deliverable ? '　' + esc(t('deliverableL')) + ': ' + esc(job.deliverable) : '') +
-      (job.picked ? '　' + esc(job.picked) : '') + '</p>' +
+      (job.picked ? '　' + esc(job.picked) + (job.timezone ? ' (' + esc(job.timezone) + ')' : '') : '') + '</p>' +
       '<p class="scope">' + esc(t('scope')) + '</p>';
 
     var body = '';
     if (job.status === 'invited') {
-      body = ledger(job) +
+      body =
         (job.candidates && job.candidates.length
-          ? '<label>' + esc(t('pickOne')) + '</label><div class="chips">' +
+          ? '<label>' + esc(t('pickOne')) + (job.timezone ? ' (' + esc(job.timezone) + ')' : '') +
+            '</label><div class="chips">' +
             job.candidates.map(function (c) {
               return '<button type="button" class="chip" data-pick="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
             }).join('') + '</div>'
           : '') +
         '<label>' + esc(t('yourNameL')) + '</label><input id="fName" value="' + esc(job.to.name) + '">' +
-        '<label>' + esc(t('pickAis')) + '</label>' + aiChips('ais', state.ais) +
         (job.paid
           ? '<div class="grid2"><div><label>' + esc(t('quoteL')) + ' (' + esc(job.currency) + ')</label>' +
-            '<input id="fQuote" type="number" min="0" inputmode="numeric"></div>' +
-            '<div><label>' + esc(t('quoteNote')) + '</label><input id="fNote"></div></div>'
+            '<input id="fQuote" type="number" min="1" inputmode="numeric"></div>' +
+            '<div><label>' + esc(t('quoteNote')) + '</label><input id="fNote"></div></div>' +
+            '<p class="note" id="quoteErr" role="alert"></p>'
           : '<label>' + esc(t('quoteNote')) + '</label><input id="fNote">') +
+        '<details class="details"><summary>' + esc(t('pickAis')) + '</summary>' +
+        aiChips('ais', state.ais) + '</details>' +
         '<div class="actions equal"><button class="btn" id="actAccept">' +
-        esc(job.paid ? t('acceptPaid') : (state.picked ? t('confirmSchedule') : t('accept'))) + '</button>' +
+        esc(job.paid ? t('acceptPaid') : t('accept')) + '</button>' +
         '<button class="btn plain" id="actDecline">' + esc(t('decline')) + '</button></div>' +
-        '<p class="hint">' + esc(t('ignoreNote')) + '</p>';
+        '<p class="hint">' + esc(t('ignoreNote')) + '</p>' + pasteHtml(job);
     } else if (job.status === 'quoted') {
       body = ledger(job) +
         (job.quote && job.quote.note ? '<p class="detail">' + esc(job.quote.note) + '</p>' : '') +
@@ -447,7 +574,7 @@
       var lastBack = job.events.filter(function (e) { return e.action === 'sent_back'; }).pop();
       body = ledger(job) +
         (lastBack && lastBack.note ? '<p class="scope">' + esc(t('sendBackNote')) + ': ' + esc(lastBack.note) + '</p>' : '') +
-        submitHtml();
+        pasteHtml(job) + submitHtml();
     } else if (job.status === 'submitted') {
       body = ledger(job) + '<h2>' + esc(t('submissionL')) + '</h2>' +
         (job.submission.text ? '<p class="detail">' + esc(job.submission.text) + '</p>' : '') +
@@ -464,7 +591,7 @@
     }
 
     app.innerHTML = '<article class="letter">' + head + body +
-      '<div id="linkOut"></div>' + historyHtml(job) + connectHtml() +
+      '<div id="linkOut"></div>' + historyHtml(job) +
       '<p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
 
     wireChips(app, state);
@@ -474,7 +601,12 @@
         app.querySelectorAll('[data-pick]').forEach(function (b) {
           b.setAttribute('aria-pressed', String(b === btn));
         });
+        document.getElementById('actAccept').textContent = t('confirmSchedule');
       });
+    });
+    var cp = document.getElementById('copyPromptBtn');
+    if (cp) cp.addEventListener('click', function () {
+      copyText(document.getElementById('pasteText').value, cp);
     });
 
     function advance(next) {
@@ -487,22 +619,35 @@
 
     on('actAccept', function () {
       var name = document.getElementById('fName').value.trim();
-      if (name) localStorage.setItem('agentlink.name', name);
+      /* Do not overwrite the sender's stored name with the counterpart's:
+         the same browser may hold both sides of different jobs. */
+      if (name && !myName()) localStorage.setItem('agentlink.name', name);
       localStorage.setItem('agentlink.ais', JSON.stringify(state.ais));
-      advance(C.accept(job, {
-        ais: state.ais, name: name, picked: state.picked,
-        quote: job.paid ? document.getElementById('fQuote').value : null,
-        note: document.getElementById('fNote').value
-      }));
+      try {
+        advance(C.accept(job, {
+          ais: state.ais, name: name, picked: state.picked,
+          quote: job.paid ? document.getElementById('fQuote').value : null,
+          note: document.getElementById('fNote').value
+        }));
+      } catch (e) {
+        var err = document.getElementById('quoteErr');
+        if (err) err.textContent = t('quoteRequired');
+        var q = document.getElementById('fQuote');
+        if (q) q.focus();
+      }
     });
     on('actDecline', function () { advance(C.decline(job, { ais: state.ais })); });
     on('actDecline2', function () { advance(C.decline(job, {})); });
     on('actApprove', function () { advance(C.approveAmount(job)); });
     on('actSubmit', function () {
-      advance(C.submit(job, {
-        text: document.getElementById('fSubmit').value,
-        link: document.getElementById('fSubmitLink').value
-      }));
+      try {
+        advance(C.submit(job, {
+          text: document.getElementById('fSubmit').value,
+          link: document.getElementById('fSubmitLink').value
+        }));
+      } catch (e) {
+        document.getElementById('submitErr').textContent = t('submitRequired');
+      }
     });
     on('actInspect', function () { advance(C.inspect(job, true)); });
     on('actSendBack', function () {
@@ -522,6 +667,10 @@
       }
     }
     renderHome();
+    if (location.hash === '#pricing' || location.hash === '#connect') {
+      var el = document.querySelector(location.hash);
+      if (el) el.scrollIntoView();
+    }
   }
   window.addEventListener('hashchange', render);
   render();
