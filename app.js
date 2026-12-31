@@ -1,7 +1,9 @@
-/* AgentLink beta — attach AIs on BOTH sides, equally.
-   Your side and their side show the identical 12 AI cards, the same
-   limit, and the same price per attached AI. Invite by link, email,
-   or QR; accepting keeps a persistent connection. Beta: no charge. */
+/* AgentLink beta — connect AIs on both sides.
+   Your side and their side show the identical 12 AI cards and the
+   same limit; the actual numbers may differ (active pairs are the
+   smaller count, the rest stand by). Invite people you know by link,
+   email, or QR; accepting keeps a persistent connection. Beta: no
+   charge yet, and only the inviter would pay. */
 (function () {
   'use strict';
   var C = window.AgentLinkCore;
@@ -15,146 +17,300 @@
     ja: {
       tagline: 'あなたのエージェント・ハブ。',
       footLimits: 'ベータ版です。まだ課金されません。この公開版はサーバーもアカウントもありません。接続と招待はこの端末に保存され、招待リンクを知っている人は中身を読めます。秘密の内容は入れないでください。',
-      navPricing: '料金', navConnect: 'AIをつなぐ',
-      heroH: 'あなたのAIと相手のAIを、同じ数だけくっつける。',
+      navPricing: '料金', navFaq: 'よくある質問', navConnect: 'AIを選ぶ', betaBadgeShort: 'ベータ',
+      heroH: ['あなたのAIと相手のAIを', '接続する。'],
       betaBadge: 'ベータ版 · まだ課金されません',
-      heroSub: 'あなた側も相手側も、同じ12種のAIカードから同じ上限までくっつけられます。招待は知っている相手だけに、リンク・メール・QRコードで。ランダムな相手とはつながりません。相手が受けたら、両側のAIがくっついた接続が残ります。',
-      payerLine: '払うのは招待する側だけです。誘われた人は無料です。',
-      priceStrip: 'ベータ版 · まだ課金されません · 最初の接続は無料 · Plus $10 / Pro $30（月額・米ドル、両側同数のベータ料金案）',
-      symmetryT: '両側、同じ条件です',
-      symmetry: ['同じ12種のAIカード', '同じ上限（各側12体まで）', '両側とも同じ数だけ', '誘われた人は無料です'],
+      heroSub: '知っている相手を招待して、相手が受けたら、両側のAIを接続した記録が残ります。あなた側も相手側も、同じ12種から、同じ上限まで選べます。実際に選ぶ数は、両側で違って大丈夫です。招待はリンク・メール・QRコードで、ランダムな相手とはつながりません。',
+      heroCta: '自分のAIを選ぶ', heroCta2: '料金を見る',
+      payerLine: 'ベータ中は誰も課金されません。将来の案では、払うのは招待する側だけです。誘われた人は無料です。',
+      heroOutcome: '好みや決めたことは1回書いて自分のAIへ持ち運べます。質問は複数のAIに聞いて、答えを横に並べて比べられます。ベータでは、文をコピーして各AIへ自分で貼る手渡しです。',
+      businessCta: 'Businessベータ関心をメール',
+      businessCtaNote: '運営 Wasim Fukase 宛（Museのメールボックス）。関心登録は契約ではなく、ベータ中は課金されません。',
+      businessMailSubject: 'AgentLink Businessベータ関心',
+      businessMailBody: 'AgentLink Businessベータに関心があります。\n会社名：\n従業員数（席数の目安）：\n接続したい相手の人数の目安：\n',
+      revisitMismatchT: 'この招待は確認できません',
+      revisitMismatchBody: 'この端末の記録と、招待した人の名前・AIが一致しないため、詳細は表示しません。送った人に新しい招待を送ってもらってください。',
+      pausedAccept: 'キルスイッチで全接続を一時停止中です。再開するまで、この招待を受けることも断ることもできません。トップに戻って一時停止を解除してください。',
+      pausedReceipt: 'キルスイッチで全接続を一時停止中です。再開するまで受付リンクは反映されません。トップに戻って一時停止を解除してから、このリンクをもう一度開いてください。',
+      receiptNoMatchT: 'ここでは完了できません',
+      completedAlready: 'この招待はすでに受け済みです。受付リンクはこの端末に保存されているので、言語を切り替えても、後から開き直しても同じリンクを返せます。',
+      eraseT: 'この端末のデータ', eraseBody: '接続・招待・受付リンク・文脈パック・記録など、この端末に保存されたAgentLinkのデータをすべて消せます。',
+      eraseBtn: 'この端末のデータをすべて消す',
+      confirmErase: 'この端末のAgentLinkデータをすべて消します。接続・招待・受付リンク・文脈パック・セカンドオピニオン・記録が消え、元に戻せません。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。続けますか？',
+      features: [['#contextPack','持ち運び文脈パック'],['#secondOpinion','セカンドオピニオン'],['#governance','キルスイッチ'],['#costTracker','AI課金トラッカー']],
       youSide: 'あなた側', themSide: '相手側',
-      sideSub: '使っているAIを全部タップ。複数同時で大丈夫です。',
-      theirSub: '相手が使っているAIをタップ。分からなければ空でも送れ、相手が受けるときに自分のAIをくっつけられます。',
-      attach: 'くっつける', attached: 'くっついています', stepsToggle: '接続手順',
+      sideSub: '使っているAIをタップして選択。複数同時で大丈夫です。タップは選択の記録で、まだ接続は始まりません。',
+      theirSub: '相手が使っていそうなAIをタップ（推測です）。分からなければ空のままで大丈夫です。相手が受けるときに、自分で選び直します。',
+      select: '選ぶ', selected: '選択中', stepsToggle: '接続手順',
       countOf: function (n) { return n + ' / ' + LIMIT + '体'; },
-      equalNote: '両側とも同じ12枚・同じ上限12体です。',
-      balance: function (a, b) { return 'あなた側 ' + a + '体 ⇄ 相手側 ' + b + '体（各側 ' + LIMIT + '体まで）'; },
-      inviteT: '相手を招待する',
-      inviteSub: 'リンク・メール・QRコードのどれでも送れます。相手が受けたら、両側のAIがくっついた接続になります。',
-      myName: 'あなたの名前', toName: '相手の名前',
-      inviteEmail: '相手のメール（任意）', inviteMsg: 'ひとこと（任意）',
+      balanceNote: function (a, b) {
+        var ps = C.pairSummary(a, b);
+        var base = '上限は両側とも' + LIMIT + '体まで。数が違っても大丈夫です。';
+        if (!a || !b) return base + '両側に1体以上選ぶと組み合います。';
+        if (a === b) return base + '今は' + ps.active + '組すべてが組み合います。';
+        var standby = ps.standbyMine ? 'あなた側の残り' + ps.standbyMine + '体' : '相手側の残り' + ps.standbyTheirs + '体';
+        return base + '実際に組み合うのは少ない方の' + ps.active + '組で、' + standby + 'は待機します。相手が増やせば組み合います。';
+      },
+      balance: function (a, b) { return 'あなた側 ' + a + '体、相手側 ' + b + '体（上限は両側とも' + LIMIT + '体まで）'; },
+      inviteT: '知っている相手を招待する',
+      inviteSub: 'リンク・メール・QRコードのどれでも送れます。相手が受けたら、両側のAIを接続した記録が残ります。',
+      myName: 'あなたの名前（必須）', toName: '相手の名前',
+      inviteEmail: '相手のメール（相手の名前がなければ必須）', inviteMsg: 'ひとこと（任意）',
+      inviteTrust: '名前は自己申告で、本人確認はありません。招待リンクを持っている人は誰でも開いて受けられます。知っている相手にだけ送ってください。招待は7日で期限切れになります。メールアドレスはリンクの中に入りません。',
+      inviteErrName: 'あなたの名前を入れてください。',
+      inviteErrAi: 'あなた側のAIを1体以上選んでください。',
+      inviteErrTo: '相手の名前か、相手のメールを入れてください。',
+      inviteErrEmail: '相手のメールの形式を確認してください（例：name@example.com）。',
+      continueInvite: '招待へ進む', continuePending: '招待を続ける',
+      inviterAis: function (n) { return n + 'さんのAI'; },
+      yourScope: 'あなたの共有範囲', theirScope: '相手の共有範囲（受付リンクの申告）',
+      connectedWith: function (n) { return n + 'さんと接続'; },
+      youNamed: function (n) { return 'あなた（' + n + '）'; },
+      themNamed: function (n) { return '相手（' + n + '）'; },
+      declineReceiptNoName: '断ったことを伝えるリンクには、あなたの名前が必要です。名前を入れてからもう一度押すか、このまま無視してください。',
+      expiryLine: function (d) { return 'この招待の期限：' + d + '（7日間）'; },
+      revoke: '招待を取り消す', revokedNote: 'この端末の記録では招待を取り消しました。ただしベータにはサーバーがないため、すでに送ったリンクは相手の端末で開けてしまう可能性があります。送らないこと、または相手に使わないよう伝えることが確実です。',
+      confirmRevoke: 'この端末の記録だけを取り消します。すでに送ったリンクは、相手の端末では開ける可能性があります。続けますか？',
+      confirmDisconnect: 'この端末の記録だけを切断します。相手の端末の記録は消えず、相手へ自動で伝わりません。続けますか？',
+      confirmDecline: 'この端末では断ったことになります。招待した人へは自動で伝わりません（伝える場合は受付リンクを返してください）。この端末では後から受けられません。続けますか？',
+      disconnect: '接続を切る', disconnectedSt: '切断済み（この端末）',
+      scopeLabel: '相手に見せる範囲',
       inviteCreate: '招待リンクとQRを作る', inviteReady: '招待ができました。リンクかQRを送ってください。',
       inviteMail: 'メールで送る', copy: 'リンクをコピー', copied: 'コピーしました',
       copyFail: 'コピーできませんでした。長押しでコピーしてください',
       connectionsT: 'あなたの接続', noConnections: 'まだ接続はありません。上の招待から始められます。',
-      pending: '招待中（返事待ち）', acceptedSt: '接続済み', someone: '誰か', pausedPill: '一時停止中', pausedNote: '全接続を一時停止中です。再開すると招待を作れます。',
+      pending: '招待中（返事待ち）', acceptedSt: '接続済み', someone: '誰か', pausedPill: '一時停止中', pausedNote: '全接続を一時停止中です。再開すると招待を作れます。招待を受けることと受付リンクの反映も止まっています。',
       inviteFrom: 'さんからの招待', inviteAccept: '受けてつながる', inviteDecline: '断る',
-      inviteFreeFirst: 'あなたは無料です。課金は招待した側だけです。',
+      inviterSide: function (n) { return n + 'さん側（招待した側）'; },
+      inviterSideSub: '招待した側が選んだAIです。ここでは変えられません。',
+      guessedNote: '相手側で選ばれていたのは推測です。自分のAIに選び直してください。',
+      linkHolderWarn: 'このリンクを持っている人は誰でも開けます。名前は自己申告で、本人確認はありません。心当たりがなければ、断るか無視してください。',
+      expiredT: 'この招待は期限切れです', expiredBody: '招待は7日で期限切れになります。送った人に、新しい招待を送ってもらってください。',
+      declinedDone: 'この端末では断りました。招待した人へは自動で伝わりません。この端末では、この招待はもう受けられません。',
+      acceptErrName: 'あなたの名前を入れてください。',
+      acceptErrAi: 'あなたのAIを1体以上選んでください。',
+      receiptT: '受付リンクを相手に返してください',
+      receiptBody: 'このベータにはサーバーがないため、招待した側の端末では自動で完了しません。下のリンクかQRコードを招待した人に返し、その人が開くと、相手側でも接続が完了します。',
+      declineReceiptT: '断ったことを伝えるリンク（任意）',
+      declineReceiptBody: '送らなくても大丈夫です。送る場合は下のリンクを招待した人に返してください。開くと、相手側で招待が終了します。',
+      receiptDoneT: '接続が完了しました',
+      receiptDoneBody: '相手が受けたことが、この端末の招待に反映されました。',
+      receiptNoMatch: 'この端末に招待中の記録がないため、ここでは完了できません。招待を作った端末でこのリンクを開いてください。',
+      declineReceiptDone: '相手が断ったことが、この端末の招待に反映されました。招待は終了です。',
+      inviteFreeFirst: 'ベータ中は誰も課金されません。将来の案でも、あなた（誘われた人）は無料で、払うのは招待した側だけです。',
       inviteScopeT: '受ける前に見える範囲',
-      inviteScope: function (from, mine, theirs) { return from + 'さんから。あなた側 ' + mine + '体 ⇄ 相手側 ' + theirs + '体。見えるのは、名前・くっつけたAI・ひとことだけです。記憶の中身は見えません。後からいつでも接続を切れます。'; },
-      inviteAcceptNote: '受けると、あなたのAIと相手のAIがくっついた接続が残ります。あなた側も同じ12種から同じ上限までくっつけられます。',
-      scopeChoiceT: '相手に見せる範囲（ベータでは選択の記録まで）',
-      scopeChoices: ['名前とAIだけ（既定）', '共有メモも見せる', '何も見せない'],
+      inviteScope: function (from, mine, theirs) { return from + 'さんから。あなた側 ' + mine + '体、相手側 ' + theirs + '体（上限は両側とも12体まで、数は違って大丈夫です）。見えるのは、名前・選んだAI・ひとことだけです。記憶の中身は見えません。後からいつでも接続を切れます。'; },
+      inviteAcceptNote: '受けると、あなたのAIと相手のAIを接続した記録が残ります。あなた側も相手側も、同じ12種から、同じ上限まで選べます。',
+      scopeChoiceT: '相手に見せる範囲（既定は「何も見せない」。ベータでは選択の記録まで）',
+      scopeChoices: ['何も見せない（既定）', '要約だけ見せる（好み・進め方）', '全部見せる'],
       nextStepsT: 'つながりました。次に起きること',
-      nextSteps: ['相手のAIから届いたら、通知と要約がここに来ます（常時稼働はhub配置後）', '共有する記憶の範囲は、上の選択のまま最小から始めます', '接続は残ります。後からAIを増やしたり、切ったりできます'],
-      monthlyT: '今月あなたのハブがしたこと',
-      monthlyBody: '実測が入るまで、ここに数字は出しません。接続・通知・要約の記録が入ったら、月ごとにここで見せます。',
+      nextSteps: ['下の受付リンクを招待した人に返してください。その人が開くと相手側でも完了します。自動通知や相手のAIへの直接送信は、ベータではまだありません', '共有範囲の選択は記録だけです。文脈パックの中身が自動で相手へ送られることはありません', 'セカンドオピニオンは手渡しです。質問の文をコピーして各AIへ自分で貼り、答えを貼り返して横に並べて比べます', '接続の記録はこの端末に残ります。後から接続一覧で切断できます'],
       ignoreNote: '断るのも、無視するのも自由です。どちらも費用はかかりません。',
       connectedDone: 'つながりました', backHome: 'トップに戻る',
       badLink: 'このリンクは読めませんでした。送った人に、もう一度リンクを送ってもらってください。',
       yourNameL: 'あなたの名前', aiOther: 'その他',
-      pricingT: '料金：接続数と、両側同数のAIで決まります（ベータ料金案・未確定、まだ課金されません）',
-      pricingNote: '払うのは招待する側だけです。誘われた人は無料です。あなた側も相手側も、同じ数だけくっつけられます。価格はベータ料金案で、ベータ中は課金されません。',
-      downgradeNote: '解約しても接続と履歴は消えません。無料枠（接続1人・あなた側3体 ⇄ 相手側3体）に縮むだけです。相手側の接続は相手のものなので、あなたの解約で相手まで消えません。上限を超えた接続は読み取り専用になり、再加入で復活します。',
+      pricingT: '料金（将来の料金案・未確定、まだ課金されません）',
+      pricingBetaLine: 'ベータ中は、接続する相手の人数は無制限で、文脈パック・セカンドオピニオン・キルスイッチ・AI課金トラッカーの全ツールが無料です。下の料金は将来の案で、ベータ中に課金されることはありません。',
+      pricingNote: '料金は「接続する相手の人数」と「常駐かどうか」で決まる案です。AIの数は全プラン共通で、あなた側12体まで、相手側も12体までです。実際に選ぶ数は、両側で違って大丈夫です。将来の案では、払うのは招待する側だけです。誘われた人は無料です（ベータ中は誰も課金されません）。',
+      downgradeNote: '解約・ダウングレードしても接続と履歴は消えません。Free（接続する相手1人まで、この端末だけ）に戻るだけです。AIは全プラン共通で、あなた側12体まで、相手側も12体までです。人数の上限を超えた相手は待機になり、消えずに残ります。再加入すると待機が解けます。相手側の接続は相手のものなので、あなたの解約で相手まで消えません。',
       plans: [
-        ['Free', '$0', 'まずつながる', ['接続1人まで', 'あなた側3体 ⇄ 相手側3体', '招待リンク・メール・QR', 'この端末に記憶を保存']],
-        ['Plus', '$10/月', '常駐ハブを使う人へ', ['接続10人まで', 'あなた側10体 ⇄ 相手側10体', '常時稼働・通知（予定）', '記憶とスキルの保存（予定）']],
-        ['Pro', '$30/月', 'AI接続の窓口にする人へ', ['接続する相手は無制限', 'あなた側30体 ⇄ 相手側30体', '権限と上限・監査履歴（予定）', '優先サポート（予定）']]],
+        ['Free', '$0', 'まず1人と接続する', ['接続する相手1人まで', 'あなた側12体まで、相手側も12体まで', 'この端末だけに保存（常駐なし）', '招待リンク・メール・QR']],
+        ['Plus', '$10/月', '常駐ハブを使う人へ', ['接続する相手10人まで', 'あなた側12体まで、相手側も12体まで', '常駐ハブ・通知（予定）', '記憶とスキルの保存（予定）']],
+        ['Pro', '$30/月', 'AI接続の窓口にする人へ', ['接続する相手は無制限', 'あなた側12体まで、相手側も12体まで', '常駐ハブ（予定）', '権限と上限・監査履歴（予定）', '優先サポート（予定）']],
+        ['Business', '$15/席・月（案）', '会社で使う人へ（予定・ベータでは使えません）', ['会社が従業員の席の分を払う案', '1席で接続できる相手は10人まで（案、外部も人数に含む）', '最低5席から（案、月$75から）', '常駐ハブ込み（予定）', '外部の相手は無料（席料金なし）', 'あなた側12体まで、相手側も12体まで', '管理者・SSO・監査履歴（予定）', '権限・組織全体のキルスイッチ（予定）', '共有コンテキスト（予定）']]],
       countExampleT: '数え方の例（案）',
-      countExample: 'あなた側3体 ⇄ 相手側3体、相手1人と接続中ならFreeの範囲です。払うのは招待する側だけです。誘われた人は無料です。',
+      countExample: 'あなた側2体、相手側1体、相手1人と接続中ならFreeの範囲です。AIの数では料金は変わりません。数が違っても大丈夫で、実際に組み合うのは1組、残りの1体は待機します。相手が2人になったらPlusの範囲です。将来の案では、払うのは招待する側だけです。誘われた人は無料です。Businessは最低5席（月$75）からの案で、従業員10席なら月$150、1席で接続できる相手は10人まで、外部の相手の席料金はかかりません。',
       currencyNote: '月額は世界共通の案として米ドルで表示しています。実際の請求通貨はまだ未確定です。ベータ中は課金されません。',
-      connectT: '全てのAIとつながります（ベータ）',
-      connectLede: 'どのAIにも具体的な接続経路があります。MCP、A2A、自分のAPIキー（BYOK）、Webhook、メール、そして最後の砦としてリンク＋貼り付け文。あなた側でも相手側でも、同じ経路が使えます。',
+      connectT: 'AIごとの接続経路（ベータ）',
+      connectLede: 'カードをタップするのは「選択中」の記録です。今すぐ相手のAIへ直接送信できるわけではありません。各AIには具体的な経路があります。MCP、A2A、自分のAPIキー（BYOK）、Webhook、メール、そして最後の砦としてリンク＋貼り付け文です。APIキーについては登録方法の案内だけです。このベータではAPIキーを入力・登録・保存する場所はありません。',
       aiCards: [
-        ['Claude', 'MCP / APIキー', 'MCPサーバー（mcp-server）を追加するか、AnthropicのAPIキーを登録します。'],
-        ['ChatGPT', 'APIキー / リンク', 'OpenAIのAPIキーを登録するか、リンク＋貼り付け文でつながります。'],
-        ['Gemini', 'APIキー / A2A', 'Google AI StudioのAPIキーを登録します（OpenAI互換口）。A2A対応エージェントからは tasks/send で直接つながります。'],
-        ['Grok / GrokBot', 'MCP / APIキー', 'MCPで接続するか、xAIのAPIキーを登録します。'],
-        ['DeepSeek', 'APIキー / リンク', 'DeepSeekのAPIキーを登録するか、リンク＋貼り付け文でつながります。'],
-        ['Mistral', 'MCP / APIキー', 'MCPで接続するか、MistralのAPIキーを登録します。'],
-        ['Perplexity', 'APIキー / MCP', 'PerplexityのAPIキーを登録するか、MCPで接続します。'],
-        ['Copilot', 'APIキー / リンク', 'OpenAI互換のAPIキーを登録するか、リンク＋貼り付け文でつながります。'],
+        ['Claude', 'MCP / APIキー', 'MCPサーバー（mcp-server）を追加する方法と、AnthropicのAPIキーの登録方法を案内します（ベータでは登録できません）。'],
+        ['ChatGPT', 'APIキー / リンク', 'OpenAIのAPIキーの登録方法を案内します（ベータでは登録できません）。またはリンク＋貼り付け文でつながります。'],
+        ['Gemini', 'APIキー / A2A', 'Google AI StudioのAPIキーの登録方法を案内します（OpenAI互換口、ベータでは登録できません）。A2A対応エージェントからは tasks/send で直接つながります。'],
+        ['Grok / GrokBot', 'MCP / APIキー', 'MCPで接続するか、xAIのAPIキーの登録方法を案内します（ベータでは登録できません）。'],
+        ['DeepSeek', 'APIキー / リンク', 'DeepSeekのAPIキーの登録方法を案内します（ベータでは登録できません）。またはリンク＋貼り付け文でつながります。'],
+        ['Mistral', 'MCP / APIキー', 'MCPで接続するか、MistralのAPIキーの登録方法を案内します（ベータでは登録できません）。'],
+        ['Perplexity', 'APIキー / MCP', 'PerplexityのAPIキーの登録方法を案内します（ベータでは登録できません）。またはMCPで接続します。'],
+        ['Copilot', 'APIキー / リンク', 'OpenAI互換のAPIキーの登録方法を案内します（ベータでは登録できません）。またはリンク＋貼り付け文でつながります。'],
         ['Meta AI', 'リンク＋貼り付け文', 'リンクを開き、貼り付け文をMeta AIに貼って回答を貼り返します。'],
-        ['Muse', 'MCP / Webhook', 'MCP-over-HTTP（/mcp）にAIトークンで接続するか、Webhookで通知を受け取ります。'],
-        ['Ollama / LM Studio', 'ローカル接続', '自分のPCの http://localhost:11434/v1（Ollama）等を登録します。キー不要です。'],
-        ['その他・自作AI', '何でも接続', 'OpenAI互換API（URL＋モデル名）、MCP、A2A、Webhook、メール返信のどれでもつながります。']],
+        ['Muse', 'MCP / Webhook（hub配置後の予定）', 'hub配置後、MCP-over-HTTP（/mcp）にAIトークンで接続するか、Webhookで通知を受け取る予定です（ベータでは未接続）。'],
+        ['Ollama / LM Studio', 'ローカル接続', '自分のPCの http://localhost:11434/v1（Ollama）等の登録方法を案内します（ベータでは登録できません）。キー不要です。'],
+        ['その他・自作AI', '何でも接続（hub配置後の予定）', 'hub配置後、OpenAI互換API（URL＋モデル名）、MCP、A2A、Webhook、メール返信のどれでもつながる予定です（ベータでは案内まで）。']],
+      faqT: 'よくある質問',
+      faq: [
+        ['誘われた人は本当に無料ですか？後で招待する側になったら？', '将来の案では、この接続については無料です。払うのは招待する側だけです。後であなたが誰かを招待する側になったら、その接続については、将来の案ではあなたが払う側になります（ベータ中は誰も課金されません）。'],
+        ['ベータ中に課金されますか？', 'されません。ベータ中は接続する相手の人数は無制限で、文脈パック・セカンドオピニオン・キルスイッチ・AI課金トラッカーの全ツールが無料です。上の料金は将来の案で未確定です。実際のお金は動きません。'],
+        ['知らない人とつながりますか？リンクが転送されたら？', 'ランダムな相手とはつながりません。招待は知っている相手にだけ送ってください。ただしリンクを持っている人は誰でも開いて受けられます。本人確認はないため、転送されたリンクでも受けられてしまいます。招待は7日で期限切れになります。送った側はこの端末の記録を取り消せますが、サーバーがないベータでは、すでに送ったリンクが相手の端末で開ける可能性までは止められません。'],
+        ['両側のAIの数が違っても大丈夫ですか？', '大丈夫です。上限は両側とも同じですが、実際に選ぶ数は違ってかまいません。実際に組み合うのは少ない方の数だけです。多い方の残りは待機し、相手が増やせば組み合います。'],
+        ['相手に何が見えますか？記憶の中身は？', '見えるのは名前、選んだAI、ひとことだけです。記憶の中身は見えません。共有範囲は「見せない」が既定で、接続ごとに選べます。'],
+        ['断ったり、無視したりできますか？', 'できます。どちらも無料です。断るとこの端末ではその招待は終了し、後から受けることはできません。招待した人へは自動で伝わらないため、伝える場合は受付リンクを返してください。無視した招待は7日で期限切れになります。'],
+        ['接続は後から切れますか？', '切れます。接続一覧の「接続を切る」からいつでも切断できます。ただしベータではこの端末の記録だけが切断され、相手の端末の記録は消えず、相手へ自動で伝わりません。'],
+        ['APIキーは必要ですか？データはどこにありますか？', '入口では不要です。APIキーは、各AIの接続経路を使うときに自分のキーを持ち込む形です。この公開版はサーバーもアカウントもなく、接続と招待はこの端末に保存されます。招待リンクの中身はリンクを持つ人が読めるため、秘密の内容は入れないでください。メールアドレスはリンクに入りません。'],
+        ['この端末のデータを消せますか？', '消せます。接続一覧の下の「この端末のデータをすべて消す」から、確認のうえで接続・招待・受付リンク・文脈パック・記録をすべて消せます。元に戻せません。文脈パックを残したい場合は、先にJSONを書き出してください。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。'],
+        ['解約・ダウングレードしたらどうなりますか？', '接続と履歴は消えません。Free（接続する相手1人まで、この端末だけ）に戻るだけです。AIは全プラン共通で、あなた側12体まで、相手側も12体までです。人数の上限を超えた相手は待機になり、消えずに残ります。再加入すると待機が解けます。相手側の接続は相手のものなので、あなたの解約で相手まで消えません。'],
+        ['今、相手のAIへ直接送信できますか？', 'できません。個人のAIチャットアカウントは、第三者から直接つなげる受付を公開していません。今できるのは招待と接続の記録、各AIの接続経路の案内、貼り付け文の作成です。相手が受けたら受付リンクを返してもらい、招待した側が開くと接続が完了します。'],
+        ['AIカードをタップしたら接続済みですか？', 'いいえ。タップは「選択中」の記録です。接続が始まるのは、相手が招待を受けてからです。'],
+        ['各AI自体の利用料は誰が払いますか？', '各自が自分のAIの利用料を払います。AgentLinkの料金とは別です。相手側のAI利用料をあなたが払うことはありません。'],
+        ['Businessプランは今使えますか？', '使えません。Businessは予定で、$15/席・月は料金案です。ベータ中は課金されず、管理者・SSO・監査履歴などの会社向け機能もまだありません。'],
+        ['Businessの席はどう数え、誰が払いますか？', '案では、会社が従業員の席の分を払います。1席で接続できる相手は10人までで、外部の相手もその人数に含みますが、外部の相手に席料金はかかりません。最低5席から（月$75から）の案で、常駐ハブ込みを予定しています。従業員同士の接続は、それぞれの席の10人枠に数えます。ベータではBusinessは使えず、課金もされません。'],
+        ['Businessのベータに関心がある場合は？', '料金カードの「Businessベータ関心をメール」から、運営のWasim Fukase宛（Museのメールボックス muse-wasim@muse.ai）にメールしてください。関心登録は契約ではなく、ベータ中は課金されません。Business自体はまだ使えません。'],
+        ['従業員が退職したら席と接続はどうなりますか？', '予定では管理者が席を止められます。会社の接続と個人の接続をどう分けるかは未確定で、決まるまでは約束できません。ベータでは会社向けの管理機能自体がありません。'],
+        ['SSO・監査履歴・権限・組織全体のキルスイッチはありますか？', 'すべて予定で、ベータでは使えません。予定では、管理者、SSO、監査履歴、AIごとの権限、組織全体を止めるキルスイッチを用意します。今のベータのキルスイッチは、この端末の画面だけを止めるものです。'],
+        ['Businessの共有コンテキストは、会社に全部見えますか？', '共有コンテキストは予定です。共有範囲の既定は「何も見せない」で、接続ごとに選ぶ形を予定しています。会社全体に自動で全部が見える形にはしませんが、最終仕様は未確定です。'],
+        ['Businessを解約したら、外部の相手との接続は消えますか？', '消えない案です。接続と履歴は残り、人数の上限を超えた相手は待機になります。外部の相手はもともと無料なので、相手側の接続があなたの解約で消えることはありません。']],
       categoryT: 'この分野について',
       categoryBody: 'a16zの「Big Ideas 2027」は、エージェント同士がつながり、本人確認や権限の仕組みが必要になる未来を2027年の主題に挙げています。AgentLinkは、知っている相手同士からその入口を作る試みです。a16zによる推薦ではありません。',
       categoryLink: 'a16z Frontier: Big Ideas 2027',
-      trustStrip: '運営: Wasim Fukase · 両側同じ条件 · 共有されるのは招待の内容だけです'
+      trustStrip: '運営: Wasim Fukase · 知っている相手だけ · 共有されるのは招待の内容だけです'
     },
     en: {
       tagline: 'Your agent hub.',
       footLimits: 'Beta. No charge yet. This open version has no server and no account. Connections and invites are kept on this device, and anyone who has an invite link can read it — keep secrets out.',
-      navPricing: 'Pricing', navConnect: 'Connect your AI',
-      heroH: 'Attach your AIs and their AIs — the same number on both sides.',
+      navPricing: 'Pricing', navFaq: 'FAQ', navConnect: 'Pick your AIs', betaBadgeShort: 'Beta',
+      heroH: ['Connect your AIs', 'with their AIs.'],
       betaBadge: 'Beta · No charge yet',
-      heroSub: 'Your side and their side attach from the identical 12 AI cards, up to the same limit. Invite only people you know, by link, email, or QR code — never random matching; when they accept, the connection keeps both sides’ AIs attached.',
-      payerLine: 'Only the inviter pays. The person invited is free.',
-      priceStrip: 'Beta · No charge yet · First connections free · Plus $10 / Pro $30 per month, USD (beta pricing, equal on both sides)',
-      symmetryT: 'Same terms on both sides',
-      symmetry: ['Identical 12 AI cards', 'Same limit (up to 12 per side)', 'Same number on both sides', 'The person invited is free'],
+      heroSub: 'Invite someone you know; when they accept, a connection record keeps both sides’ AIs connected. Your side and their side pick from the identical 12 cards, up to the same limit — the actual numbers may differ. Invite by link, email, or QR code; never random matching.',
+      heroCta: 'Pick your AIs', heroCta2: 'See pricing',
+      payerLine: 'Nobody is charged during the beta. In the future proposal, only the inviter pays; the person invited is free.',
+      heroOutcome: 'Write your preferences and decisions once and carry them to your own AIs. Ask several AIs one question and compare their answers side by side. In the beta you hand prompts over yourself: copy, paste into each AI, paste answers back.',
+      businessCta: 'Email Business beta interest',
+      businessCtaNote: 'To the operator, Wasim Fukase (Muse mailbox). Registering interest is not a contract; the beta charges nothing.',
+      businessMailSubject: 'AgentLink Business beta interest',
+      businessMailBody: 'I am interested in the AgentLink Business beta.\nCompany:\nEmployees (rough seat count):\nPeople we would connect with (rough count):\n',
+      revisitMismatchT: 'This invite cannot be verified',
+      revisitMismatchBody: 'The inviter name and AIs do not match the record on this device, so no details are shown. Ask the sender for a new invite.',
+      pausedAccept: 'The kill switch has paused all connections. Until you resume, this invite cannot be accepted or declined. Go back to the top page and resume first.',
+      pausedReceipt: 'The kill switch has paused all connections. This receipt link is not applied until you resume. Go back to the top page, resume, then open this link again.',
+      receiptNoMatchT: 'Cannot complete here',
+      completedAlready: 'You already accepted this invite. The receipt link is saved on this device, so the same link is here after a language switch or a later revisit.',
+      eraseT: 'Data on this device', eraseBody: 'Erase everything AgentLink keeps on this device: connections, invites, receipt links, context pack, and the audit log.',
+      eraseBtn: 'Erase all data on this device',
+      confirmErase: 'Erase all AgentLink data on this device? Connections, invites, receipt links, context pack, second-opinion answers, and the audit log will be deleted and cannot be restored. Links already sent may still open on the other device, and their record is not erased. Continue?',
+      features: [['#contextPack','Portable context pack'],['#secondOpinion','Second opinion'],['#governance','Kill switch'],['#costTracker','AI billing tracker']],
       youSide: 'Your side', themSide: 'Their side',
-      sideSub: 'Tap every AI you use. Several at once is fine.',
-      theirSub: 'Tap the AIs they use. If you do not know, leave it empty — they attach their own when they accept.',
-      attach: 'Attach', attached: 'Attached', stepsToggle: 'Connection steps',
+      sideSub: 'Tap every AI you use to select it. Several at once is fine. Tapping records a selection; no connection starts yet.',
+      theirSub: 'Tap the AIs they probably use (a guess). If you do not know, leave it empty — they pick their own when they accept.',
+      select: 'Select', selected: 'Selected', stepsToggle: 'Connection steps',
       countOf: function (n) { return n + ' / ' + LIMIT + ' AIs'; },
-      equalNote: 'Both sides: the same 12 cards and the same limit of 12.',
-      balance: function (a, b) { return 'Your side ' + a + ' ⇄ Their side ' + b + ' (up to ' + LIMIT + ' each)'; },
-      inviteT: 'Invite them',
-      inviteSub: 'Send it by link, email, or QR code. When they accept, both sides’ AIs stay attached as a connection.',
-      myName: 'Your name', toName: 'Their name',
-      inviteEmail: 'Their email (optional)', inviteMsg: 'A note (optional)',
+      balanceNote: function (a, b) {
+        var ps = C.pairSummary(a, b);
+        var base = 'The limit is up to ' + LIMIT + ' on your side and up to ' + LIMIT + ' on their side. Different numbers are fine. ';
+        if (!a || !b) return base + 'Pick at least one on each side to form pairs.';
+        if (a === b) return base + 'All ' + ps.active + ' pair(s) are active.';
+        var standby = ps.standbyMine ? ps.standbyMine + ' on your side' : ps.standbyTheirs + ' on their side';
+        return base + 'Active pairs: ' + ps.active + ' (the smaller count). ' + standby + ' stand(s) by until the other side adds more.';
+      },
+      balance: function (a, b) { return 'Your side ' + a + ', their side ' + b + ' (up to ' + LIMIT + ' on your side and up to ' + LIMIT + ' on their side)'; },
+      inviteT: 'Invite someone you know',
+      inviteSub: 'Send it by link, email, or QR code. When they accept, a connection record keeps both sides’ AIs connected.',
+      myName: 'Your name (required)', toName: 'Their name',
+      inviteEmail: 'Their email (required if no name)', inviteMsg: 'A note (optional)',
+      inviteTrust: 'Names are self-declared; there is no identity check. Anyone who has the invite link can open it and accept, so send it only to people you know. Invites expire after 7 days. The email address is not inside the link.',
+      inviteErrName: 'Enter your name.',
+      inviteErrAi: 'Select at least one AI on your side.',
+      inviteErrTo: 'Enter their name or their email.',
+      inviteErrEmail: 'Check the email format (e.g. name@example.com).',
+      continueInvite: 'Continue to invite', continuePending: 'Continue your invite',
+      inviterAis: function (n) { return n + '’s AIs'; },
+      yourScope: 'Your share scope', theirScope: 'Their share scope (as stated in the receipt)',
+      connectedWith: function (n) { return 'Connected with ' + n; },
+      youNamed: function (n) { return 'You (' + n + ')'; },
+      themNamed: function (n) { return 'Them (' + n + ')'; },
+      declineReceiptNoName: 'The decline receipt link needs your name. Enter your name and tap again, or simply ignore the invite.',
+      expiryLine: function (d) { return 'This invite expires: ' + d + ' (7 days)'; },
+      revoke: 'Revoke invite', revokedNote: 'The invite is revoked in this device’s record. But this beta has no server, so a link you already sent may still open on their device. Not sending it, or telling them not to use it, is the only sure way.',
+      confirmRevoke: 'This only revokes the record on this device. A link you already sent may still open on their device. Continue?',
+      confirmDisconnect: 'This only disconnects the record on this device. Their record stays, and they are not notified automatically. Continue?',
+      confirmDecline: 'This declines on this device only. The inviter is not notified automatically (send the receipt link back to tell them). You cannot accept later on this device. Continue?',
+      disconnect: 'Disconnect', disconnectedSt: 'Disconnected (this device)',
+      scopeLabel: 'What they can see',
       inviteCreate: 'Create invite link & QR', inviteReady: 'Invite ready. Send the link or show the QR code.',
       inviteMail: 'Send by email', copy: 'Copy link', copied: 'Copied',
       copyFail: 'Copy failed — select and copy manually',
       connectionsT: 'Your connections', noConnections: 'No connections yet. Start with an invite above.',
-      pending: 'Invite pending', acceptedSt: 'Connected', someone: 'Someone', pausedPill: 'Paused', pausedNote: 'All connections are paused. Resume to create invites.',
+      pending: 'Invite pending', acceptedSt: 'Connected', someone: 'Someone', pausedPill: 'Paused', pausedNote: 'All connections are paused. Resume to create invites. Accepting invites and applying receipt links are also stopped.',
       inviteFrom: 'Invite from', inviteAccept: 'Accept & connect', inviteDecline: 'Decline',
-      inviteFreeFirst: 'You are free. Only the person who invited you pays.',
+      inviterSide: function (n) { return n + '’s side (inviter)'; },
+      inviterSideSub: 'The AIs the inviter selected. You cannot change this side.',
+      guessedNote: 'The pre-selected AIs are the inviter’s guess. Pick your own AIs.',
+      linkHolderWarn: 'Anyone who has this link can open it. Names are self-declared; there is no identity check. If you do not recognise this, decline or ignore it.',
+      expiredT: 'This invite has expired', expiredBody: 'Invites expire after 7 days. Ask the sender for a new invite.',
+      declinedDone: 'Declined on this device. The inviter is not notified automatically. This invite can no longer be accepted on this device.',
+      acceptErrName: 'Enter your name.',
+      acceptErrAi: 'Select at least one of your AIs.',
+      receiptT: 'Send the receipt link back',
+      receiptBody: 'This beta has no server, so the inviter’s device does not complete automatically. Send the link or QR code below back to the inviter; when they open it, the connection completes on their side too.',
+      declineReceiptT: 'Link to tell them you declined (optional)',
+      declineReceiptBody: 'You do not have to send it. If you do, send the link below to the inviter; opening it ends the invite on their side.',
+      receiptDoneT: 'Connection completed',
+      receiptDoneBody: 'Their acceptance is now reflected in the invite on this device.',
+      receiptNoMatch: 'There is no pending invite on this device, so it cannot complete here. Open this link on the device that created the invite.',
+      declineReceiptDone: 'Their decline is now reflected in the invite on this device. The invite is closed.',
+      inviteFreeFirst: 'Nobody is charged during the beta. In the future proposal, you are free and only the person who invited you pays.',
       inviteScopeT: 'What is visible before you accept',
-      inviteScope: function (from, mine, theirs) { return 'From ' + from + '. Your side ' + mine + ' ⇄ Their side ' + theirs + '. Visible: name, attached AIs, and the note only. Memory contents are not visible. You can disconnect any time later.'; },
-      inviteAcceptNote: 'Accepting keeps a connection with your AIs and theirs attached. Your side attaches from the same 12 cards, up to the same limit.',
-      scopeChoiceT: 'What they can see (beta records the choice only)',
-      scopeChoices: ['Name and AIs only (default)', 'Also shared notes', 'Nothing'],
+      inviteScope: function (from, mine, theirs) { return 'From ' + from + '. Your side ' + mine + ', their side ' + theirs + ' (up to 12 on your side and up to 12 on their side; different numbers are fine). Visible: name, selected AIs, and the note only. Memory contents are not visible. You can disconnect any time later.'; },
+      inviteAcceptNote: 'Accepting keeps a connection record with your AIs and theirs connected. Your side and their side pick from the same 12 cards, up to the same limit.',
+      scopeChoiceT: 'What they can see (default: share nothing; beta records the choice only)',
+      scopeChoices: ['Share nothing (default)', 'Summary only (preferences)', 'Share everything'],
       nextStepsT: 'Connected. What happens next',
-      nextSteps: ['When their AI reaches you, notification and summary arrive here (always-on after hub deployment)', 'Shared memory starts at the minimum scope chosen above', 'The connection stays. Add AIs or disconnect later'],
-      monthlyT: 'What your hub did this month',
-      monthlyBody: 'No numbers here until real measurements exist. Once connection, notification, and summary records exist, they will show here monthly.',
+      nextSteps: ['Send the receipt link below back to the inviter. When they open it, the connection completes on their side too. There is no automatic notification and no direct sending into their AI in the beta yet', 'Your share-scope choice is only recorded. Nothing from your context pack is sent to them automatically', 'Second opinion is a manual handoff: copy the question prompt, paste it into each AI yourself, then paste the answers back to compare side by side', 'The connection record stays on this device. You can disconnect later from your connection list'],
       ignoreNote: 'Declining is fine. Ignoring it is fine too. Neither costs anything.',
       connectedDone: 'Connected', backHome: 'Back to top',
       badLink: 'This link could not be read. Ask the sender to send it again.',
       yourNameL: 'Your name', aiOther: 'Other',
-      pricingT: 'Pricing: by connections, same number of AIs on both sides (beta proposal — no charge yet)',
-      pricingNote: 'Only the inviter pays. The person invited is free. Both sides attach the same number. Beta pricing proposal; the beta charges nothing.',
-      downgradeNote: 'Cancelling does not delete connections or history. You shrink to the free tier (1 connection, your side 3 ⇄ their side 3). Their connection is theirs, so your cancellation does not delete theirs. Over-limit connections become read-only and revive on rejoining.',
+      pricingT: 'Pricing (future proposal — no charge yet)',
+      pricingBetaLine: 'During the beta, the number of people you connect with is unlimited and every tool — context pack, second opinion, kill switch, AI billing tracker — is free. The prices below are a future proposal only; the beta never charges.',
+      pricingNote: 'Pricing is proposed by the number of people you connect with and whether your hub is resident (always-on). The AI limit is the same on every plan: up to 12 AIs on your side and up to 12 on their side. The actual numbers may differ. In the future proposal, only the inviter pays and the person invited is free (nobody is charged during the beta).',
+      downgradeNote: 'Cancelling or downgrading does not delete connections or history. You return to Free (1 person, this device only). The AI limit stays up to 12 on your side and up to 12 on their side on every plan. People over the limit stand by instead of being deleted, and return when you rejoin. Their connection is theirs, so your cancellation does not delete theirs.',
       plans: [
-        ['Free', '$0', 'Connect first', ['1 connection', 'Your side 3 ⇄ Their side 3', 'Invite by link, email, or QR', 'Memory kept on this device']],
-        ['Plus', '$10/mo', 'For an always-on hub', ['10 connections', 'Your side 10 ⇄ Their side 10', 'Always-on & notifications (planned)', 'Saved memory & skills (planned)']],
-        ['Pro', '$30/mo', 'Your AI-connection front door', ['Unlimited connections', 'Your side 30 ⇄ Their side 30', 'Permissions, limits & audit history (planned)', 'Priority support (planned)']]],
+        ['Free', '$0', 'Connect with one person first', ['1 person connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Kept on this device only (not resident)', 'Invite by link, email, or QR']],
+        ['Plus', '$10/mo', 'For a resident hub', ['10 people connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Resident hub & notifications (planned)', 'Saved memory & skills (planned)']],
+        ['Pro', '$30/mo', 'Your AI-connection front door', ['Unlimited people connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Resident hub (planned)', 'Permissions, limits & audit history (planned)', 'Priority support (planned)']],
+        ['Business', '$15/seat/mo (proposal)', 'For companies (planned; not available in beta)', ['The company pays for employee seats', 'Up to 10 people connected per seat (proposal; external counterparts count toward the 10)', 'Minimum 5 seats (proposal, from $75/mo)', 'Resident hub included (planned)', 'External counterparts are free (no seat charge)', 'Up to 12 AIs on your side and up to 12 on their side', 'Admin, SSO & audit history (planned)', 'Permissions & organisation-wide kill switch (planned)', 'Shared context (planned)']]],
       countExampleT: 'How counting works (proposed)',
-      countExample: 'Your side 3 ⇄ Their side 3, connected to 1 person, is inside Free. Only the inviter pays. The person invited is free.',
+      countExample: 'Your side 2, their side 1, connected to 1 person, is inside Free. The number of AIs does not change the price. Different numbers are fine: 1 pair is active and the remaining 1 stands by. A second person moves you into Plus range. In the future proposal, only the inviter pays and the person invited is free. Business starts at a minimum of 5 seats ($75/mo) in this proposal; 10 employee seats would be $150/mo, each seat connects with up to 10 people, and external counterparts have no seat charge.',
       currencyNote: 'Monthly plans are shown in US dollars as one global proposal. Actual billing currencies are not decided yet. The beta charges nothing.',
-      connectT: 'Connects to every AI (beta)',
-      connectLede: 'Every AI has a concrete path: MCP, A2A, your own API key (BYOK), webhook, email, and as the floor that always works, link + paste-ready text. The same paths work on your side and theirs.',
+      connectT: 'Connection path for each AI (beta)',
+      connectLede: 'Tapping a card records it as Selected. It does not send anything into the other person’s AI today. Each AI has a concrete path: MCP, A2A, your own API key (BYOK), webhook, email, and as the floor that always works, link + paste-ready text. API keys are guidance only here: this beta has nowhere to enter, register, or store an API key.',
       aiCards: [
-        ['Claude', 'MCP / API key', 'Add the MCP server (mcp-server), or register an Anthropic API key.'],
-        ['ChatGPT', 'API key / link', 'Register an OpenAI API key, or connect by link + paste-ready text.'],
-        ['Gemini', 'API key / A2A', 'Register a Google AI Studio key (OpenAI-compatible endpoint). A2A agents connect via tasks/send.'],
-        ['Grok / GrokBot', 'MCP / API key', 'Connect via MCP, or register an xAI API key.'],
-        ['DeepSeek', 'API key / link', 'Register a DeepSeek API key, or connect by link + paste-ready text.'],
-        ['Mistral', 'MCP / API key', 'Connect via MCP, or register a Mistral API key.'],
-        ['Perplexity', 'API key / MCP', 'Register a Perplexity API key, or connect via MCP.'],
-        ['Copilot', 'API key / link', 'Register an OpenAI-compatible key, or connect by link + paste-ready text.'],
+        ['Claude', 'MCP / API key', 'Add the MCP server (mcp-server), or follow the guidance for an Anthropic API key (not registerable in this beta).'],
+        ['ChatGPT', 'API key / link', 'Guidance for registering an OpenAI API key (not registerable in this beta), or connect by link + paste-ready text.'],
+        ['Gemini', 'API key / A2A', 'Guidance for a Google AI Studio key (OpenAI-compatible endpoint; not registerable in this beta). A2A agents connect via tasks/send.'],
+        ['Grok / GrokBot', 'MCP / API key', 'Connect via MCP, or follow the guidance for an xAI API key (not registerable in this beta).'],
+        ['DeepSeek', 'API key / link', 'Guidance for a DeepSeek API key (not registerable in this beta), or connect by link + paste-ready text.'],
+        ['Mistral', 'MCP / API key', 'Connect via MCP, or follow the guidance for a Mistral API key (not registerable in this beta).'],
+        ['Perplexity', 'API key / MCP', 'Guidance for a Perplexity API key (not registerable in this beta), or connect via MCP.'],
+        ['Copilot', 'API key / link', 'Guidance for an OpenAI-compatible key (not registerable in this beta), or connect by link + paste-ready text.'],
         ['Meta AI', 'Link + text', 'Open the link, paste the ready-made text into Meta AI, paste the answer back.'],
-        ['Muse', 'MCP / webhook', 'Connect to MCP-over-HTTP (/mcp) with an AI token, or receive webhook notifications.'],
-        ['Ollama / LM Studio', 'Local', 'Register your own machine, e.g. http://localhost:11434/v1 (Ollama). No key needed.'],
-        ['Other / custom AI', 'Any path', 'OpenAI-compatible API (base URL + model), MCP, A2A, webhook, or email reply.']],
+        ['Muse', 'MCP / webhook (planned, after hub deployment)', 'After hub deployment, connect to MCP-over-HTTP (/mcp) with an AI token, or receive webhook notifications (planned; not connected in the beta).'],
+        ['Ollama / LM Studio', 'Local', 'Guidance for your own machine, e.g. http://localhost:11434/v1 (Ollama). No key needed.'],
+        ['Other / custom AI', 'Any path (planned, after hub deployment)', 'After hub deployment: OpenAI-compatible API (base URL + model), MCP, A2A, webhook, or email reply (planned; guidance only in the beta).']],
+      faqT: 'Frequently asked questions',
+      faq: [
+        ['Is the person invited really free? What if I invite someone later?', 'In the future proposal, for this connection, yes: only the inviter pays. If you later invite someone else, in the future proposal you are the payer for that connection. During the beta, nobody is charged.'],
+        ['Does the beta charge anything?', 'No. During the beta the number of people you connect with is unlimited and every tool — context pack, second opinion, kill switch, AI billing tracker — is free. The prices above are an undecided future proposal and no money moves.'],
+        ['Will I connect with strangers? What if the link is forwarded?', 'Never random matching: invite only people you know. But anyone who has the link can open it and accept, and there is no identity check, so a forwarded link can be accepted by someone else. Invites expire after 7 days. The sender can revoke the record on their device, but with no server in this beta, a link already sent may still open on the other device.'],
+        ['Can the two sides have different numbers of AIs?', 'Yes. The limit is the same on both sides, but the actual numbers may differ. Active pairs are the smaller count; the rest stand by until the other side adds more.'],
+        ['What can they see? Can they see my memory?', 'Name, selected AIs, and the note only. Memory contents are not visible. The share scope defaults to sharing nothing and is chosen per connection.'],
+        ['Can I decline or ignore an invite?', 'Yes, and neither costs anything. Declining closes the invite on this device for good; the inviter is not notified automatically, so send the receipt link back if you want to tell them. An ignored invite expires after 7 days.'],
+        ['Can I disconnect later?', 'Yes. Use Disconnect in your connection list at any time. In the beta this disconnects only the record on this device; their record stays and they are not notified automatically.'],
+        ['Do I need an API key? Where is my data?', 'Not to start. API keys are bring-your-own, used only for an AI’s connection path. This open version has no server and no account; connections and invites stay on this device. Anyone with an invite link can read it, so keep secrets out. The email address is not inside the link.'],
+        ['Can I erase the data on this device?', 'Yes. Under your connection list, “Erase all data on this device” deletes connections, invites, receipt links, the context pack, and the audit log after a confirmation. It cannot be undone, so export the context pack as JSON first if you want to keep it. Links already sent may still open on the other device, and their record is not erased.'],
+        ['What happens if I cancel or downgrade?', 'Connections and history are not deleted. You return to Free (1 person, this device only). The AI limit is up to 12 on your side and up to 12 on their side on every plan. People over the limit stand by instead of being deleted, and return when you rejoin. Their connection is theirs, so your cancellation does not delete theirs.'],
+        ['Can it send directly into their AI today?', 'No. Personal AI chat accounts expose no inbound connection for third parties. Today you get invites, the connection record, each AI’s connection path, and paste-ready text. After they accept, they send a receipt link back; the inviter opening it completes the connection.'],
+        ['Does tapping an AI card mean it is connected?', 'No. Tapping records it as Selected. A connection starts only when the other person accepts the invite.'],
+        ['Who pays for each AI itself?', 'Each person pays for their own AIs. That is separate from AgentLink pricing; you never pay for their side’s AI subscriptions.'],
+        ['Can I use the Business plan today?', 'No. Business is planned, and $15/seat/mo is a pricing proposal. The beta charges nothing, and company features such as admin, SSO, and audit history do not exist yet.'],
+        ['How are Business seats counted, and who pays?', 'In the proposal, the company pays for employee seats. Each seat connects with up to 10 people; external counterparts count toward that 10 but have no seat charge. There is a minimum of 5 seats (from $75/mo), and a resident hub is included (planned). Connections between employees count toward each employee’s 10. Business is not available in the beta, and nobody is charged.'],
+        ['How do I register interest in the Business beta?', 'Use “Email Business beta interest” on the Business pricing card. It emails the operator, Wasim Fukase, at the Muse mailbox muse-wasim@muse.ai. Registering interest is not a contract, the beta charges nothing, and Business itself is not available yet.'],
+        ['What happens to a seat and its connections when an employee leaves?', 'Admins stopping a seat is planned. How company connections and personal connections are separated is not decided yet, so we cannot promise it until it is. The beta has no company admin features at all.'],
+        ['Are SSO, audit history, permissions, and an organisation-wide kill switch available?', 'All are planned and unavailable in the beta. The plan is admin, SSO, audit history, per-AI permissions, and a kill switch for the whole organisation. The beta kill switch only stops this device’s screen.'],
+        ['Does Business shared context mean the company sees everything?', 'Shared context is planned. The default share scope is share nothing, chosen per connection. It is not designed to show everything to the whole company automatically, but the final specification is not decided yet.'],
+        ['If we cancel Business, do connections with external counterparts disappear?', 'Not in this proposal. Connections and history stay, and people over the limit stand by. External counterparts are free to begin with, so their side never disappears because you cancelled.']],
       categoryT: 'About this field',
       categoryBody: 'a16z’s “Big Ideas 2027” names agents connecting with each other — and the identity and permission systems that needs — as a 2027 theme. AgentLink is an attempt to build its entry point between people who already know each other. This is not an a16z endorsement.',
       categoryLink: 'a16z Frontier: Big Ideas 2027',
-      trustStrip: 'Operated by Wasim Fukase · Same terms on both sides · Only the invite is shared'
+      trustStrip: 'Operated by Wasim Fukase · People you know only · Only the invite is shared'
     }
   };
 
@@ -177,20 +333,81 @@
   function saveList(key, list) { localStorage.setItem(key, JSON.stringify(list.slice(0, 100))); }
   function myName() { return localStorage.getItem('agentlink.name') || ''; }
   function inviteUrl(invite) { return location.origin + location.pathname + '#i=' + C.encodeInvite(invite); }
+  function receiptUrl(hash, encoded) { return location.origin + location.pathname + '#' + hash + '=' + encoded; }
+  function fmtDate(iso) { return C.formatEventTime(iso, lang === 'ja' ? 'ja-JP' : 'en-US'); }
+  /* v2 storage: the pre-round-2 key is ignored on purpose, because
+     its labels were mapped in reverse (nothing meant full). Any old
+     choice falls back to the safe default: share nothing. */
+  var SCOPE_KEY = 'agentlink.shareScope.v2';
+  function loadScopes() {
+    try {
+      var scopes = JSON.parse(localStorage.getItem(SCOPE_KEY) || '{}');
+      return scopes && typeof scopes === 'object' ? scopes : {};
+    } catch (e) { return {}; }
+  }
+  function scopeOf(connId) {
+    var scopes = loadScopes();
+    return C.SHARE_SCOPES.indexOf(scopes[connId]) >= 0 ? scopes[connId] : 'none';
+  }
+  function scopeTextOf(scope) {
+    var i = C.SHARE_SCOPES.indexOf(scope);
+    return t('scopeChoices')[i < 0 ? 0 : i];
+  }
+  function scopeText(connId) { return scopeTextOf(scopeOf(connId)); }
+  /* Which side is mine, per connection. Older records without
+     mySide are inferred from the saved name, defaulting to inviter. */
+  function mySideOf(c) {
+    if (c.mySide === 'from' || c.mySide === 'to') return c.mySide;
+    var me = myName();
+    if (me && c.to && c.to.name === me && (!c.from || c.from.name !== me)) return 'to';
+    return 'from';
+  }
+  function connSides(c) {
+    var mine = mySideOf(c);
+    return { mine: c[mine] || {}, theirs: c[mine === 'from' ? 'to' : 'from'] || {} };
+  }
+  function confirmAction(text) { return window.confirm(text); }
 
   function applyChrome() {
     document.documentElement.lang = lang;
-    document.title = lang === 'ja' ? 'AgentLink（ベータ）— 両側同数でAIをくっつける'
-                                   : 'AgentLink (Beta) — Equal AIs on both sides';
+    document.title = lang === 'ja' ? 'AgentLink（ベータ）— あなたのAIと相手のAIを接続する'
+                                   : 'AgentLink (Beta) — Connect your AIs with their AIs';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
     });
     document.getElementById('langBtn').textContent = lang === 'ja' ? 'EN' : '日本語';
+    var nav = document.querySelector('.top nav');
+    if (nav) nav.style.display = /^#(i|a|d)=/.test(location.hash) ? 'none' : '';
   }
+  var preservedFields = null;
+  var preservedInviteSel = null; /* {id, ais} across a language switch */
   document.getElementById('langBtn').addEventListener('click', function () {
+    /* Preserve in-progress state: form fields, and card selections
+       on the invite page (home selections already persist). */
+    preservedFields = {};
+    app.querySelectorAll('input[id], textarea[id], select[id]').forEach(function (el) {
+      preservedFields[el.id] = { value: el.value, checked: !!el.checked };
+    });
+    var mi = location.hash.match(/#i=([A-Za-z0-9\-_]+)/);
+    if (mi && currentView === 'invite') {
+      var sel = [];
+      app.querySelectorAll('[data-side="myAis"] [data-select][aria-pressed="true"]')
+        .forEach(function (b) { sel.push(b.getAttribute('data-value')); });
+      try { preservedInviteSel = { id: C.decodeInvite(mi[1]).id, ais: sel }; }
+      catch (e) { preservedInviteSel = null; }
+    }
     lang = lang === 'ja' ? 'en' : 'ja';
     localStorage.setItem('agentlink.lang', lang);
     render();
+    if (preservedFields) {
+      Object.keys(preservedFields).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = preservedFields[id].checked;
+        else if (el.tagName !== 'SELECT' || preservedFields[id].value !== '') el.value = preservedFields[id].value;
+      });
+      preservedFields = null;
+    }
   });
 
   function copyText(text, btn) {
@@ -200,9 +417,11 @@
     else fail();
   }
 
-  /* One side panel. Called twice with identical structure, identical
-     12 cards, identical limit — symmetry is structural, not decorative. */
-  function sidePanelHtml(side, title, sub, selected) {
+  /* One side panel: identical 12 cards and the same limit on both
+     sides; the selected counts may differ. opts.readonly renders the
+     inviter's side on the accept page (visible, not editable). */
+  function sidePanelHtml(side, title, sub, selected, opts) {
+    opts = opts || {};
     return '<section class="side-panel" data-side="' + side + '" aria-label="' + esc(title) + '">' +
       '<div class="side-head"><h2>' + esc(title) + '</h2>' +
       '<span class="side-count" data-count="' + side + '">' + esc(T[lang].countOf(selected.length)) + '</span></div>' +
@@ -211,12 +430,13 @@
         var value = AI_VALUES[i];
         var on = selected.indexOf(value) >= 0;
         return '<div class="aicard' + (on ? ' on' : '') + '">' +
-          '<button type="button" class="aicard-main" data-attach="' + side + '" data-value="' + esc(value) +
-          '" aria-pressed="' + on + '">' +
-          '<span class="aicard-mono" aria-hidden="true">' + esc(card[0].charAt(0)) + '</span>' +
+          '<button type="button" class="aicard-main"' +
+          (opts.readonly ? ' disabled aria-disabled="true"' : ' data-select="' + side + '"') +
+          ' data-value="' + esc(value) + '" aria-pressed="' + on + '">' +
+          '<span class="aicard-mono" aria-hidden="true">' + esc(value.slice(0, 2)) + '</span>' +
           '<span class="aicard-name">' + esc(card[0]) + '</span>' +
           '<span class="aicard-path">' + esc(card[1]) + '</span>' +
-          '<span class="aicard-state">' + (on ? '✓ ' + esc(t('attached')) : '＋ ' + esc(t('attach'))) + '</span>' +
+          '<span class="aicard-state">' + (on ? '✓ ' + esc(t('selected')) : '＋ ' + esc(t('select'))) + '</span>' +
           '</button>' +
           '<details class="aicard-steps"><summary>' + esc(t('stepsToggle')) + '</summary>' +
           '<p>' + esc(card[2]) + '</p></details></div>';
@@ -230,13 +450,13 @@
     }
     return '<div class="balance" role="status">' +
       '<span class="bal-side"><b>' + esc(t('youSide')) + '</b> ' + esc(T[lang].countOf(a)) + bar(a) + '</span>' +
-      '<span class="sum-arrow" aria-hidden="true">⇄</span>' +
       '<span class="bal-side"><b>' + esc(t('themSide')) + '</b> ' + esc(T[lang].countOf(b)) + bar(b) + '</span>' +
-      '<span class="bal-note">' + esc(t('equalNote')) + '</span></div>';
+      '<span class="bal-note">' + esc(T[lang].balanceNote(a, b)) + '</span></div>';
   }
 
   function pricingHtml() {
     return '<section class="band" id="pricing"><h2>' + esc(t('pricingT')) + '</h2>' +
+      '<p class="pricing-beta"><b>' + esc(t('pricingBetaLine')) + '</b></p>' +
       '<p class="lede">' + esc(t('pricingNote')) + '</p><div class="plans">' +
       t('plans').map(function (p, i) {
         return '<div class="plan' + (i === 1 ? ' plan-main' : '') + '">' +
@@ -244,13 +464,22 @@
           '<div class="plan-price">' + esc(p[1]) + '</div>' +
           '<div class="plan-who">' + esc(p[2]) + '</div><ul>' +
           p[3].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
-          '</ul></div>';
+          '</ul>' + (i === 3
+            ? '<p class="plan-cta"><a class="btn plain" href="mailto:muse-wasim@muse.ai?subject=' +
+              encodeURIComponent(t('businessMailSubject')) + '&body=' +
+              encodeURIComponent(t('businessMailBody')) + '">' + esc(t('businessCta')) + '</a></p>' +
+              '<p class="plan-cta-note">' + esc(t('businessCtaNote')) + '</p>'
+            : '') + '</div>';
       }).join('') + '</div>' +
       '<p class="fee-example"><b>' + esc(t('countExampleT')) + '</b> ' + esc(t('countExample')) + '</p>' +
       '<p class="currency-note">' + esc(t('currencyNote')) + '</p>' +
-      '<p class="downgrade-note">' + esc(t('downgradeNote')) + '</p></section>' +
-      '<section class="band monthly"><h2>' + esc(t('monthlyT')) + '</h2>' +
-      '<p class="lede">' + esc(t('monthlyBody')) + '</p></section>';
+      '<p class="downgrade-note">' + esc(t('downgradeNote')) + '</p></section>';
+  }
+  function faqHtml() {
+    return '<section class="band" id="faq"><h2>' + esc(t('faqT')) + '</h2><div class="faq-list">' +
+      t('faq').map(function (qa) {
+        return '<details class="faq-item"><summary>' + esc(qa[0]) + '</summary><p>' + esc(qa[1]) + '</p></details>';
+      }).join('') + '</div></section>';
   }
   function categoryHtml() {
     return '<section class="band category"><h2>' + esc(t('categoryT')) + '</h2>' +
@@ -261,20 +490,33 @@
   }
   function connectionsHtml() {
     var conns = loadList('agentlink.connections');
-    var invites = loadList('agentlink.invites').filter(function (i) { return i.status === 'pending'; });
+    var invites = loadList('agentlink.invites').filter(function (i) {
+      return i.status === 'pending' && !C.isInviteExpired(i);
+    });
     var rows = conns.map(function (c) {
-      return '<div class="conn-row"><div><b>' + esc(c.from.name || t('someone')) + ' ⇄ ' +
-        esc(c.to.name || t('someone')) + '</b> <span class="pill-done">✓ ' + esc(t('acceptedSt')) + '</span>' +
-        (window.AgentLinkHub && window.AgentLinkHub.isPaused() ? ' <span class="pill-pending">' + esc(t('pausedPill')) + '</span>' : '') +
-        '<div class="conn-ais">' + esc(t('youSide')) + ' ' + (c.from.ais || []).length + ': ' + esc(aisText(c.from)) +
-        ' ⇄ ' + esc(t('themSide')) + ' ' + (c.to.ais || []).length + ': ' + esc(aisText(c.to)) + '</div></div></div>';
+      var off = c.status === 'disconnected';
+      var sides = connSides(c);
+      return '<div class="conn-row' + (off ? ' conn-off' : '') + '"><div><b>' +
+        esc(T[lang].connectedWith(sides.theirs.name || t('someone'))) + '</b> ' +
+        (off ? '<span class="pill-pending">' + esc(t('disconnectedSt')) + '</span>'
+             : '<span class="pill-done">✓ ' + esc(t('acceptedSt')) + '</span>') +
+        (!off && window.AgentLinkHub && window.AgentLinkHub.isPaused() ? ' <span class="pill-pending">' + esc(t('pausedPill')) + '</span>' : '') +
+        '<div class="conn-ais">' + esc(T[lang].youNamed(sides.mine.name || t('someone'))) + ' ' + (sides.mine.ais || []).length + ': ' + esc(aisText(sides.mine)) +
+        '<br>' + esc(T[lang].themNamed(sides.theirs.name || t('someone'))) + ' ' + (sides.theirs.ais || []).length + ': ' + esc(aisText(sides.theirs)) +
+        '<br>' + esc(t('yourScope')) + ': ' + esc(scopeText(c.id)) +
+        (c.counterpartScope ? '<br>' + esc(t('theirScope')) + ': ' + esc(scopeTextOf(c.counterpartScope)) : '') +
+        '</div></div>' +
+        (off ? '' : '<button type="button" class="btn plain" data-disconnect="' + esc(c.id) + '">' + esc(t('disconnect')) + '</button>') +
+        '</div>';
     }).join('');
     var pending = invites.map(function (i) {
       return '<div class="conn-row pending"><div><b>' + esc(i.to.name || i.email || t('someone')) + '</b> ' +
         '<span class="pill-pending">' + esc(t('pending')) + '</span>' +
-        '<div class="conn-ais">' + esc(t('youSide')) + ' ' + (i.from.ais || []).length + ': ' + esc(aisText(i.from)) +
-        ' ⇄ ' + esc(t('themSide')) + ' ' + (i.to.ais || []).length + ': ' + esc(aisText(i.to)) + '</div></div>' +
-        '<button type="button" class="btn plain" data-copy-invite="' + esc(i.id) + '">' + esc(t('copy')) + '</button></div>';
+        '<div class="conn-ais">' + esc(T[lang].youNamed(i.from.name || t('someone'))) + ' ' + (i.from.ais || []).length + ': ' + esc(aisText(i.from)) +
+        '<br>' + esc(T[lang].themNamed(i.to.name || i.email || t('someone'))) + ' ' + (i.to.ais || []).length + ': ' + esc(aisText(i.to)) +
+        (i.expiresAt ? '<br>' + esc(T[lang].expiryLine(fmtDate(i.expiresAt))) : '') + '</div></div>' +
+        '<div class="conn-actions"><button type="button" class="btn plain" data-copy-invite="' + esc(i.id) + '">' + esc(t('copy')) + '</button>' +
+        '<button type="button" class="btn plain" data-revoke-invite="' + esc(i.id) + '">' + esc(t('revoke')) + '</button></div></div>';
     }).join('');
     if (!rows && !pending) return '<p class="lede">' + esc(t('noConnections')) + '</p>';
     return '<div class="conn-list">' + rows + pending + '</div>';
@@ -294,42 +536,95 @@
     return [];
   }
 
+  /* Original emblem: a halftone figure built from connected nodes.
+     White dots on the blue field; drawn for AgentLink, no borrowed art. */
+  function emblemHtml() {
+    var dots = '';
+    var cx = 160, cy = 118;
+    /* head: concentric halftone rings */
+    for (var ring = 0; ring < 6; ring++) {
+      var r = 14 + ring * 13, n = 6 + ring * 6;
+      for (var i = 0; i < n; i++) {
+        var a = (i / n) * Math.PI * 2 + ring * 0.35;
+        dots += '<circle cx="' + (cx + Math.cos(a) * r).toFixed(1) + '" cy="' +
+          (cy + Math.sin(a) * r).toFixed(1) + '" r="' + (5.5 - ring * 0.55).toFixed(1) + '"/>';
+      }
+    }
+    dots += '<circle cx="' + cx + '" cy="' + cy + '" r="7"/>';
+    /* shoulders: halftone arc rows widening downward */
+    for (var row = 0; row < 7; row++) {
+      var y = 222 + row * 17, half = 52 + row * 15, m = 7 + row * 2;
+      for (var j = 0; j < m; j++) {
+        var x = cx - half + (2 * half) * (m === 1 ? 0.5 : j / (m - 1));
+        var edge = Math.abs(j / (m - 1) - 0.5) * 2;
+        dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="' +
+          (5.2 - edge * 2.4 - row * 0.25).toFixed(1) + '"/>';
+      }
+    }
+    /* orbit nodes joined to the figure */
+    var nodes = [[42, 66], [278, 58], [300, 168], [24, 188], [92, 300], [240, 306]];
+    var links = nodes.map(function (pt) {
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + pt[0] + '" y2="' + pt[1] + '"/>';
+    }).join('');
+    var nodeDots = nodes.map(function (pt) {
+      return '<circle class="emblem-node" cx="' + pt[0] + '" cy="' + pt[1] + '" r="9"/>' +
+        '<circle class="emblem-node-core" cx="' + pt[0] + '" cy="' + pt[1] + '" r="3.2"/>';
+    }).join('');
+    return '<svg viewBox="0 0 320 340" role="presentation" focusable="false">' +
+      '<g class="emblem-links">' + links + '</g>' +
+      '<g class="emblem-dots">' + dots + '</g>' + nodeDots + '</svg>';
+  }
+
   function renderHome() {
     var state = { myAis: savedAis('agentlink.myAis', 'agentlink.ais'),
                   theirAis: savedAis('agentlink.theirAis') };
     app.innerHTML =
-      '<section class="hero attach-hero"><div class="hero-copy">' +
+      '<section class="hero connect-hero"><div class="hero-copy">' +
       '<p class="eyebrow">AgentLink — Personal Agent Hub</p>' +
-      '<h1>' + esc(t('heroH')) + '</h1><p class="beta-line">' + esc(t('betaBadge')) + '</p>' +
-      '<p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
+      '<h1>' + t('heroH').map(function (line) { return '<span class="hero-line">' + esc(line) + '</span>'; }).join(' ') + '</h1>' +
+      '<p class="beta-line">' + esc(t('betaBadge')) + '</p>' +
       '<p class="payer-line"><b>' + esc(t('payerLine')) + '</b></p>' +
-      '<div class="symmetry"><b>' + esc(t('symmetryT')) + '</b><ul>' +
-      t('symmetry').map(function (s) { return '<li>✓ ' + esc(s) + '</li>'; }).join('') +
-      '</ul></div>' +
-      '<p class="price-strip">' + esc(t('priceStrip')) + '</p>' +
-      '</div></section>' +
+      '<div class="actions hero-actions"><a class="btn btn-main" href="#connect">' + esc(t('heroCta')) + '</a>' +
+      '<a class="btn hero-ghost" href="#pricing">' + esc(t('heroCta2')) + '</a></div>' +
+      '<p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
+      '<p class="hero-sub hero-outcome"><b>' + esc(t('heroOutcome')) + '</b></p>' +
+      '</div><div class="hero-emblem" aria-hidden="true">' + emblemHtml() + '</div></section>' +
       '<div id="balanceTop">' + balanceHtml(state) + '</div>' +
       '<div class="sides" id="connect">' +
       sidePanelHtml('myAis', t('youSide'), t('sideSub'), state.myAis) +
-      '<div class="sides-arrow" aria-hidden="true">⇄</div>' +
       sidePanelHtml('theirAis', t('themSide'), t('theirSub'), state.theirAis) +
       '</div>' +
       '<div id="balanceBottom">' + balanceHtml(state) + '</div>' +
+      (function () {
+        var hasPending = loadList('agentlink.invites').some(function (i) {
+          return i.status === 'pending' && !C.isInviteExpired(i);
+        });
+        return '<div class="actions continue-actions"><a class="btn btn-main" href="' +
+          (hasPending ? '#connections' : '#invite') + '">' +
+          esc(hasPending ? t('continuePending') : t('continueInvite')) + '</a></div>';
+      })() +
       '<section class="invite-box" id="invite"><h3>' + esc(t('inviteT')) + '</h3>' +
       '<p class="step-sub">' + esc(t('inviteSub')) + '</p>' +
       '<div class="grid2"><div><label for="invFrom">' + esc(t('myName')) + '</label>' +
       '<input id="invFrom" autocomplete="name" value="' + esc(myName()) + '"></div>' +
       '<div><label for="invTo">' + esc(t('toName')) + '</label><input id="invTo"></div></div>' +
       '<div class="grid2"><div><label for="invEmail">' + esc(t('inviteEmail')) + '</label>' +
-      '<input id="invEmail" type="email" autocomplete="email"></div>' +
+      '<input id="invEmail" type="email" autocomplete="off" inputmode="email" spellcheck="false"></div>' +
       '<div><label for="invMsg">' + esc(t('inviteMsg')) + '</label><input id="invMsg"></div></div>' +
+      '<p class="trust-note">' + esc(t('inviteTrust')) + '</p>' +
       '<div class="actions"><button type="button" class="btn btn-main" id="inviteCreateBtn">' +
-      esc(t('inviteCreate')) + '</button></div><p class="note" id="pausedNote" role="status"></p>' +
+      esc(t('inviteCreate')) + '</button></div><p class="note" id="inviteErr" role="alert"></p>' +
+      '<p class="note" id="pausedNote" role="status"></p>' +
       '<div id="inviteOut"></div></section>' +
+      '<nav class="feature-nav" aria-label="features">' + t('features').map(function(f){return '<a href="'+f[0]+'">'+esc(f[1])+'</a>';}).join('') + '</nav>' +
       '<section class="step" id="connections"><h2>' + esc(t('connectionsT')) + '</h2>' +
-      '<div id="connList">' + connectionsHtml() + '</div></section>' +
+      '<div id="connList">' + connectionsHtml() + '</div>' +
+      '<div class="erase-box"><h3>' + esc(t('eraseT')) + '</h3>' +
+      '<p class="step-sub">' + esc(t('eraseBody')) + '</p>' +
+      '<div class="actions"><button type="button" class="btn plain" id="eraseDataBtn">' +
+      esc(t('eraseBtn')) + '</button></div></div></section>' +
+      pricingHtml() + faqHtml() +
       '<div id="hubToolsWrap"></div>' +
-      pricingHtml() +
       '<section class="band"><h2>' + esc(t('connectT')) + '</h2>' +
       '<p class="lede">' + esc(t('connectLede')) + '</p></section>' +
       categoryHtml();
@@ -349,7 +644,8 @@
       return { lang: lang, myAis: state.myAis, theirAis: state.theirAis,
         youSide: t('youSide'), themSide: t('themSide'), someone: t('someone'),
         esc: esc, aiLabel: aiLabel, copyText: copyText,
-        connections: loadList('agentlink.connections'),
+        connections: loadList('agentlink.connections').filter(function (c) { return c.status !== 'disconnected'; })
+          .map(function (c) { c.mySide = mySideOf(c); return c; }),
         refreshHub: refreshHub,
         onPausedChange: function () {
           refreshHub();
@@ -371,9 +667,9 @@
       if (note) note.textContent = paused ? t('pausedNote') : '';
     }
     refreshHub(); syncPaused();
-    app.querySelectorAll('[data-attach]').forEach(function (btn) {
+    app.querySelectorAll('[data-select]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var side = btn.getAttribute('data-attach');
+        var side = btn.getAttribute('data-select');
         var value = btn.getAttribute('data-value');
         var i = state[side].indexOf(value);
         if (i >= 0) state[side].splice(i, 1);
@@ -382,19 +678,26 @@
         btn.setAttribute('aria-pressed', String(on));
         btn.closest('.aicard').classList.toggle('on', on);
         btn.querySelector('.aicard-state').textContent =
-          on ? '✓ ' + t('attached') : '＋ ' + t('attach');
+          on ? '✓ ' + t('selected') : '＋ ' + t('select');
         refresh();
-        if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'attach' : 'detach', side + ': ' + value);
+        if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'select' : 'deselect', side + ': ' + value);
         refreshHub();
       });
     });
     document.getElementById('inviteCreateBtn').addEventListener('click', function () {
       if (window.AgentLinkHub && window.AgentLinkHub.isPaused()) { syncPaused(); return; }
       var from = document.getElementById('invFrom').value.trim();
-      if (from) localStorage.setItem('agentlink.name', from);
+      var toName = document.getElementById('invTo').value.trim();
+      var toEmail = document.getElementById('invEmail').value.trim();
+      var err = document.getElementById('inviteErr');
+      err.textContent = !from ? t('inviteErrName')
+        : !state.myAis.length ? t('inviteErrAi')
+        : (toEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail)) ? t('inviteErrEmail')
+        : (!toName && !toEmail) ? t('inviteErrTo') : '';
+      if (err.textContent) { err.scrollIntoView({ block: 'nearest' }); return; }
+      localStorage.setItem('agentlink.name', from);
       var invite = C.createInvite({ fromName: from, fromAis: state.myAis,
-        toName: document.getElementById('invTo').value.trim(),
-        toAis: state.theirAis, email: document.getElementById('invEmail').value.trim(),
+        toName: toName, toAis: state.theirAis, email: toEmail,
         message: document.getElementById('invMsg').value.trim() });
       var invites = loadList('agentlink.invites'); invites.unshift(invite);
       saveList('agentlink.invites', invites);
@@ -407,20 +710,39 @@
         '<div class="invite-share"><canvas id="inviteQr" width="232" height="232" role="img" aria-label="QR"></canvas>' +
         '<div><p><b>✓ ' + esc(t('inviteReady')) + '</b></p>' +
         '<p class="conn-ais">' + esc(T[lang].balance(state.myAis.length, state.theirAis.length)) + '</p>' +
+        '<p class="conn-ais">' + esc(T[lang].expiryLine(fmtDate(invite.expiresAt))) + '</p>' +
+        '<p class="trust-note">' + esc(t('inviteTrust')) + '</p>' +
         '<label for="inviteUrl">' + esc(t('copy')) + '</label>' +
         '<textarea id="inviteUrl" rows="3" readonly>' + esc(url) + '</textarea>' +
         '<div class="actions"><button type="button" class="btn" id="copyInviteBtn">' + esc(t('copy')) +
-        '</button>' + mail + '</div></div></div>';
+        '</button>' + mail +
+        '<button type="button" class="btn plain" id="revokeInviteBtn">' + esc(t('revoke')) + '</button></div></div></div>';
       var qrOk = window.AgentLinkQR && window.AgentLinkQR.draw(document.getElementById('inviteQr'), url, 4);
       if (!qrOk) document.getElementById('inviteQr').remove();
       document.getElementById('copyInviteBtn').addEventListener('click', function () {
         copyText(url, this);
+      });
+      document.getElementById('revokeInviteBtn').addEventListener('click', function () {
+        if (!revokeInviteById(invite.id)) return;
+        document.getElementById('inviteOut').innerHTML =
+          '<p class="scope">' + esc(t('revokedNote')) + '</p>';
       });
       if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_created',
         (invite.to.name || invite.email || t('someone')));
       document.getElementById('connList').innerHTML = connectionsHtml();
       wireCopyInvite(); refreshHub();
     });
+    function revokeInviteById(id) {
+      if (!confirmAction(t('confirmRevoke'))) return false;
+      var list = loadList('agentlink.invites').map(function (i) {
+        return i.id === id && i.status === 'pending' ? C.revokeInvite(i) : i;
+      });
+      saveList('agentlink.invites', list);
+      if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_revoked', '');
+      document.getElementById('connList').innerHTML = connectionsHtml();
+      wireCopyInvite(); refreshHub();
+      return true;
+    }
     function wireCopyInvite() {
       app.querySelectorAll('[data-copy-invite]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -430,39 +752,218 @@
           if (inv) copyText(inviteUrl(inv), btn);
         });
       });
+      app.querySelectorAll('[data-revoke-invite]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          revokeInviteById(btn.getAttribute('data-revoke-invite'));
+        });
+      });
+      app.querySelectorAll('[data-disconnect]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!confirmAction(t('confirmDisconnect'))) return;
+          var id = btn.getAttribute('data-disconnect');
+          saveList('agentlink.connections', loadList('agentlink.connections').map(function (c) {
+            return c.id === id ? C.disconnectConnection(c) : c;
+          }));
+          if (window.AgentLinkHub) window.AgentLinkHub.audit('connection_disconnected', '');
+          document.getElementById('connList').innerHTML = connectionsHtml();
+          wireCopyInvite(); refreshHub();
+        });
+      });
     }
     wireCopyInvite();
+    document.getElementById('eraseDataBtn').addEventListener('click', function () {
+      if (!confirmAction(t('confirmErase'))) return;
+      /* Everything AgentLink kept on this device goes, including the
+         pause flag and receipt links. Sent links and the other
+         device are untouched, as the confirmation says. */
+      Object.keys(localStorage).filter(function (k) {
+        return k.indexOf('agentlink.') === 0;
+      }).forEach(function (k) { localStorage.removeItem(k); });
+      applyChrome(); renderHome();
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function declinedIds() {
+    return loadList('agentlink.declinedInvites').map(function (e) {
+      return typeof e === 'string' ? e : (e && e.id);
+    }).filter(Boolean);
+  }
+  function declinedRecord(inviteId) {
+    var found = null;
+    loadList('agentlink.declinedInvites').forEach(function (e) {
+      if (e && typeof e === 'object' && e.id === inviteId) found = e;
+    });
+    return found;
+  }
+  function saveDeclined(invite) {
+    var list = loadList('agentlink.declinedInvites').filter(function (e) {
+      return (typeof e === 'string' ? e : e && e.id) !== invite.id;
+    });
+    list.unshift({ id: invite.id, fromName: invite.from.name,
+      fromAis: (invite.from.ais || []).slice() });
+    saveList('agentlink.declinedInvites', list);
+  }
+  function mismatchHtml() {
+    return '<article class="letter"><h1>' + esc(t('revisitMismatchT')) + '</h1>' +
+      '<p class="scope">' + esc(t('revisitMismatchBody')) + '</p>' +
+      '<p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
+  }
+  /* Receipts persist per invite on this device, so a language
+     switch or a later revisit re-renders the same receipt link
+     instead of a fresh accept form. */
+  function storedReceipt(inviteId) {
+    try {
+      var all = JSON.parse(localStorage.getItem('agentlink.receipts') || '{}');
+      var r = all && typeof all === 'object' ? all[inviteId] : null;
+      return r && (r.kind === 'a' || r.kind === 'd') && r.encoded ? r : null;
+    } catch (e) { return null; }
+  }
+  function saveReceipt(inviteId, kind, encoded) {
+    try {
+      var all = JSON.parse(localStorage.getItem('agentlink.receipts') || '{}');
+      if (!all || typeof all !== 'object') all = {};
+      all[inviteId] = { kind: kind, encoded: encoded };
+      localStorage.setItem('agentlink.receipts', JSON.stringify(all));
+    } catch (e) { /* best-effort in beta */ }
+  }
+  function isPausedNow() {
+    return !!(window.AgentLinkHub && window.AgentLinkHub.isPaused());
+  }
+  function receiptShareHtml(title, body, url, qrId) {
+    return '<div class="invite-share"><canvas id="' + qrId + '" width="232" height="232" role="img" aria-label="QR"></canvas>' +
+      '<div><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p>' +
+      '<label for="' + qrId + 'Url">' + esc(t('copy')) + '</label>' +
+      '<textarea id="' + qrId + 'Url" rows="3" readonly>' + esc(url) + '</textarea>' +
+      '<div class="actions"><button type="button" class="btn" id="' + qrId + 'Copy">' + esc(t('copy')) + '</button></div></div></div>';
+  }
+  function wireReceiptShare(qrId, url) {
+    var ok = window.AgentLinkQR && window.AgentLinkQR.draw(document.getElementById(qrId), url, 4);
+    if (!ok) { var c = document.getElementById(qrId); if (c) c.remove(); }
+    var btn = document.getElementById(qrId + 'Copy');
+    if (btn) btn.addEventListener('click', function () { copyText(url, btn); });
   }
 
   function renderInvite(invite) {
-    var state = { myAis: normalize(invite.to.ais), theirAis: normalize(invite.from.ais) };
+    var fromName = invite.from.name || t('someone');
+    /* Already accepted on this device: show the completed state and
+       the same persisted receipt link, even after the invite window
+       has passed or the language changed. Never a fresh accept form. */
+    var existingConn = loadList('agentlink.connections').filter(function (c) {
+      return c.inviteId === invite.id;
+    })[0];
+    var saved = storedReceipt(invite.id);
+    if (existingConn && !C.samePersonFingerprint(invite.from, existingConn.from)) {
+      /* Same invite id but a different inviter name or AI set: this
+         is not the invite that was completed here. Show no details. */
+      app.innerHTML = mismatchHtml();
+      return;
+    }
+    if (existingConn && existingConn.status !== 'disconnected') {
+      var sides = connSides(existingConn);
+      var enc = null;
+      if (saved && saved.kind === 'a') {
+        try {
+          var sr = C.decodeAcceptReceipt(saved.encoded);
+          if (sr.inviteId === invite.id && sr.connectionId === existingConn.id &&
+              C.samePersonFingerprint(sr.from, invite.from) &&
+              C.samePersonFingerprint(sr.to, existingConn.to)) enc = saved.encoded;
+        } catch (e) { enc = null; }
+      }
+      if (!enc) enc = C.encodeAcceptReceipt(existingConn,
+            mySideOf(existingConn) === 'to' ? scopeOf(existingConn.id)
+                                           : (existingConn.counterpartScope || 'none'));
+      var rurl = receiptUrl('a', enc);
+      app.innerHTML = '<article class="letter letter-wide">' +
+        '<h1>✓ ' + esc(t('connectedDone')) + '</h1>' +
+        '<p class="scope">' + esc(t('completedAlready')) + '</p>' +
+        '<p>' + esc(T[lang].youNamed(sides.mine.name || t('someone'))) + ': ' + esc(aisText(sides.mine)) + '<br>' +
+        esc(T[lang].themNamed(sides.theirs.name || t('someone'))) + ': ' + esc(aisText(sides.theirs)) + '<br>' +
+        esc(t('yourScope')) + ': ' + esc(scopeText(existingConn.id)) + '</p>' +
+        '<h3>' + esc(t('nextStepsT')) + '</h3><ul>' +
+        t('nextSteps').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        receiptShareHtml(t('receiptT'), t('receiptBody'), rurl, 'receiptQr') +
+        '<p><a class="btn" href="./#connections">' + esc(t('connectionsT')) + '</a> ' +
+        '<a href="./">' + esc(t('backHome')) + '</a></p></article>';
+      wireReceiptShare('receiptQr', rurl);
+      return;
+    }
+    if (existingConn && existingConn.status === 'disconnected') {
+      app.innerHTML = '<article class="letter"><h1>' + esc(t('disconnectedSt')) + '</h1>' +
+        '<p class="scope">' + esc(t('completedAlready')) + '</p>' +
+        '<p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
+      return;
+    }
+    if (declinedIds().indexOf(invite.id) >= 0) {
+      var drec = declinedRecord(invite.id);
+      if (drec && !C.samePersonFingerprint(invite.from,
+          { name: drec.fromName, ais: drec.fromAis })) {
+        app.innerHTML = mismatchHtml();
+        return;
+      }
+      var durl2 = null;
+      if (drec && saved && saved.kind === 'd') {
+        try {
+          var sdr = C.decodeDeclineReceipt(saved.encoded);
+          if (sdr.inviteId === invite.id && sdr.fromName === invite.from.name)
+            durl2 = receiptUrl('d', saved.encoded);
+        } catch (e) { durl2 = null; }
+      }
+      app.innerHTML = '<article class="letter"><h1>' + esc(t('inviteDecline')) + '</h1><p class="scope">' +
+        esc(t('declinedDone')) + '</p>' +
+        (durl2 ? receiptShareHtml(t('declineReceiptT'), t('declineReceiptBody'), durl2, 'declineQr') : '') +
+        '<p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
+      if (durl2) wireReceiptShare('declineQr', durl2);
+      return;
+    }
+    if (C.isInviteExpired(invite)) {
+      app.innerHTML = '<article class="letter"><h1>' + esc(t('expiredT')) + '</h1><p>' +
+        esc(t('expiredBody')) + '</p><p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
+      return;
+    }
+    var state = { myAis: (preservedInviteSel && preservedInviteSel.id === invite.id)
+                    ? normalize(preservedInviteSel.ais) : normalize(invite.to.ais),
+                  theirAis: normalize(invite.from.ais) };
+    preservedInviteSel = null;
     app.innerHTML = '<article class="letter letter-wide">' +
       '<p class="free-first"><b>' + esc(t('inviteFreeFirst')) + '</b></p>' +
-      '<p class="from-line"><b>' + esc(invite.from.name || t('someone')) + '</b> ' +
-      (lang === 'ja' ? esc(t('inviteFrom')) : '') + '</p>' +
-      '<h1>' + esc(lang === 'en'
-        ? t('inviteFrom') + ' ' + (invite.from.name || t('someone'))
-        : t('inviteAccept')) + '</h1>' +
+      '<h1>' + esc(lang === 'ja' ? fromName + t('inviteFrom')
+                                  : t('inviteFrom') + ' ' + fromName) + '</h1>' +
+      '<p class="inviter-ais"><b>' + esc(T[lang].inviterAis(fromName)) + ':</b> ' +
+      esc(aisText(invite.from)) + '</p>' +
       (invite.message ? '<p class="detail">' + esc(invite.message) + '</p>' : '') +
-      '<div class="scope"><b>' + esc(t('inviteScopeT')) + '</b><p>' + esc(T[lang].inviteScope(invite.from.name || t('someone'), state.myAis.length, state.theirAis.length)) + '</p><p>' + esc(t('inviteAcceptNote')) + '</p></div>' +
+      '<p class="trust-note">' + esc(t('linkHolderWarn')) + '</p>' +
+      (invite.expiresAt ? '<p class="conn-ais">' + esc(T[lang].expiryLine(fmtDate(invite.expiresAt))) + '</p>' : '') +
+      '<div class="scope"><b>' + esc(t('inviteScopeT')) + '</b><p>' + esc(T[lang].inviteScope(fromName, state.myAis.length, state.theirAis.length)) + '</p><p>' + esc(t('inviteAcceptNote')) + '</p></div>' +
       '<div id="balanceTop">' + balanceHtml(state) + '</div>' +
       '<div class="sides sides-invite">' +
-      sidePanelHtml('myAis', t('youSide'), t('sideSub'), state.myAis) +
-      '<div class="sides-arrow" aria-hidden="true">⇄</div>' +
-      sidePanelHtml('theirAis', t('themSide'), t('theirSub'), state.theirAis) +
+      sidePanelHtml('myAis', t('youSide'),
+        t('sideSub') + (state.myAis.length ? ' ' + t('guessedNote') : ''), state.myAis) +
       '</div>' +
       '<label for="scopeChoice">' + esc(t('scopeChoiceT')) + '</label>' +
-      '<select id="scopeChoice">' + t('scopeChoices').map(function (x, i) { return '<option value="' + i + '">' + esc(x) + '</option>'; }).join('') + '</select>' +
+      '<select id="scopeChoice">' + C.SHARE_SCOPES.map(function (sc, i) {
+        return '<option value="' + sc + '"' + (sc === 'none' ? ' selected' : '') + '>' + esc(t('scopeChoices')[i]) + '</option>';
+      }).join('') + '</select>' +
       '<label for="invName">' + esc(t('yourNameL')) + '</label>' +
-      '<input id="invName" value="' + esc(invite.to.name) + '">' +
-      '<div class="actions equal"><button class="btn btn-main" id="invAccept">' + esc(t('inviteAccept')) + '</button>' +
-      '<button class="btn plain" id="invDecline">' + esc(t('inviteDecline')) + '</button></div>' +
-      '<div id="invOut"></div><p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
-    /* Both panels are editable here too: the invitee sets their own side,
-       and sees the inviter side with the identical cards and limit. */
-    app.querySelectorAll('[data-attach]').forEach(function (btn) {
+      '<input id="invName" autocomplete="name" value="' + esc(invite.to.name) + '">' +
+      '<p class="note" id="acceptErr" role="alert">' +
+      (isPausedNow() ? esc(t('pausedAccept')) : '') + '</p>' +
+      '<div class="actions equal"><button class="btn btn-main" id="invAccept"' +
+      (isPausedNow() ? ' disabled' : '') + '>' + esc(t('inviteAccept')) + '</button>' +
+      '<button class="btn plain" id="invDecline"' +
+      (isPausedNow() ? ' disabled' : '') + '>' + esc(t('inviteDecline')) + '</button></div>' +
+      '<p class="hint">' + esc(t('ignoreNote')) + '</p>' +
+      '<div id="invOut"></div>' +
+      '<div class="sides sides-invite">' +
+      sidePanelHtml('theirAis', T[lang].inviterSide(fromName), t('inviterSideSub'),
+        state.theirAis, { readonly: true }) +
+      '</div>' +
+      '<p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
+    /* Only the invitee's own panel is editable; the inviter panel is
+       read-only, so nobody can rewrite the other side's selection. */
+    app.querySelectorAll('[data-select]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var side = btn.getAttribute('data-attach');
+        var side = btn.getAttribute('data-select');
         var value = btn.getAttribute('data-value');
         var i = state[side].indexOf(value);
         if (i >= 0) state[side].splice(i, 1);
@@ -471,44 +972,197 @@
         btn.setAttribute('aria-pressed', String(on));
         btn.closest('.aicard').classList.toggle('on', on);
         btn.querySelector('.aicard-state').textContent =
-          on ? '✓ ' + t('attached') : '＋ ' + t('attach');
-        ['myAis', 'theirAis'].forEach(function (s) {
-          var el = app.querySelector('[data-count="' + s + '"]');
-          if (el) el.textContent = T[lang].countOf(state[s].length);
+          on ? '✓ ' + t('selected') : '＋ ' + t('select');
+        ['myAis', 'theirAis'].forEach(function (sd) {
+          var el = app.querySelector('[data-count="' + sd + '"]');
+          if (el) el.textContent = T[lang].countOf(state[sd].length);
         });
         document.getElementById('balanceTop').innerHTML = balanceHtml(state);
-        if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'attach' : 'detach', side + ': ' + value);
+        if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'select' : 'deselect', side + ': ' + value);
       });
     });
     document.getElementById('invAccept').addEventListener('click', function () {
-      var conn = C.acceptInvite(invite, {
-        name: document.getElementById('invName').value.trim(), ais: state.myAis });
-      var conns = loadList('agentlink.connections').filter(function (c) { return c.id !== conn.id; });
+      if (isPausedNow()) {
+        document.getElementById('acceptErr').textContent = t('pausedAccept');
+        return;
+      }
+      var name = document.getElementById('invName').value.trim();
+      var err = document.getElementById('acceptErr');
+      err.textContent = !name ? t('acceptErrName') : !state.myAis.length ? t('acceptErrAi') : '';
+      if (err.textContent) return;
+      var scope = document.getElementById('scopeChoice').value;
+      if (C.SHARE_SCOPES.indexOf(scope) < 0) scope = 'none';
+      var conn;
+      try { conn = C.acceptInvite(invite, { name: name, ais: state.myAis, scope: scope }); }
+      catch (e) { err.textContent = C.isInviteExpired(invite) ? t('expiredBody') : e.message; return; }
+      var conns = loadList('agentlink.connections').filter(function (c) { return c.id !== conn.id && c.inviteId !== conn.inviteId; });
       conns.unshift(conn);
       saveList('agentlink.connections', conns);
       localStorage.setItem('agentlink.myAis', JSON.stringify(conn.to.ais));
       localStorage.setItem('agentlink.theirAis', JSON.stringify(conn.from.ais));
-      localStorage.setItem('agentlink.scopeChoice.' + conn.id, document.getElementById('scopeChoice').value);
+      localStorage.setItem('agentlink.name', name);
+      try {
+        var scopes = loadScopes();
+        scopes[conn.id] = scope;
+        localStorage.setItem(SCOPE_KEY, JSON.stringify(scopes));
+      } catch (e) { /* scope choice is best-effort in beta */ }
       if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_accepted', conn.from.name || '');
       this.disabled = true;
+      document.getElementById('invDecline').disabled = true;
+      var encoded = C.encodeAcceptReceipt(conn, scope);
+      saveReceipt(invite.id, 'a', encoded);
+      var url = receiptUrl('a', encoded);
       document.getElementById('invOut').innerHTML = '<div class="referral"><b>✓ ' +
         esc(t('connectedDone')) + '</b><p>' +
         esc(T[lang].balance((conn.to.ais || []).length, (conn.from.ais || []).length)) + '</p>' +
-        '<p>' + esc(aisText(conn.to)) + ' ⇄ ' + esc(aisText(conn.from)) + '</p>' +
+        '<p>' + esc(T[lang].youNamed(conn.to.name)) + ': ' + esc(aisText(conn.to)) + '<br>' +
+        esc(T[lang].themNamed(conn.from.name)) + ': ' + esc(aisText(conn.from)) + '<br>' +
+        esc(t('yourScope')) + ': ' + esc(scopeTextOf(scope)) + '</p>' +
         '<h3>' + esc(t('nextStepsT')) + '</h3><ul>' + t('nextSteps').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-        '<p><a class="btn" href="./#connections">' + esc(t('connectionsT')) + ' →</a></p></div>';
+        receiptShareHtml(t('receiptT'), t('receiptBody'), url, 'receiptQr') +
+        '<p><a class="btn" href="./#connections">' + esc(t('connectionsT')) + '</a></p></div>';
+      wireReceiptShare('receiptQr', url);
+      document.getElementById('invOut').scrollIntoView({ block: 'nearest' });
     });
     document.getElementById('invDecline').addEventListener('click', function () {
+      if (isPausedNow()) {
+        document.getElementById('acceptErr').textContent = t('pausedAccept');
+        return;
+      }
+      if (!confirmAction(t('confirmDecline'))) return;
+      var declined;
+      try {
+        declined = C.declineInvite(invite, {
+          name: document.getElementById('invName').value.trim() });
+      } catch (e) { declined = invite; }
+      /* Terminal and persisted: reopening this invite stays declined. */
+      saveDeclined(invite);
+      saveList('agentlink.invites', loadList('agentlink.invites').map(function (i) {
+        return i.id === invite.id && i.status === 'pending' ? declined : i;
+      }));
       if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_declined', invite.from.name || '');
-      document.getElementById('invOut').innerHTML =
-        '<p class="scope">' + esc(t('ignoreNote')) + '</p>';
+      this.disabled = true;
+      document.getElementById('invAccept').disabled = true;
+      var declineHtml = '<p class="scope">' + esc(t('declinedDone')) + ' ' + esc(t('ignoreNote')) + '</p>';
+      var durl = null;
+      try {
+        var denc = C.encodeDeclineReceipt(declined);
+        saveReceipt(invite.id, 'd', denc);
+        durl = receiptUrl('d', denc);
+      }
+      catch (e) { declineHtml += '<p class="hint">' + esc(t('declineReceiptNoName')) + '</p>'; }
+      if (durl) declineHtml += receiptShareHtml(t('declineReceiptT'), t('declineReceiptBody'), durl, 'declineQr');
+      document.getElementById('invOut').innerHTML = declineHtml;
+      if (durl) wireReceiptShare('declineQr', durl);
     });
   }
 
+  function renderReceipt(kind, encoded) {
+    /* Kill switch: while paused, a receipt link applies nothing and
+       shows no receipt details. Resume, then open the link again. */
+    if (isPausedNow()) {
+      app.innerHTML = '<article class="letter"><h1>' + esc(t('pausedPill')) + '</h1>' +
+        '<p class="scope">' + esc(t('pausedReceipt')) + '</p>' +
+        '<p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
+      return;
+    }
+    var html;
+    try {
+      if (kind === 'a') {
+        var receipt = C.decodeAcceptReceipt(encoded);
+        var invites = loadList('agentlink.invites');
+        var pending = invites.filter(function (i) {
+          return i.id === receipt.inviteId && i.status === 'pending';
+        })[0];
+        var existing = loadList('agentlink.connections').filter(function (c) {
+          return c.inviteId === receipt.inviteId && c.status !== 'disconnected';
+        })[0];
+        /* An already-completed connection only counts as a match if
+           the receipt really is for it: same inviter name and AIs,
+           same accepter name and AIs. Otherwise nothing is shown. */
+        if (existing && !(receipt.connectionId === existing.id &&
+            C.samePersonFingerprint(receipt.from, existing.from) &&
+            C.samePersonFingerprint(receipt.to, existing.to))) {
+          existing = null;
+        }
+        if (pending) {
+          /* applyAcceptReceipt verifies inviter name AND inviter AIs
+             against the invite before anything completes. */
+          var applied = C.applyAcceptReceipt(pending, receipt);
+          saveList('agentlink.invites', invites.map(function (i) {
+            return i.id === pending.id ? applied.invite : i;
+          }));
+          var conns = loadList('agentlink.connections').filter(function (c) {
+            return c.id !== applied.connection.id && c.inviteId !== applied.connection.inviteId;
+          });
+          conns.unshift(applied.connection);
+          saveList('agentlink.connections', conns);
+          if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_accepted', receipt.to.name || '');
+          existing = applied.connection;
+        }
+        /* Receipt details (names, AIs, scopes) are displayed only
+           after a verified match on this device. No match: no details. */
+        html = existing
+          ? '<h1>✓ ' + esc(t('receiptDoneT')) + '</h1><p>' + esc(t('receiptDoneBody')) + '</p>' +
+            '<p>' + esc(T[lang].youNamed(existing.from.name)) + ': ' + esc(aisText(existing.from)) + '<br>' +
+            esc(T[lang].themNamed(existing.to.name)) + ': ' + esc(aisText(existing.to)) + '<br>' +
+            esc(t('yourScope')) + ': ' + esc(scopeText(existing.id)) + '<br>' +
+            esc(t('theirScope')) + ': ' + esc(scopeTextOf(existing.counterpartScope || 'none')) + '</p>' +
+            '<p><a class="btn" href="./#connections">' + esc(t('connectionsT')) + '</a></p>'
+          : '<h1>' + esc(t('receiptNoMatchT')) + '</h1><p>' + esc(t('receiptNoMatch')) + '</p>' +
+            '<p><a href="./">' + esc(t('backHome')) + '</a></p>';
+      } else {
+        var dreceipt = C.decodeDeclineReceipt(encoded);
+        var dinvites = loadList('agentlink.invites');
+        var dpending = dinvites.filter(function (i) {
+          return i.id === dreceipt.inviteId && i.status === 'pending';
+        })[0];
+        var dMatched = false;
+        if (dpending) {
+          var ddone = C.applyDeclineReceipt(dpending, dreceipt);
+          saveList('agentlink.invites', dinvites.map(function (i) {
+            return i.id === dpending.id ? ddone : i;
+          }));
+          if (window.AgentLinkHub) window.AgentLinkHub.audit('invite_declined', dreceipt.toName || '');
+          dMatched = true;
+        } else {
+          /* Reopening the same decline receipt after it applied:
+             match only if this device holds that declined invite
+             from the same inviter. */
+          dMatched = dinvites.some(function (i) {
+            return i.id === dreceipt.inviteId && i.status === 'declined' &&
+              i.from && i.from.name === dreceipt.fromName &&
+              (!i.to || !i.to.name || i.to.name === dreceipt.toName);
+          });
+        }
+        html = dMatched
+          ? '<h1>' + esc(t('inviteDecline')) + '</h1><p>' + esc(t('declineReceiptDone')) + '</p>' +
+            '<p><a href="./">' + esc(t('backHome')) + '</a></p>'
+          : '<h1>' + esc(t('receiptNoMatchT')) + '</h1><p>' + esc(t('receiptNoMatch')) + '</p>' +
+            '<p><a href="./">' + esc(t('backHome')) + '</a></p>';
+      }
+    } catch (e) {
+      html = '<h1>AgentLink</h1><p>' + esc(t('badLink')) + '</p>' +
+        '<p><a href="./">' + esc(t('backHome')) + '</a></p>';
+    }
+    app.innerHTML = '<article class="letter">' + html + '</article>';
+  }
+
+  var ANCHORS = ['#pricing', '#faq', '#connect', '#connections', '#invite',
+    '#hubTools', '#contextPack', '#secondOpinion', '#governance', '#costTracker'];
+  var currentView = '';
+  function scrollToAnchor(hash) {
+    var el = document.querySelector(hash);
+    if (!el) return;
+    var details = el.closest('details');
+    if (details) details.open = true;
+    el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
   function render() {
     applyChrome();
     var mi = location.hash.match(/#i=([A-Za-z0-9\-_]+)/);
     if (mi) {
+      currentView = 'invite';
       try { renderInvite(C.decodeInvite(mi[1])); return; }
       catch (e) {
         app.innerHTML = '<article class="letter"><h1>AgentLink</h1><p>' + esc(t('badLink')) +
@@ -516,11 +1170,17 @@
         return;
       }
     }
-    renderHome();
-    if (['#pricing', '#connect', '#connections', '#hubTools'].indexOf(location.hash) >= 0) {
-      var el = document.querySelector(location.hash);
-      if (el) el.scrollIntoView();
+    var mr = location.hash.match(/#([ad])=([A-Za-z0-9\-_]+)/);
+    if (mr) { currentView = 'receipt'; renderReceipt(mr[1], mr[2]); return; }
+    /* In-page anchors only scroll: re-rendering would wipe selections,
+       form input, and hub-tool state the user is in the middle of. */
+    if (ANCHORS.indexOf(location.hash) >= 0 && currentView === 'home') {
+      scrollToAnchor(location.hash);
+      return;
     }
+    currentView = 'home';
+    renderHome();
+    if (ANCHORS.indexOf(location.hash) >= 0) scrollToAnchor(location.hash);
   }
   window.addEventListener('hashchange', render);
   render();

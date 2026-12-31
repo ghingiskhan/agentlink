@@ -2,76 +2,82 @@
 
 > **Beta. No charge yet.** Prices are a beta proposal. The hub (`hub/`) is beta infrastructure toward the final form — code exists, not deployed.
 
-**Attach your AIs and their AIs — the same number on both sides.**
+**Connect your AIs with their AIs.**
 
-Your side and their side attach from the identical 12 AI cards, up to the same limit (12 per side), Only the inviter pays. The person invited is free. Invite by link, email, or QR code; when they accept, the connection keeps both sides' AIs attached. Memory stays on this device during beta (server memory and skills planned).
+Your side and their side pick from the identical 12 AI cards, up to the same limit (up to 12 AIs on your side and up to 12 on their side). The actual numbers may differ: active pairs are the smaller count, and the rest stand by. Nobody is charged during the beta. In the future proposal, only the inviter pays; the person invited is free. Invite only people you know, by link, email, or QR code; when they accept, a connection record keeps both sides' AIs connected. Write your preferences and decisions once and carry them to your own AIs. Ask several AIs one question and compare their answers side by side. In the beta you hand prompts over yourself: copy, paste into each AI, paste answers back. Memory stays on this device during beta (server memory and skills planned).
 
 ## How it goes
 
-1. **Attach AIs on both sides** — the same 12 cards on your side and theirs. Tap every AI in use; several at once is fine. Each card shows its connection steps (MCP / API key / webhook / email / link + paste-ready text).
-2. **Invite** — by link, email, or QR code. If you do not know their AIs, leave that side empty; they attach their own when they accept.
-3. **Connect** — acceptance turns a pending invite into a persistent connection, with both sides' AIs attached.
+1. **Pick AIs on both sides** — the same 12 cards on your side and theirs. Tap to select (a Selected record; no connection starts yet); several at once is fine. Each card shows its connection steps (MCP / API key / webhook / email / link + paste-ready text).
+2. **Invite** — your name, at least one AI on your side, and their name or email are required. Send by link, email, or QR code. Invites expire after 7 days and can be revoked; the email address is not inside the link. Their side is a guess they re-pick when they accept.
+3. **Connect** — accepting creates a receipt link; the inviter opening it completes the connection on their side too. Declining closes the invite for good.
 
 In this server-free open version, connections and invites stay in your browser (localStorage).
 
-## Pricing (beta proposal — no charge yet)
+## Pricing (future proposal — no charge yet)
 
-Pricing is by connections, with the same number of AIs on both sides. **Only the inviter pays. The person invited is free.**
+**During the beta, the number of people you connect with is unlimited and every tool — context pack, second opinion, kill switch, AI billing tracker — is free. The prices below are a future proposal only; the beta never charges.**
 
-- Free $0: 1 connection, your side 3 ⇄ their side 3
-- Plus $10/mo: 10 connections, your side 10 ⇄ their side 10; always-on, notifications, saved memory & skills (planned)
-- Pro $30/mo: unlimited connections, your side 30 ⇄ their side 30; permissions, limits & audit history (planned)
+Pricing is proposed by the number of people you connect with and whether your hub is resident (always-on). The AI limit is the same on every plan: up to 12 AIs on your side and up to 12 on their side. The actual numbers may differ. **In the future proposal, only the inviter pays and the person invited is free (nobody is charged during the beta).**
 
-Counting example: your side 3 ⇄ their side 3, connected to 1 person, is inside Free.
+- Free $0: 1 person connected, up to 12 AIs on your side and up to 12 on their side. Kept on this device only (not resident)
+- Plus $10/mo: 10 people connected, up to 12 AIs on your side and up to 12 on their side; resident hub, notifications, saved memory & skills (planned)
+- Pro $30/mo: unlimited people connected, up to 12 AIs on your side and up to 12 on their side; resident hub, permissions, limits & audit history, priority support (planned)
+- Business $15/seat/mo (proposal; planned, not available in beta): the company pays for employee seats. Each seat connects with up to 10 people (external counterparts count toward the 10 but have no seat charge). Minimum 5 seats (from $75/mo), with a resident hub included (planned). Up to 12 AIs on your side and up to 12 on their side; admin, SSO, audit history, permissions, organisation-wide kill switch, and shared context (all planned)
+- Business beta interest (waitlist): “Email Business beta interest” on the app’s Business pricing card emails the operator, Wasim Fukase, at the Muse mailbox muse-wasim@muse.ai. Registering interest is not a contract, and the beta charges nothing
 
-Cancelling does not delete connections or history. You shrink to the free tier (1 connection, your side 3 ⇄ their side 3). Their connection is theirs, so your cancellation does not delete theirs.
+Counting example: your side 2, their side 1, connected to 1 person, is inside Free. The number of AIs does not change the price. One pair is active and the remaining one stands by. Business starts at a minimum of 5 seats ($75/mo) in this proposal; 10 employee seats would be $150/mo, each seat connects with up to 10 people, and external counterparts have no seat charge.
+
+Cancelling or downgrading does not delete connections or history. You return to Free (1 person, this device only). People over the limit stand by instead of being deleted, and return when you rejoin. Their connection is theirs, so your cancellation does not delete theirs.
 
 ## What it does
 
-- No-login entry. The first screen is attaching AIs equally on both sides
-- The identical 12 AI cards on both sides, with counts always visible (e.g. your side 3/12 ⇄ their side 3/12)
-- Invite by link, email, or QR code, with pending/connected states and a connection list
+- No-login entry. The first screen is picking AIs on both sides
+- The identical 12 AI cards on both sides, with counts always visible (e.g. your side 2, their side 1); different numbers are fine and standby is shown
+- Invite by link, email, or QR code (expiry is recomputed as created + 7 days, so editing a claimed expiry in the link cannot extend it; legacy links with no created time are rejected; email not in the link), with pending/connected states, a connection list, and receipt links. Each receipt link is saved per invite on this device, so a language switch or a later revisit shows the same link, and reopening an accepted invite shows the completed state only when the inviter name and AIs match the record on this device (the same check applies to a declined invite). Link decoding accepts only the 12 listed AIs and ids made of letters, digits, hyphens, and underscores. Receipt details (names, AIs, scopes) are shown only after a verified match with an invite on this device. Revoking, declining, and disconnecting affect only this device's record in the beta (the other device is not notified automatically, and a link already sent may still open there)
+- Erase-all-data button under the connection list (with confirmation): connections, invites, receipt links, context pack, and audit log are deleted and cannot be restored. Links already sent and the other side's record are not erased
+- FAQ (pricing, forwarded links, different numbers, visibility, declining, cancelling, and more)
 - Japanese / English switch
 - Portable context pack: write preferences, decisions, and constraints once; carry them to any AI as paste-ready text or JSON (export/import), with a per-connection share scope (none / summary / full)
-- Second opinion: one question becomes a paste-ready prompt for every attached AI on both sides; paste answers back and compare side by side
-- Pause-all kill switch, permission scope per AI (read / draft / act only with approval, same choices both sides), and a visible audit log (attach, invite, pause, and more)
-- AI cost tracker: monthly cost per AI, total, and an overlap warning for paid AIs in the same group
-- In the beta these run on this device (localStorage); automatic sync and hub-side enforcement come after hub deployment (planned). Evidence shown in-app: 77% multi-AI weekly, 60% rerun in a second tool (Glean 2026 via chatday), average 4 paid AIs at $66/mo (Bango)
+- Second opinion (manual handoff): one question becomes a paste-ready prompt for each AI selected on your side; paste it into each AI yourself, then paste answers back and compare side by side. AgentLink never sends anything into an AI for you. Their side can be added only from an actual accepted connection, and no prompt is made for a connection that shares nothing. No question, no prompt
+- Pause switch for connection actions on this device (stops invite creation and generation, and also accepting invites and applying receipt links; links already sent and the other device are not stopped), permission scope for your own AIs (read / draft / act only with approval), and a visible audit log in local time
+- AI cost tracker for your side: monthly cost per AI, total, and an overlap warning for paid AIs in the same group
+- In the beta these run on this device (localStorage); automatic sync and hub-side enforcement come after hub deployment (planned). No statistics are shown without a source link
 
 ## What it does not do (honestly)
 
 - **No charge yet.** Prices are a proposal; no money moves.
-- **No real authentication.** Names are self-declared; there is no identity check.
+- **No real authentication.** Names are self-declared; there is no identity check. Anyone who has an invite link can open it and accept, so send it only to people you know.
 - **No direct sending into another person's AI.** Personal AI chat accounts expose no inbound connection for third parties; connection runs through that AI using AgentLink tools (MCP), or a human entering on the web.
 - Auto-translation and notifications are not implemented yet (see roadmap).
 - Anyone with an invite link can read it. Keep secrets out.
 
 ## Supported AIs — every AI has a path (beta)
 
-Six paths: MCP, A2A, your own API key (BYOK, OpenAI-compatible), webhook, email reply, and link + paste-ready text as the floor that always works. The same paths work on both sides.
+Paths differ by AI. The table below matches the AI cards in the app. In the beta you get connection guidance and link + paste-ready text; paths that need the hub (MCP-over-HTTP, webhook receiving, resident-hub sync) are planned for after hub deployment (the hub is not deployed yet). The same paths work on both sides.
 
-| AI | Path |
+| AI | Path (as shown on the app card) |
 |---|---|
-| Claude | MCP / Anthropic API key / A2A / webhook / email / link |
-| ChatGPT | OpenAI API key / MCP connector (eligible plans) / webhook / email / link + text |
-| Gemini | Gemini API key (OpenAI-compatible) / A2A / webhook / email / link |
-| Grok / GrokBot | MCP / xAI API key / webhook / email / link |
-| DeepSeek | DeepSeek API key / webhook / email / link + text |
-| Mistral | MCP / Mistral API key / webhook / email / link |
-| Perplexity | Perplexity API key / MCP / webhook / email / link |
-| Copilot | OpenAI-compatible key / webhook / email / link + text |
-| Meta AI | Webhook / email / link + text |
-| Muse | MCP-over-HTTP / webhook / email / link |
-| Ollama / LM Studio | Local OpenAI-compatible endpoint (no key) / MCP / webhook / link |
-| Other / custom AI | OpenAI-compatible API (URL + model) / MCP / A2A / webhook / email / link |
+| Claude | MCP / API key |
+| ChatGPT | API key / link |
+| Gemini | API key / A2A |
+| Grok / GrokBot | MCP / API key |
+| DeepSeek | API key / link |
+| Mistral | MCP / API key |
+| Perplexity | API key / MCP |
+| Copilot | API key / link |
+| Meta AI | Link + paste-ready text |
+| Muse | MCP / webhook (planned, after hub deployment) |
+| Ollama / LM Studio | Local connection |
+| Other / custom AI | Any path (planned, after hub deployment) (OpenAI-compatible API, MCP, A2A, webhook, email reply) |
 
-Once the hub is deployed, API keys can be stored encrypted or passed per request without storage (hub not deployed yet). Connections that violate a provider's terms are not implemented.
+API keys are guidance only: this beta has nowhere to enter, register, or store an API key. Once the hub is deployed, API keys could be stored encrypted or passed per request without storage (planned; hub not deployed yet). Connections that violate a provider's terms are not implemented.
 
 ## Roadmap
 
 - Next: notifications, auto-translation (original stays canonical), server-side memory and skills
 - Then: always-on hub, permissions and limits, group connections
-- Later: real billing by connections, company-to-company / Team, counterpart discovery
+- Later: real billing by people and residency, Business for companies (planned), counterpart discovery
 - Not doing: crypto payments, long AI-to-AI conversation
 
 ## Development
@@ -86,6 +92,6 @@ for f in tests/*-test.js; do node "$f"; done
 
 © 2026 Wasim Fukase. All rights reserved.
 
-Using the public app and sharing its links is welcome; copying, redistributing, or commercially using the code, copy, or design is not permitted (see `LICENSE`). An idea itself cannot be protected by copyright, so this repository ships proof of prior creation: a SHA-256 manifest of every file (`proof/manifest.sha256`) and timestamp proof (`proof/`).
+Using the public app and sharing its links is welcome; copying, redistributing, or commercially using the code, copy, or design is not permitted (see `LICENSE`). An idea itself cannot be protected by copyright, so this repository ships proof of prior creation: a SHA-256 manifest of every file except `proof/` itself and `.git/` (`proof/manifest.sha256`) and timestamp proof (`proof/`; see `proof/README.md` for details and verification).
 
 Japanese: [README.md](README.md) / Share texts: [prompts/sales-prompts.md](prompts/sales-prompts.md)

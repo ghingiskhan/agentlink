@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgentLink（ベータ）— あなたのエージェント・ハブ</title>
-<meta name="description" content="Attach AIs equally on both sides: identical 12 cards, same limit, same price per AI. あなた側も相手側も同じ12種・同じ上限。招待はリンク・メール・QR（ベータ、まだ課金されません）。">
+<title>AgentLink（ベータ）— あなたのAIと相手のAIを接続する</title>
+<meta name="description" content="Connect your AIs with their AIs: up to 12 AIs on your side and up to 12 on their side on every plan, numbers may differ. あなたのAIと相手のAIを接続する。全プラン共通であなた側12体まで、相手側も12体まで。招待は知っている相手にリンク・メール・QR（ベータ、まだ課金されません）。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./">Agent<em>Link</em> <span class="beta-badge">ベータ</span></a>
+  <a class="brand" href="./">Agent<em>Link</em> <span class="beta-badge" data-i18n="betaBadgeShort">ベータ</span></a>
   <nav>
+    <a href="#connect" data-i18n="navConnect">AIを選ぶ</a>
     <a href="#pricing" data-i18n="navPricing">料金</a>
-    <a href="#connect" data-i18n="navConnect">AIをつなぐ</a>
+    <a href="#faq" data-i18n="navFaq">よくある質問</a>
   </nav>
   <span class="spacer"></span>
   <button id="langBtn" class="ghost" type="button">EN</button>
@@ -27,6 +28,7 @@
 
 <script src="core.js"></script>
 <script src="qr.js"></script>
+<script src="hub-tools.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
