@@ -13,33 +13,19 @@
   var AI_VALUES = ['Claude', 'ChatGPT', 'Gemini', 'Grok', 'DeepSeek', 'Mistral',
     'Perplexity', 'Copilot', 'Meta AI', 'Muse', 'Ollama / LM Studio', 'Other'];
 
-  /* Original initial marks in recognisable colours (not the AIs'
-     own logos): [initials, background, foreground, corner radius]. */
-  var AI_MARKS = [
-    ['C', '#D97757', '#FFFFFF', '50%'], ['G', '#0E7C66', '#FFFFFF', '50%'],
-    ['Ge', '#4285F4', '#FFFFFF', '14px'], ['Gr', '#171716', '#FFFFFF', '14px'],
-    ['D', '#4D6BFE', '#FFFFFF', '50%'], ['M', '#E85D04', '#FFFFFF', '6px'],
-    ['P', '#20808D', '#FFFFFF', '50%'], ['Co', '#2564CF', '#FFFFFF', '14px'],
-    ['Me', '#0082FB', '#FFFFFF', '50%'], ['Mu', '#2B59C3', '#FFFFFF', '14px'],
-    ['Ol', '#5C5C57', '#FFFFFF', '6px'], ['+', '#E2E2DC', '#3D3D3A', '50%']];
-
-  /* Actual AI logos, locally embedded as inline SVG (simple-icons
-     style paths, nominative use only to identify each AI; no
-     partnership or endorsement implied). Muse and Other keep
-     initial-mark fallbacks. */
-  var AI_LOGOS = [
-    '<g stroke="#D97757" stroke-width="2.7" stroke-linecap="round"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4L4 16.6M7.4 4l9.2 16M16.6 4L7.4 20"/></g>',
-    '<g fill="none" stroke="#111111" stroke-width="1.65"><ellipse cx="12" cy="12" rx="4.1" ry="8.6"/><ellipse cx="12" cy="12" rx="4.1" ry="8.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="4.1" ry="8.6" transform="rotate(120 12 12)"/></g>',
-    '<defs><linearGradient id="gemg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path fill="url(#gemg)" d="M12 1.8c.8 6 4.2 9.4 10.2 10.2-6 .8-9.4 4.2-10.2 10.2C11.2 16.2 7.8 12.8 1.8 12 7.8 11.2 11.2 7.8 12 1.8z"/>',
-    '<rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#111111"/><path fill="#FFFFFF" d="M5 18.6 13.7 5.4h5.1L10.1 18.6zM5.2 5.4h4.4l2.7 3.7-2.4 3.4z"/>',
-    '<path fill="#4D6BFE" d="M2.6 15.2C4.4 8.6 10 4.8 15.6 6.2c3.2.8 5.4 3.2 5.8 6.6-1.9-1.1-3.8-1-5.2.6-2 2.9-5.9 4-9.2 2.6-1.9-.8-3.4-.9-4.4-.8z"/><circle cx="15.8" cy="10.2" r="1.15" fill="#FFFFFF"/><path fill="none" stroke="#4D6BFE" stroke-width="1.5" stroke-linecap="round" d="M17.5 5.2c.4-1.4 1.4-2.4 2.8-2.9M15.4 4.6c-.2-1.5.3-2.8 1.4-3.8"/>',
-    '<g><rect x="4" y="4" width="3.2" height="3.2" fill="#FFD800"/><rect x="10.4" y="4" width="3.2" height="3.2" fill="#FFD800"/><rect x="16.8" y="4" width="3.2" height="3.2" fill="#FFD800"/><rect x="4" y="7.2" width="3.2" height="3.2" fill="#FF8205"/><rect x="7.2" y="7.2" width="3.2" height="3.2" fill="#FF8205"/><rect x="13.6" y="7.2" width="3.2" height="3.2" fill="#FF8205"/><rect x="16.8" y="7.2" width="3.2" height="3.2" fill="#FF8205"/><rect x="7.2" y="10.4" width="9.6" height="3.2" fill="#FA520F"/><rect x="4" y="13.6" width="3.2" height="6.4" fill="#E10500"/><rect x="16.8" y="13.6" width="3.2" height="6.4" fill="#E10500"/></g>',
-    '<g fill="none" stroke="#20808D" stroke-width="2" stroke-linejoin="round"><path d="M12 3v18M4.5 6.5 12 11l7.5-4.5v11L12 13l-7.5 4.5zM4.5 6.5h15"/></g>',
-    '<g fill="none" stroke-width="3.4" stroke-linecap="round"><path stroke="#F9C846" d="M8 18c-3.5-1-5-4.5-3.5-8C6 6.5 9.5 5 12.5 6.5"/><path stroke="#4CAF7D" d="M12.5 6.5C15.5 5 19 6.5 20 10c.8 3-1 6-4 7"/><path stroke="#3B82F6" d="M16 17c-2.5 2-6.5 2-8 1"/><path stroke="#C86DD7" d="M9 9c2-1.5 5-1 6.5 1.5"/></g>',
-    '<defs><linearGradient id="metag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0082FB"/><stop offset="1" stop-color="#7B61FF"/></linearGradient></defs><path fill="none" stroke="url(#metag)" stroke-width="3.1" d="M7.2 17.2c-2.9 0-5.2-2.3-5.2-5.2s2.3-5.2 5.2-5.2c4 0 5.6 10.4 9.6 10.4 2.9 0 5.2-2.3 5.2-5.2s-2.3-5.2-5.2-5.2c-4 0-5.6 10.4-9.6 10.4z"/>',
-    null,
-    '<g fill="none" stroke="#111111" stroke-width="1.9" stroke-linecap="round"><path d="M8.2 2.8v5M15.8 2.8v5M6.8 8.2c0-1.8 10.4-1.8 10.4 0v6.6c0 3.2-2.2 6-5.2 6s-5.2-2.8-5.2-6z"/></g><circle cx="9.6" cy="12" r="1" fill="#111111"/><circle cx="14.4" cy="12" r="1" fill="#111111"/><path stroke="#111111" stroke-width="1.6" stroke-linecap="round" d="M10.2 17.2h3.6"/>',
-    null];
+  /* Official logo files only (see logos/SOURCES.md for the source
+     URL of each file, retrieved 2027-01-01 from the owner's own
+     site / brand CDN; nominative use to identify each AI, no
+     partnership or endorsement). No redrawn approximations.
+     Meta AI and Muse use their official App Store app icons.
+     Only Other (custom AI) is text only. */
+  var AI_LOGOS = ['logos/claude.png', 'logos/chatgpt.png',
+    'logos/gemini.png', 'logos/grok.png', 'logos/deepseek.png',
+    'logos/mistral.png', 'logos/perplexity.png', 'logos/copilot.png',
+    'logos/metaai.jpg', 'logos/muse.jpg',
+    'logos/ollama.png', null];
+  var AI_TEXT_MARKS = [null, null, null, null, null, null, null, null,
+    null, null, null, '+'];
 
   var T = {
     ja: {
@@ -480,11 +466,10 @@
      grid. opts.readonly renders the inviter's side on the accept
      page (tappable to read how it connects, not editable). */
   function aiMarkHtml(i, cls) {
-    var m = AI_MARKS[i];
     if (AI_LOGOS[i]) return '<span class="ai-mark ai-logo' + (cls ? ' ' + cls : '') +
-      '" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">' + AI_LOGOS[i] + '</svg></span>';
-    return '<span class="ai-mark' + (cls ? ' ' + cls : '') + '" aria-hidden="true" style="background:' +
-      m[1] + ';color:' + m[2] + ';border-radius:' + m[3] + '">' + esc(m[0]) + '</span>';
+      '" aria-hidden="true"><img src="' + AI_LOGOS[i] + '" alt="" loading="lazy"></span>';
+    return '<span class="ai-mark ai-text-mark' + (cls ? ' ' + cls : '') +
+      '" aria-hidden="true">' + esc(AI_TEXT_MARKS[i] || '+') + '</span>';
   }
   function sidePanelHtml(side, title, sub, selected, opts) {
     opts = opts || {};
