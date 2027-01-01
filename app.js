@@ -13,6 +13,16 @@
   var AI_VALUES = ['Claude', 'ChatGPT', 'Gemini', 'Grok', 'DeepSeek', 'Mistral',
     'Perplexity', 'Copilot', 'Meta AI', 'Muse', 'Ollama / LM Studio', 'Other'];
 
+  /* Original initial marks in recognisable colours (not the AIs'
+     own logos): [initials, background, foreground, corner radius]. */
+  var AI_MARKS = [
+    ['C', '#D97757', '#FFFFFF', '50%'], ['G', '#0E7C66', '#FFFFFF', '50%'],
+    ['Ge', '#4285F4', '#FFFFFF', '14px'], ['Gr', '#171716', '#FFFFFF', '14px'],
+    ['D', '#4D6BFE', '#FFFFFF', '50%'], ['M', '#E85D04', '#FFFFFF', '6px'],
+    ['P', '#20808D', '#FFFFFF', '50%'], ['Co', '#2564CF', '#FFFFFF', '14px'],
+    ['Me', '#0082FB', '#FFFFFF', '50%'], ['Mu', '#2B59C3', '#FFFFFF', '14px'],
+    ['Ol', '#5C5C57', '#FFFFFF', '6px'], ['+', '#E2E2DC', '#3D3D3A', '50%']];
+
   var T = {
     ja: {
       tagline: 'あなたのAIと相手のAIを接続する。',
@@ -45,9 +55,17 @@
       confirmErase: 'この端末のInvitePairデータをすべて消します。接続・招待・完了リンク・好みのメモ・AIの答え比べ・記録が消え、元に戻せません。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。続けますか？',
       features: [['#contextPack','好みを1回書く'],['#secondOpinion','AIの答えを比べる'],['#governance','全部止める・記録'],['#costTracker','AIの月額を見る']],
       youSide: 'あなた側', themSide: '相手側',
-      sideSub: '使っているAIをタップして選択。複数同時で大丈夫です。タップは選択の記録で、まだ接続は始まりません。',
-      theirSub: '相手が使っていそうなAIをタップ（推測です）。分からなければ空のままで大丈夫です。相手が受けるときに、自分で選び直します。',
+      sideSub: '使っているAIをタップ。選択できて、つなぎ方も下に出ます。複数同時で大丈夫です。まだ接続は始まりません。',
+      theirSub: '相手が使っていそうなAIをタップ（推測です）。つなぎ方も下に出ます。分からなければ空のままで大丈夫です。',
       select: '選ぶ', selected: '選択中', stepsToggle: 'つなぎ方',
+      howClose: '閉じる', howSelect: '選択する', howDeselect: '選択を外す',
+      howCopy: function (n) { return n + 'に貼る文をコピー'; },
+      howSelectedNow: '選択中です。まだ接続は始まっていません。',
+      howNotSelected: 'まだ選択していません。',
+      howStepsButton: ['上のタイルをタップして選択中にする', '今は「貼る文をコピー」して、そのAIに貼る', 'サーバー版では、そのAIのアカウントで許可するだけ'],
+      howStepsPaste: ['上のタイルをタップして選択中にする', '「貼る文をコピー」して、そのAIに貼る', '答えをInvitePairに戻して比べる'],
+      howStepsInvite: ['上のタイルをタップして選択中にする', '知っている相手に招待を送る（相手は無料）', 'サーバー版では、相手が受けるだけで自動でつながる'],
+      howStepsPc: ['詳しい人向けです。一般の方は選ばなくて大丈夫です', '自分のPCで動くAIを使う場合だけ選択する'],
       countOf: function (n) { return n + ' / ' + LIMIT + '体'; },
       balanceNote: function (a, b) {
         var ps = C.pairSummary(a, b);
@@ -204,9 +222,17 @@
       confirmErase: 'Erase all InvitePair data on this device? Connections, invites, completion links, preferences note, compared answers, and the record will be deleted and cannot be restored. Links already sent may still open on the other device, and their record is not erased. Continue?',
       features: [['#contextPack','Write preferences once'],['#secondOpinion','Compare AI answers'],['#governance','Pause all · record'],['#costTracker','See AI monthly costs']],
       youSide: 'Your side', themSide: 'Their side',
-      sideSub: 'Tap every AI you use. Several at once is fine. This only records your choice; nothing connects yet.',
-      theirSub: 'Tap the AIs they probably use (a guess). If you do not know, leave it empty — they pick their own when they accept.',
+      sideSub: 'Tap the AIs you use. Tapping selects it and shows how it connects below. Several at once is fine; nothing connects yet.',
+      theirSub: 'Tap the AIs they probably use (a guess); how it connects shows below. If you do not know, leave it empty.',
       select: 'Select', selected: 'Selected', stepsToggle: 'How it connects',
+      howClose: 'Close', howSelect: 'Select', howDeselect: 'Deselect',
+      howCopy: function (n) { return 'Copy text to paste into ' + n; },
+      howSelectedNow: 'Selected. Nothing is connected yet.',
+      howNotSelected: 'Not selected yet.',
+      howStepsButton: ['Tap the tile above to select it', 'For now, copy the paste-ready text into that AI', 'Server version: just approve in that AI’s account'],
+      howStepsPaste: ['Tap the tile above to select it', 'Copy the paste-ready text into that AI', 'Bring the answer back to InvitePair to compare'],
+      howStepsInvite: ['Tap the tile above to select it', 'Invite someone you know (free for them)', 'Server version: they accept and it connects automatically'],
+      howStepsPc: ['For technical users. Most people can skip this', 'Select it only if you run an AI on your own PC'],
       countOf: function (n) { return n + ' / ' + LIMIT + ' AIs'; },
       balanceNote: function (a, b) { var ps=C.pairSummary(a,b); var base='The limit is up to '+LIMIT+' on your side and up to '+LIMIT+' on their side. Different numbers are fine. '; if(!a||!b)return base+'Pick at least one on each side.'; if(a===b)return base+'All '+ps.active+' pair(s) match.'; var st=ps.standbyMine?ps.standbyMine+' on your side':ps.standbyTheirs+' on their side'; return base+'Matching pairs: '+ps.active+'. '+st+' wait until the other side adds more.'; },
       balance: function (a, b) { return 'Your side ' + a + ', their side ' + b + ' (up to ' + LIMIT + ' on your side and up to ' + LIMIT + ' on their side)'; },
@@ -430,9 +456,16 @@
     else fail();
   }
 
-  /* One side panel: identical 12 cards and the same limit on both
-     sides; the selected counts may differ. opts.readonly renders the
-     inviter's side on the accept page (visible, not editable). */
+  /* One side panel: identical 12 compact logo tiles and the same
+     limit on both sides; the selected counts may differ. Tapping a
+     tile selects it and opens the how-to-connect panel under the
+     grid. opts.readonly renders the inviter's side on the accept
+     page (tappable to read how it connects, not editable). */
+  function aiMarkHtml(i, cls) {
+    var m = AI_MARKS[i];
+    return '<span class="ai-mark' + (cls ? ' ' + cls : '') + '" aria-hidden="true" style="background:' +
+      m[1] + ';color:' + m[2] + ';border-radius:' + m[3] + '">' + esc(m[0]) + '</span>';
+  }
   function sidePanelHtml(side, title, sub, selected, opts) {
     opts = opts || {};
     return '<section class="side-panel" data-side="' + side + '" aria-label="' + esc(title) + '">' +
@@ -442,18 +475,85 @@
       '<div class="aigrid">' + t('aiCards').map(function (card, i) {
         var value = AI_VALUES[i];
         var on = selected.indexOf(value) >= 0;
-        return '<div class="aicard' + (on ? ' on' : '') + '">' +
-          '<button type="button" class="aicard-main"' +
-          (opts.readonly ? ' disabled aria-disabled="true"' : ' data-select="' + side + '"') +
-          ' data-value="' + esc(value) + '" aria-pressed="' + on + '">' +
-          '<span class="aicard-mono" aria-hidden="true">' + esc(value.slice(0, 2)) + '</span>' +
+        return '<button type="button" class="aicard' + (on ? ' on' : '') + '"' +
+          (opts.readonly ? ' data-how-only="' + side + '"' : ' data-select="' + side + '"') +
+          ' data-value="' + esc(value) + '" data-index="' + i + '" aria-pressed="' + on + '"' +
+          ' aria-label="' + esc(card[0]) + (on ? ' ✓ ' + esc(t('selected')) : '') + '">' +
+          '<span class="aicard-check" aria-hidden="true">✓</span>' +
+          aiMarkHtml(i) +
           '<span class="aicard-name">' + esc(card[0]) + '</span>' +
-          '<span class="aicard-path">' + esc(card[1]) + '</span>' +
-          '<span class="aicard-state">' + (on ? '✓ ' + esc(t('selected')) : '＋ ' + esc(t('select'))) + '</span>' +
-          '</button>' +
-          '<details class="aicard-steps"><summary>' + esc(t('stepsToggle')) + '</summary>' +
-          '<p>' + esc(card[2]) + '</p></details></div>';
-      }).join('') + '</div></section>';
+          '</button>';
+      }).join('') + '</div>' +
+      '<div class="ai-how" data-how-panel="' + side + '" hidden></div></section>';
+  }
+  function howStepsFor(i) {
+    if (i <= 3) return t('howStepsButton');
+    if (i === 9) return t('howStepsInvite');
+    if (i === 10) return t('howStepsPc');
+    return t('howStepsPaste');
+  }
+  function pasteTextFor(name) {
+    return lang === 'ja'
+      ? 'こんにちは。私はInvitePairで、知っている相手とお互いのAIをつなごうとしています。まず、私の好みや進め方を聞いてください。'
+      : 'Hello. I am using InvitePair to connect with someone I know through our AIs. First, please ask me about my preferences and how I like to work.';
+  }
+  /* Tile clicks: select/deselect + open the how-to panel under that
+     side's grid. afterChange(side, value, on) refreshes counts etc. */
+  function wireAiTiles(state, afterChange) {
+    function showHow(panel, side, i, editable) {
+      var card = t('aiCards')[i];
+      var value = AI_VALUES[i];
+      var on = state[side].indexOf(value) >= 0;
+      panel.hidden = false;
+      panel.innerHTML =
+        '<div class="ai-how-head">' + aiMarkHtml(i, 'ai-mark-sm') +
+        '<div class="ai-how-title"><b>' + esc(card[0]) + '</b>' +
+        '<span class="ai-how-path">' + esc(card[1]) + '</span></div>' +
+        '<button type="button" class="ai-how-close" data-how-close aria-label="' + esc(t('howClose')) + '">×</button></div>' +
+        '<p class="ai-how-state">' + (on ? '✓ ' : '') + esc(on ? t('howSelectedNow') : t('howNotSelected')) + '</p>' +
+        '<ol class="ai-how-steps">' + howStepsFor(i).map(function (x) {
+          return '<li>' + esc(x) + '</li>';
+        }).join('') + '</ol>' +
+        '<p class="ai-how-note">' + esc(card[2]) + '</p>' +
+        '<div class="actions ai-how-actions">' +
+        '<button type="button" class="btn" data-how-copy>' + esc(T[lang].howCopy(card[0])) + '</button>' +
+        (editable ? '<button type="button" class="btn plain" data-how-toggle>' +
+          esc(on ? t('howDeselect') : t('howSelect')) + '</button>' : '') +
+        '</div>';
+      panel.querySelector('[data-how-close]').addEventListener('click', function () {
+        panel.hidden = true; panel.innerHTML = '';
+      });
+      panel.querySelector('[data-how-copy]').addEventListener('click', function () {
+        copyText(pasteTextFor(card[0]), this);
+      });
+      var toggle = panel.querySelector('[data-how-toggle]');
+      if (toggle) toggle.addEventListener('click', function () {
+        var tile = app.querySelector('[data-select="' + side + '"][data-value="' + value + '"]');
+        if (tile) tile.click();
+      });
+    }
+    app.querySelectorAll('[data-select], [data-how-only]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var editable = btn.hasAttribute('data-select');
+        var side = btn.getAttribute(editable ? 'data-select' : 'data-how-only');
+        var value = btn.getAttribute('data-value');
+        var i = Number(btn.getAttribute('data-index'));
+        if (editable) {
+          var at = state[side].indexOf(value);
+          if (at >= 0) state[side].splice(at, 1);
+          else if (state[side].length < LIMIT) state[side].push(value);
+          var on = state[side].indexOf(value) >= 0;
+          btn.setAttribute('aria-pressed', String(on));
+          btn.classList.toggle('on', on);
+          btn.setAttribute('aria-label',
+            t('aiCards')[i][0] + (on ? ' ✓ ' + t('selected') : ''));
+          afterChange(side, value, on);
+        }
+        var section = btn.closest('.side-panel');
+        var panel = section && section.querySelector('[data-how-panel]');
+        if (panel) showHow(panel, side, i, editable);
+      });
+    });
   }
   function balanceHtml(state) {
     var a = state.myAis.length, b = state.theirAis.length;
@@ -688,22 +788,10 @@
       if (note) note.textContent = paused ? t('pausedNote') : '';
     }
     refreshHub(); syncPaused();
-    app.querySelectorAll('[data-select]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var side = btn.getAttribute('data-select');
-        var value = btn.getAttribute('data-value');
-        var i = state[side].indexOf(value);
-        if (i >= 0) state[side].splice(i, 1);
-        else if (state[side].length < LIMIT) state[side].push(value);
-        var on = state[side].indexOf(value) >= 0;
-        btn.setAttribute('aria-pressed', String(on));
-        btn.closest('.aicard').classList.toggle('on', on);
-        btn.querySelector('.aicard-state').textContent =
-          on ? '✓ ' + t('selected') : '＋ ' + t('select');
-        refresh();
-        if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'select' : 'deselect', side + ': ' + value);
-        refreshHub();
-      });
+    wireAiTiles(state, function (side, value, on) {
+      refresh();
+      if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'select' : 'deselect', side + ': ' + value);
+      refreshHub();
     });
     document.getElementById('inviteCreateBtn').addEventListener('click', function () {
       if (window.AgentLinkHub && window.AgentLinkHub.isPaused()) { syncPaused(); return; }
@@ -993,25 +1081,13 @@
       '<p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
     /* Only the invitee's own panel is editable; the inviter panel is
        read-only, so nobody can rewrite the other side's selection. */
-    app.querySelectorAll('[data-select]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var side = btn.getAttribute('data-select');
-        var value = btn.getAttribute('data-value');
-        var i = state[side].indexOf(value);
-        if (i >= 0) state[side].splice(i, 1);
-        else if (state[side].length < LIMIT) state[side].push(value);
-        var on = state[side].indexOf(value) >= 0;
-        btn.setAttribute('aria-pressed', String(on));
-        btn.closest('.aicard').classList.toggle('on', on);
-        btn.querySelector('.aicard-state').textContent =
-          on ? '✓ ' + t('selected') : '＋ ' + t('select');
-        ['myAis', 'theirAis'].forEach(function (sd) {
-          var el = app.querySelector('[data-count="' + sd + '"]');
-          if (el) el.textContent = T[lang].countOf(state[sd].length);
-        });
-        document.getElementById('balanceTop').innerHTML = balanceHtml(state);
-        if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'select' : 'deselect', side + ': ' + value);
+    wireAiTiles(state, function (side, value, on) {
+      ['myAis', 'theirAis'].forEach(function (sd) {
+        var el = app.querySelector('[data-count="' + sd + '"]');
+        if (el) el.textContent = T[lang].countOf(state[sd].length);
       });
+      document.getElementById('balanceTop').innerHTML = balanceHtml(state);
+      if (window.AgentLinkHub) window.AgentLinkHub.audit(on ? 'select' : 'deselect', side + ': ' + value);
     });
     document.getElementById('invAccept').addEventListener('click', function () {
       if (isPausedNow()) {
