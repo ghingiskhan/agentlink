@@ -18,11 +18,11 @@
       tagline: 'あなたのAIと相手のAIを接続する。',
       footLimits: 'ベータ版です。まだ課金されません。この公開版はサーバーもアカウントもありません。接続と招待はこの端末に保存され、招待リンクを知っている人は中身を読めます。秘密の内容は入れないでください。',
       navPricing: '料金', navFaq: 'よくある質問', navConnect: 'AIを選ぶ', betaBadgeShort: 'ベータ',
-      heroH: ['あなたのAIと相手のAIを', '接続する。'],
+      heroH: ['知っている相手と、', 'お互いのAIをつなぐ。'],
       betaBadge: 'ベータ版 · まだ課金されません',
-      heroPain: 'AIごとに、好みや決めたことを説明し直していませんか。1回書けば自分のAIへ持ち運べ、質問は複数のAIに聞いて答えを横に並べて比べられます。',
-      heroConnectNote: 'ベータで「接続」とは、両側のAIを記録し、文をコピーして自分で貼る手渡しまでです。相手のAIへの直接送信はまだありません。',
-      heroSub: '知っている相手をリンク・メール・QRコードで招待。両側とも同じ12種から同じ上限まで選べ、実際に選ぶ数は違って大丈夫です。ランダムな相手とはつながりません。',
+      heroPain: '結果は3つです。自分の好みを毎回AIに説明し直さなくてよい。同じ質問を複数のAIに聞いて答えを比べられる。知っている相手と、お互いのAIを使える。',
+      heroConnectNote: '今のベータでできるのは、招待と、コピーして貼るだけの文を作ることです。AI同士が自動で話す機能は、サーバー版で入れます。',
+      heroSub: 'やり方は3つだけです。1. 自分が使うAIを選ぶ。2. 知っている相手を招待する。3. 相手が受けて、自分のAIを選ぶ。知らない人とはつながりません。',
       heroCta: '自分のAIを選ぶ', heroCta2: '料金を見る',
       payerLine: 'ベータ中は誰も課金されません。将来の案では、払うのは招待する側だけです。誘われた人は無料です。',
       businessCta: 'Businessベータ関心をメール',
@@ -36,18 +36,18 @@
       proMailBody: 'InvitePair Proベータに関心があります。\nお名前：\n接続したい相手の人数の目安：\n使っているAI：\n使い方の想定：\n',
       revisitMismatchT: 'この招待は確認できません',
       revisitMismatchBody: 'この端末の記録と、招待した人の名前・AIが一致しないため、詳細は表示しません。送った人に新しい招待を送ってもらってください。',
-      pausedAccept: 'キルスイッチで全接続を一時停止中です。再開するまで、この招待を受けることも断ることもできません。トップに戻って一時停止を解除してください。',
-      pausedReceipt: 'キルスイッチで全接続を一時停止中です。再開するまで受付リンクは反映されません。トップに戻って一時停止を解除してから、このリンクをもう一度開いてください。',
+      pausedAccept: '全部止めるボタンで全接続を一時停止中です。再開するまで、この招待を受けることも断ることもできません。トップに戻って一時停止を解除してください。',
+      pausedReceipt: '全部止めるボタンで全接続を一時停止中です。再開するまで完了リンクは反映されません。トップに戻って一時停止を解除してから、このリンクをもう一度開いてください。',
       receiptNoMatchT: 'ここでは完了できません',
-      completedAlready: 'この招待はすでに受け済みです。受付リンクはこの端末に保存されているので、言語を切り替えても、後から開き直しても同じリンクを返せます。',
-      eraseT: 'この端末のデータ', eraseBody: '接続・招待・受付リンク・文脈パック・記録など、この端末に保存されたInvitePairのデータをすべて消せます。',
+      completedAlready: 'この招待はすでに受け済みです。完了リンクはこの端末に保存されているので、言語を切り替えても、後から開き直しても同じリンクを返せます。',
+      eraseT: 'この端末のデータ', eraseBody: '接続・招待・完了リンク・好みのメモ・記録など、この端末に保存されたInvitePairのデータをすべて消せます。',
       eraseBtn: 'この端末のデータをすべて消す',
-      confirmErase: 'この端末のInvitePairデータをすべて消します。接続・招待・受付リンク・文脈パック・セカンドオピニオン・記録が消え、元に戻せません。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。続けますか？',
-      features: [['#contextPack','持ち運び文脈パック'],['#secondOpinion','セカンドオピニオン'],['#governance','キルスイッチ'],['#costTracker','AI課金トラッカー']],
+      confirmErase: 'この端末のInvitePairデータをすべて消します。接続・招待・完了リンク・好みのメモ・AIの答え比べ・記録が消え、元に戻せません。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。続けますか？',
+      features: [['#contextPack','好みを1回書く'],['#secondOpinion','AIの答えを比べる'],['#governance','全部止める・記録'],['#costTracker','AIの月額を見る']],
       youSide: 'あなた側', themSide: '相手側',
       sideSub: '使っているAIをタップして選択。複数同時で大丈夫です。タップは選択の記録で、まだ接続は始まりません。',
       theirSub: '相手が使っていそうなAIをタップ（推測です）。分からなければ空のままで大丈夫です。相手が受けるときに、自分で選び直します。',
-      select: '選ぶ', selected: '選択中', stepsToggle: '手順（ベータ・予定）',
+      select: '選ぶ', selected: '選択中', stepsToggle: 'つなぎ方',
       countOf: function (n) { return n + ' / ' + LIMIT + '体'; },
       balanceNote: function (a, b) {
         var ps = C.pairSummary(a, b);
@@ -69,7 +69,7 @@
       inviteErrEmail: '相手のメールの形式を確認してください（例：name@example.com）。',
       continueInvite: '招待へ進む', continuePending: '招待を続ける',
       inviterAis: function (n) { return n + 'さんのAI'; },
-      yourScope: 'あなたの共有範囲', theirScope: '相手の共有範囲（受付リンクの申告）',
+      yourScope: 'あなたの共有範囲', theirScope: '相手の共有範囲（完了リンクの申告）',
       connectedWith: function (n) { return n + 'さんと接続'; },
       youNamed: function (n) { return 'あなた（' + n + '）'; },
       themNamed: function (n) { return '相手（' + n + '）'; },
@@ -78,14 +78,14 @@
       revoke: '招待を取り消す', revokedNote: 'この端末の記録では招待を取り消しました。ただしベータにはサーバーがないため、すでに送ったリンクは相手の端末で開けてしまう可能性があります。送らないこと、または相手に使わないよう伝えることが確実です。',
       confirmRevoke: 'この端末の記録だけを取り消します。すでに送ったリンクは、相手の端末では開ける可能性があります。続けますか？',
       confirmDisconnect: 'この端末の記録だけを切断します。相手の端末の記録は消えず、相手へ自動で伝わりません。続けますか？',
-      confirmDecline: 'この端末では断ったことになります。招待した人へは自動で伝わりません（伝える場合は受付リンクを返してください）。この端末では後から受けられません。続けますか？',
+      confirmDecline: 'この端末では断ったことになります。招待した人へは自動で伝わりません（伝える場合は完了リンクを返してください）。この端末では後から受けられません。続けますか？',
       disconnect: '接続を切る', disconnectedSt: '切断済み（この端末）',
       scopeLabel: '相手に見せる範囲',
       inviteCreate: '招待リンクとQRを作る', inviteReady: '招待ができました。リンクかQRを送ってください。',
       inviteMail: 'メールで送る', copy: 'リンクをコピー', copied: 'コピーしました',
       copyFail: 'コピーできませんでした。長押しでコピーしてください',
       connectionsT: 'あなたの接続', noConnections: 'まだ接続はありません。上の招待から始められます。',
-      pending: '招待中（返事待ち）', acceptedSt: '接続済み', someone: '誰か', pausedPill: '一時停止中', pausedNote: '全接続を一時停止中です。再開すると招待を作れます。招待を受けることと受付リンクの反映も止まっています。',
+      pending: '招待中（返事待ち）', acceptedSt: '接続済み', someone: '誰か', pausedPill: '一時停止中', pausedNote: '全接続を一時停止中です。再開すると招待を作れます。招待を受けることと完了リンクの反映も止まっています。',
       inviteFrom: 'さんからの招待', inviteAccept: '受けてつながる', inviteDecline: '断る',
       inviterSide: function (n) { return n + 'さん側（招待した側）'; },
       inviterSideSub: '招待した側が選んだAIです。ここでは変えられません。',
@@ -95,8 +95,8 @@
       declinedDone: 'この端末では断りました。招待した人へは自動で伝わりません。この端末では、この招待はもう受けられません。',
       acceptErrName: 'あなたの名前を入れてください。',
       acceptErrAi: 'あなたのAIを1体以上選んでください。',
-      receiptT: '受付リンクを相手に返してください',
-      receiptBody: 'このベータにはサーバーがないため、招待した側の端末では自動で完了しません。下のリンクかQRコードを招待した人に返し、その人が開くと、相手側でも接続が完了します。',
+      receiptT: 'あと1回だけ、招待した人に送ってください',
+      receiptBody: 'サーバー版では自動で完了します。今のベータだけ、招待した人に下の文を送ってください。その人が開くと、両側で完了します。送る文には説明が入っています。',
       declineReceiptT: '断ったことを伝えるリンク（任意）',
       declineReceiptBody: '送らなくても大丈夫です。送る場合は下のリンクを招待した人に返してください。開くと、相手側で招待が終了します。',
       receiptDoneT: '接続が完了しました',
@@ -110,7 +110,7 @@
       scopeChoiceT: '相手に見せる範囲（既定は「何も見せない」。ベータでは選択の記録まで）',
       scopeChoices: ['何も見せない（既定）', '要約だけ見せる（好み・進め方）', '全部見せる'],
       nextStepsT: 'つながりました。次に起きること',
-      nextSteps: ['下の受付リンクを招待した人に返してください。その人が開くと相手側でも完了します。自動通知や相手のAIへの直接送信は、ベータではまだありません', '共有範囲の選択は記録だけです。文脈パックの中身が自動で相手へ送られることはありません', 'セカンドオピニオンは手渡しです。質問の文をコピーして各AIへ自分で貼り、答えを貼り返して横に並べて比べます', '接続の記録はこの端末に残ります。後から接続一覧で切断できます'],
+      nextSteps: ['サーバー版では自動で完了します。今のベータだけ、下の説明入りの文を招待した人に送ってください','相手に見せる範囲は、まだ記録だけです。好みのメモが自動で送られることはありません','同じ質問を複数のAIに聞くときは、文をコピーして貼り、答えを戻して比べます','記録はこの端末に残ります。後から切断できます'],
       ignoreNote: '断るのも、無視するのも自由です。どちらも費用はかかりません。',
       connectedDone: 'つながりました', backHome: 'トップに戻る',
       inviteNextT: '次の相手も招待しますか？',
@@ -119,54 +119,54 @@
       badLink: 'このリンクは読めませんでした。送った人に、もう一度リンクを送ってもらってください。',
       yourNameL: 'あなたの名前', aiOther: 'その他',
       pricingT: '料金（将来の料金案・未確定、まだ課金されません）',
-      pricingBetaLine: 'ベータ中は、接続する相手の人数は無制限で、文脈パック・セカンドオピニオン・キルスイッチ・AI課金トラッカーの全ツールが無料です。下の料金は将来の案で、ベータ中に課金されることはありません。',
-      pricingNote: '料金は「接続する相手の人数」と「常駐かどうか」で決まる案です。AIの数は全プラン共通で、あなた側12体まで、相手側も12体までです。実際に選ぶ数は、両側で違って大丈夫です。将来の案では、払うのは招待する側だけです。誘われた人は無料です（ベータ中は誰も課金されません）。',
+      pricingBetaLine: 'ベータ中は、接続する相手の人数は無制限で、好みのメモ・AIの答え比べ・全部止めるボタン・AIの月額一覧の全ツールが無料です。下の料金は将来の案で、ベータ中に課金されることはありません。',
+      pricingNote: '料金は「接続する相手の人数」と「いつでも動くかどうか」で決まる案です。AIの数は全プラン共通で、あなた側12体まで、相手側も12体までです。実際に選ぶ数は、両側で違って大丈夫です。将来の案では、払うのは招待する側だけです。誘われた人は無料です（ベータ中は誰も課金されません）。',
       downgradeNote: '解約・ダウングレードしても接続と履歴は消えません。Free（接続する相手1人まで、この端末だけ）に戻るだけです。AIは全プラン共通で、あなた側12体まで、相手側も12体までです。人数の上限を超えた相手は待機になり、消えずに残ります。再加入すると待機が解けます。相手側の接続は相手のものなので、あなたの解約で相手まで消えません。',
       plans: [
-        ['Free', '$0', 'まず1人と接続する', ['接続する相手1人まで', 'あなた側12体まで、相手側も12体まで', 'この端末だけに保存（常駐なし）', '招待リンク・メール・QR']],
-        ['Plus', '$10/月', '常駐ハブを使う人へ', ['接続する相手10人まで', 'あなた側12体まで、相手側も12体まで', '常駐ハブ・通知（予定）', '記憶とスキルの保存（予定）']],
-        ['Pro', '$30/月', 'AI接続の窓口にする人へ', ['接続する相手は無制限', 'あなた側12体まで、相手側も12体まで', '常駐ハブ（予定）', '権限と上限・監査履歴（予定）', '優先サポート（予定）']],
-        ['Business', '$15/席・月（案）', '会社で使う人へ（予定・ベータでは使えません）', ['会社が従業員の席の分を払う案', '1席で接続できる相手は10人まで（案、外部も人数に含む）', '最低5席から（案、月$75から）', '常駐ハブ込み（予定）', '外部の相手は無料（席料金なし）', 'あなた側12体まで、相手側も12体まで', '管理者・SSO・監査履歴（予定）', '権限・組織全体のキルスイッチ（予定）', '共有コンテキスト（予定）']]],
+        ['Free', '$0', 'まず1人と接続する', ['接続する相手1人まで', 'あなた側12体まで、相手側も12体まで', 'この端末だけに保存（サーバーなし）', '招待リンク・メール・QR']],
+        ['Plus', '$10/月', 'いつでも動くサーバーを使う人へ', ['接続する相手10人まで', 'あなた側12体まで、相手側も12体まで', 'いつでも動くサーバー・通知（予定）', '記憶とスキルの保存（予定）']],
+        ['Pro', '$30/月', 'AI接続の窓口にする人へ', ['接続する相手は無制限', 'あなた側12体まで、相手側も12体まで', 'いつでも動くサーバー（予定）', '権限と上限・監査履歴（予定）', '優先サポート（予定）']],
+        ['Business', '$15/席・月（案）', '会社で使う人へ（予定・ベータでは使えません）', ['会社が従業員の席の分を払う案', '1席で接続できる相手は10人まで（案、外部も人数に含む）', '最低5席から（案、月$75から）', 'いつでも動くサーバー込み（予定）', '外部の相手は無料（席料金なし）', 'あなた側12体まで、相手側も12体まで', '管理者・SSO・監査履歴（予定）', '権限・組織全体の全部止めるボタン（予定）', '共有する好みのメモ（予定）']]],
       countExampleT: '数え方の例（案）',
       countExample: 'あなた側2体、相手側1体、相手1人と接続中ならFreeの範囲です。AIの数では料金は変わりません。数が違っても大丈夫で、実際に組み合うのは1組、残りの1体は待機します。相手が2人になったらPlusの範囲です。将来の案では、払うのは招待する側だけです。誘われた人は無料です。Businessは最低5席（月$75）からの案で、従業員10席なら月$150、1席で接続できる相手は10人まで、外部の相手の席料金はかかりません。',
       currencyNote: '月額は世界共通の案として米ドルで表示しています。実際の請求通貨はまだ未確定です。ベータ中は課金されません。',
-      connectT: 'AIごとの接続経路（ベータ）',
-      connectLede: 'カードをタップするのは「選択中」の記録です。今すぐ相手のAIへ直接送信できるわけではありません。各AIには具体的な経路があります。MCP、A2A、自分のAPIキー（BYOK）、Webhook、メール、そして最後の砦としてリンク＋貼り付け文です。APIキーについては登録方法の案内だけです。このベータではAPIキーを入力・登録・保存する場所はありません。',
+      connectT: 'AIへのつなぎ方',
+      connectLede: '難しい設定は求めません。今のベータでは、AIに貼る文をコピーして使います。サーバー版では、各AIのアカウントで許可するだけ、または招待を受けるだけでつなげる形を目指します。まだAI同士は自動で話しません。',
       aiCards: [
-        ['Claude', 'MCP / APIキー（予定）', '【ベータ：案内のみ】MCPサーバー（mcp-server）を追加する方法と、AnthropicのAPIキーの登録方法を案内します。ベータでは登録・接続できません。'],
-        ['ChatGPT', 'APIキー / リンク（予定）', '【ベータ：案内のみ】OpenAIのAPIキーの登録方法を案内します。ベータでは登録できません。今使えるのはリンク＋貼り付け文の手渡しです。'],
-        ['Gemini', 'APIキー / A2A（予定）', '【ベータ：案内のみ】Google AI StudioのAPIキーの登録方法（OpenAI互換口）を案内します。ベータでは登録できません。A2A（tasks/send）での直接接続は予定で、まだ使えません。'],
-        ['Grok / GrokBot', 'MCP / APIキー（予定）', '【ベータ：案内のみ】MCP接続と、xAIのAPIキーの登録方法を案内します。ベータでは登録・接続できません。'],
-        ['DeepSeek', 'APIキー / リンク（予定）', '【ベータ：案内のみ】DeepSeekのAPIキーの登録方法を案内します。ベータでは登録できません。今使えるのはリンク＋貼り付け文の手渡しです。'],
-        ['Mistral', 'MCP / APIキー（予定）', '【ベータ：案内のみ】MCP接続と、MistralのAPIキーの登録方法を案内します。ベータでは登録・接続できません。'],
-        ['Perplexity', 'APIキー / MCP（予定）', '【ベータ：案内のみ】PerplexityのAPIキーの登録方法とMCP接続を案内します。ベータでは登録・接続できません。'],
-        ['Copilot', 'APIキー / リンク（予定）', '【ベータ：案内のみ】OpenAI互換のAPIキーの登録方法を案内します。ベータでは登録できません。今使えるのはリンク＋貼り付け文の手渡しです。'],
-        ['Meta AI', 'リンク＋貼り付け文', '【ベータ：手渡し】リンクを開き、貼り付け文をMeta AIに自分で貼って、回答を貼り返します。自動送信はありません。'],
-        ['Muse', 'MCP / Webhook（hub配置後の予定）', '【ベータ：予定】hub配置後、MCP-over-HTTP（/mcp）にAIトークンで接続するか、Webhookで通知を受け取る予定です（ベータでは未接続）。'],
-        ['Ollama / LM Studio', 'ローカル接続（予定）', '【ベータ：案内のみ】自分のPCの http://localhost:11434/v1（Ollama）等の登録方法を案内します。ベータでは登録できません。キー不要の予定です。'],
-        ['その他・自作AI', '何でも接続（hub配置後の予定）', '【ベータ：予定】hub配置後、OpenAI互換API（URL＋モデル名）、MCP、A2A、Webhook、メール返信のどれでもつながる予定です（ベータでは案内まで）。']],
+        ['Claude', 'ボタンでつなぐ予定', '今は、コピーして貼る文を作れます。サーバー版では、Claudeのアカウントで許可するだけでつなげる形を目指します。難しい設定は求めません。'],
+        ['ChatGPT', 'ボタンでつなぐ予定', '今は、コピーして貼る文を作れます。サーバー版では、ChatGPTのアカウントで許可するだけでつなげる形を目指します。'],
+        ['Gemini', 'ボタンでつなぐ予定', '今は、コピーして貼る文を作れます。サーバー版では、Googleのアカウントで許可するだけでつなげる形を目指します。'],
+        ['Grok / GrokBot', 'ボタンでつなぐ予定', '今は、コピーして貼る文を作れます。サーバー版では、アカウントで許可するだけでつなげる形を目指します。'],
+        ['DeepSeek', 'コピーして貼る', '今は、コピーして貼る文を作れます。難しい設定は不要です。'],
+        ['Mistral', 'コピーして貼る', '今は、コピーして貼る文を作れます。難しい設定は不要です。'],
+        ['Perplexity', 'コピーして貼る', '今は、コピーして貼る文を作れます。難しい設定は不要です。'],
+        ['Copilot', 'コピーして貼る', '今は、コピーして貼る文を作れます。難しい設定は不要です。'],
+        ['Meta AI', 'コピーして貼る', 'コピーした文をMeta AIに貼って、答えを戻してください。自動では送られません。'],
+        ['Muse', '招待でつなぐ予定', 'サーバー版では、招待を受けるだけでつなげる形を目指します。今はまだ自動ではつながりません。'],
+        ['Ollama / LM Studio', '自分のPCのAI', '詳しい人向けです。一般の方は選ばなくて大丈夫です。'],
+        ['その他・自作AI', 'コピーして貼る', 'どのAIでも、コピーして貼る文で使えます。']],
       faqT: 'よくある質問',
       faq: [
         ['誘われた人は本当に無料ですか？後で招待する側になったら？', '将来の案では、この接続については無料です。払うのは招待する側だけです。後であなたが誰かを招待する側になったら、その接続については、将来の案ではあなたが払う側になります（ベータ中は誰も課金されません）。'],
-        ['ベータ中に課金されますか？', 'されません。ベータ中は接続する相手の人数は無制限で、文脈パック・セカンドオピニオン・キルスイッチ・AI課金トラッカーの全ツールが無料です。上の料金は将来の案で未確定です。実際のお金は動きません。'],
+        ['ベータ中に課金されますか？', 'されません。ベータ中は接続する相手の人数は無制限で、好みのメモ・AIの答え比べ・全部止めるボタン・AIの月額一覧の全ツールが無料です。上の料金は将来の案で未確定です。実際のお金は動きません。'],
         ['知らない人とつながりますか？リンクが転送されたら？', 'ランダムな相手とはつながりません。招待は知っている相手にだけ送ってください。ただしリンクを持っている人は誰でも開いて受けられます。本人確認はないため、転送されたリンクでも受けられてしまいます。招待は7日で期限切れになります。送った側はこの端末の記録を取り消せますが、サーバーがないベータでは、すでに送ったリンクが相手の端末で開ける可能性までは止められません。'],
         ['両側のAIの数が違っても大丈夫ですか？', '大丈夫です。上限は両側とも同じですが、実際に選ぶ数は違ってかまいません。実際に組み合うのは少ない方の数だけです。多い方の残りは待機し、相手が増やせば組み合います。'],
         ['相手に何が見えますか？記憶の中身は？', '見えるのは名前、選んだAI、ひとことだけです。記憶の中身は見えません。共有範囲は「見せない」が既定で、接続ごとに選べます。'],
-        ['断ったり、無視したりできますか？', 'できます。どちらも無料です。断るとこの端末ではその招待は終了し、後から受けることはできません。招待した人へは自動で伝わらないため、伝える場合は受付リンクを返してください。無視した招待は7日で期限切れになります。'],
+        ['断ったり、無視したりできますか？', 'できます。どちらも無料です。断るとこの端末ではその招待は終了し、後から受けることはできません。招待した人へは自動で伝わらないため、伝える場合は完了リンクを返してください。無視した招待は7日で期限切れになります。'],
         ['接続は後から切れますか？', '切れます。接続一覧の「接続を切る」からいつでも切断できます。ただしベータではこの端末の記録だけが切断され、相手の端末の記録は消えず、相手へ自動で伝わりません。'],
-        ['APIキーは必要ですか？データはどこにありますか？', '入口では不要です。APIキーは、各AIの接続経路を使うときに自分のキーを持ち込む形です。この公開版はサーバーもアカウントもなく、接続と招待はこの端末に保存されます。招待リンクの中身はリンクを持つ人が読めるため、秘密の内容は入れないでください。メールアドレスはリンクに入りません。'],
-        ['ログインはありますか？Googleログインは使えますか？', 'ベータにはログインがありません。アカウントもサーバーもなく、接続・招待・文脈パックはこの端末だけに保存されます。Googleログインは、ホスティング（常駐hub）の導入と合わせて予定していますが、まだ使えません。今この端末に保存したデータが将来のアカウントへ自動で移行される約束はありません。残したい文脈パックはJSONで書き出して保管してください。'],
-        ['この端末のデータを消せますか？', '消せます。接続一覧の下の「この端末のデータをすべて消す」から、確認のうえで接続・招待・受付リンク・文脈パック・記録をすべて消せます。元に戻せません。文脈パックを残したい場合は、先にJSONを書き出してください。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。'],
+        ['難しい設定は必要ですか？データはどこにありますか？', '不要です。一般の方に難しい設定は求めません。この公開版はサーバーもアカウントもなく、接続と招待はこの端末に保存されます。招待リンクの中身はリンクを持つ人が読めるため、秘密の内容は入れないでください。メールアドレスはリンクに入りません。'],
+        ['ログインはありますか？Googleログインは使えますか？', 'ベータにはログインがありません。アカウントもサーバーもなく、接続・招待・好みのメモはこの端末だけに保存されます。Googleログインは、ホスティング（いつでも動くサーバー）の導入と合わせて予定していますが、まだ使えません。今この端末に保存したデータが将来のアカウントへ自動で移行される約束はありません。残したい好みのメモはJSONで書き出して保管してください。'],
+        ['この端末のデータを消せますか？', '消せます。接続一覧の下の「この端末のデータをすべて消す」から、確認のうえで接続・招待・完了リンク・好みのメモ・記録をすべて消せます。元に戻せません。好みのメモを残したい場合は、先にJSONを書き出してください。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。'],
         ['解約・ダウングレードしたらどうなりますか？', '接続と履歴は消えません。Free（接続する相手1人まで、この端末だけ）に戻るだけです。AIは全プラン共通で、あなた側12体まで、相手側も12体までです。人数の上限を超えた相手は待機になり、消えずに残ります。再加入すると待機が解けます。相手側の接続は相手のものなので、あなたの解約で相手まで消えません。'],
-        ['今、相手のAIへ直接送信できますか？', 'できません。個人のAIチャットアカウントは、第三者から直接つなげる受付を公開していません。今できるのは招待と接続の記録、各AIの接続経路の案内、貼り付け文の作成です。相手が受けたら受付リンクを返してもらい、招待した側が開くと接続が完了します。'],
+        ['今、相手のAIへ直接送信できますか？', 'できません。今できるのは招待と接続の記録、AIへのつなぎ方の案内、貼り付け文の作成です。サーバー版では自動で完了する形を目指します。今のベータでは、相手が受けた後に説明入りの文を1回送ってもらい、招待した側が開くと接続が完了します。'],
         ['AIカードをタップしたら接続済みですか？', 'いいえ。タップは「選択中」の記録です。接続が始まるのは、相手が招待を受けてからです。'],
         ['各AI自体の利用料は誰が払いますか？', '各自が自分のAIの利用料を払います。InvitePairの料金とは別です。相手側のAI利用料をあなたが払うことはありません。'],
         ['Businessプランは今使えますか？', '使えません。Businessは予定で、$15/席・月は料金案です。ベータ中は課金されず、管理者・SSO・監査履歴などの会社向け機能もまだありません。'],
-        ['Businessの席はどう数え、誰が払いますか？', '案では、会社が従業員の席の分を払います。1席で接続できる相手は10人までで、外部の相手もその人数に含みますが、外部の相手に席料金はかかりません。最低5席から（月$75から）の案で、常駐ハブ込みを予定しています。従業員同士の接続は、それぞれの席の10人枠に数えます。ベータではBusinessは使えず、課金もされません。'],
+        ['Businessの席はどう数え、誰が払いますか？', '案では、会社が従業員の席の分を払います。1席で接続できる相手は10人までで、外部の相手もその人数に含みますが、外部の相手に席料金はかかりません。最低5席から（月$75から）の案で、いつでも動くサーバー込みを予定しています。従業員同士の接続は、それぞれの席の10人枠に数えます。ベータではBusinessは使えず、課金もされません。'],
         ['Businessのベータに関心がある場合は？', '料金カードの「Businessベータ関心をメール」から、運営のWasim Fukase宛（Museのメールボックス muse-wasim@muse.ai）にメールしてください。関心登録は契約ではなく、ベータ中は課金されません。Business自体はまだ使えません。'],
         ['従業員が退職したら席と接続はどうなりますか？', '予定では管理者が席を止められます。会社の接続と個人の接続をどう分けるかは未確定で、決まるまでは約束できません。ベータでは会社向けの管理機能自体がありません。'],
-        ['SSO・監査履歴・権限・組織全体のキルスイッチはありますか？', 'すべて予定で、ベータでは使えません。予定では、管理者、SSO、監査履歴、AIごとの権限、組織全体を止めるキルスイッチを用意します。今のベータのキルスイッチは、この端末の画面だけを止めるものです。'],
-        ['Businessの共有コンテキストは、会社に全部見えますか？', '共有コンテキストは予定です。共有範囲の既定は「何も見せない」で、接続ごとに選ぶ形を予定しています。会社全体に自動で全部が見える形にはしませんが、最終仕様は未確定です。'],
+        ['SSO・監査履歴・権限・組織全体の全部止めるボタンはありますか？', 'すべて予定で、ベータでは使えません。予定では、管理者、SSO、監査履歴、AIごとの権限、組織全体を止める全部止めるボタンを用意します。今のベータの全部止めるボタンは、この端末の画面だけを止めるものです。'],
+        ['Businessの共有する好みのメモは、会社に全部見えますか？', '共有する好みのメモは予定です。共有範囲の既定は「何も見せない」で、接続ごとに選ぶ形を予定しています。会社全体に自動で全部が見える形にはしませんが、最終仕様は未確定です。'],
         ['Businessを解約したら、外部の相手との接続は消えますか？', '消えない案です。接続と履歴は残り、人数の上限を超えた相手は待機になります。外部の相手はもともと無料なので、相手側の接続があなたの解約で消えることはありません。']],
       categoryT: 'この分野について',
       categoryBody: 'a16zの「Big Ideas 2027」は、エージェント同士がつながり、本人確認や権限の仕組みが必要になる未来を2027年の主題に挙げています。InvitePairは、知っている相手同士からその入口を作る試みです。a16zによる推薦ではありません。',
@@ -177,11 +177,11 @@
       tagline: 'Connect your AIs with their AIs.',
       footLimits: 'Beta. No charge yet. This open version has no server and no account. Connections and invites are kept on this device, and anyone who has an invite link can read it — keep secrets out.',
       navPricing: 'Pricing', navFaq: 'FAQ', navConnect: 'Pick your AIs', betaBadgeShort: 'Beta',
-      heroH: ['Connect your AIs', 'with their AIs.'],
+      heroH: ['Connect with someone you know,', 'through your AIs.'],
       betaBadge: 'Beta · No charge yet',
-      heroPain: 'Tired of re-explaining your preferences and decisions to every AI? Write them once, carry them to your own AIs, and compare several AIs’ answers side by side.',
-      heroConnectNote: 'In this beta, “connect” means recording both sides’ AIs plus a manual handoff: you copy the text and paste it yourself. Direct sending into their AI is not available yet.',
-      heroSub: 'Invite someone you know by link, email, or QR code. Both sides pick from the identical 12 cards, up to the same limit; the actual numbers may differ. Never random matching.',
+      heroPain: 'Three results: stop re-explaining your preferences to every AI; ask several AIs the same question and compare answers; use each other’s AIs with someone you know.',
+      heroConnectNote: 'In this beta you can invite someone and make text to copy and paste. AIs talking automatically comes with the server version.',
+      heroSub: 'Three steps: 1. Pick the AIs you use. 2. Invite someone you know. 3. They accept and pick their AIs. Never random matching.',
       heroCta: 'Pick your AIs', heroCta2: 'See pricing',
       payerLine: 'Nobody is charged during the beta. In the future proposal, only the inviter pays; the person invited is free.',
       businessCta: 'Email Business beta interest',
@@ -195,137 +195,126 @@
       proMailBody: 'I am interested in the InvitePair Pro beta.\nName:\nPeople I would connect with (rough count):\nAIs I use:\nHow I would use it:\n',
       revisitMismatchT: 'This invite cannot be verified',
       revisitMismatchBody: 'The inviter name and AIs do not match the record on this device, so no details are shown. Ask the sender for a new invite.',
-      pausedAccept: 'The kill switch has paused all connections. Until you resume, this invite cannot be accepted or declined. Go back to the top page and resume first.',
-      pausedReceipt: 'The kill switch has paused all connections. This receipt link is not applied until you resume. Go back to the top page, resume, then open this link again.',
+      pausedAccept: 'All connections are paused. Until you resume, this invite cannot be accepted or declined. Go back to the top page and resume first.',
+      pausedReceipt: 'All connections are paused. This completion link is not applied until you resume. Go back to the top page, resume, then open this link again.',
       receiptNoMatchT: 'Cannot complete here',
-      completedAlready: 'You already accepted this invite. The receipt link is saved on this device, so the same link is here after a language switch or a later revisit.',
-      eraseT: 'Data on this device', eraseBody: 'Erase everything InvitePair keeps on this device: connections, invites, receipt links, context pack, and the audit log.',
+      completedAlready: 'You already accepted this invite. The completion link is saved on this device, so the same link is here after a language switch or a later revisit.',
+      eraseT: 'Data on this device', eraseBody: 'Erase everything InvitePair keeps on this device: connections, invites, completion links, preferences note, and the record.',
       eraseBtn: 'Erase all data on this device',
-      confirmErase: 'Erase all InvitePair data on this device? Connections, invites, receipt links, context pack, second-opinion answers, and the audit log will be deleted and cannot be restored. Links already sent may still open on the other device, and their record is not erased. Continue?',
-      features: [['#contextPack','Portable context pack'],['#secondOpinion','Second opinion'],['#governance','Kill switch'],['#costTracker','AI billing tracker']],
+      confirmErase: 'Erase all InvitePair data on this device? Connections, invites, completion links, preferences note, compared answers, and the record will be deleted and cannot be restored. Links already sent may still open on the other device, and their record is not erased. Continue?',
+      features: [['#contextPack','Write preferences once'],['#secondOpinion','Compare AI answers'],['#governance','Pause all · record'],['#costTracker','See AI monthly costs']],
       youSide: 'Your side', themSide: 'Their side',
-      sideSub: 'Tap every AI you use to select it. Several at once is fine. Tapping records a selection; no connection starts yet.',
+      sideSub: 'Tap every AI you use. Several at once is fine. This only records your choice; nothing connects yet.',
       theirSub: 'Tap the AIs they probably use (a guess). If you do not know, leave it empty — they pick their own when they accept.',
-      select: 'Select', selected: 'Selected', stepsToggle: 'Steps (beta)',
+      select: 'Select', selected: 'Selected', stepsToggle: 'How it connects',
       countOf: function (n) { return n + ' / ' + LIMIT + ' AIs'; },
-      balanceNote: function (a, b) {
-        var ps = C.pairSummary(a, b);
-        var base = 'The limit is up to ' + LIMIT + ' on your side and up to ' + LIMIT + ' on their side. Different numbers are fine. ';
-        if (!a || !b) return base + 'Pick at least one on each side to form pairs.';
-        if (a === b) return base + 'All ' + ps.active + ' pair(s) are active.';
-        var standby = ps.standbyMine ? ps.standbyMine + ' on your side' : ps.standbyTheirs + ' on their side';
-        return base + 'Active pairs: ' + ps.active + ' (the smaller count). ' + standby + ' stand(s) by until the other side adds more.';
-      },
+      balanceNote: function (a, b) { var ps=C.pairSummary(a,b); var base='The limit is up to '+LIMIT+' on your side and up to '+LIMIT+' on their side. Different numbers are fine. '; if(!a||!b)return base+'Pick at least one on each side.'; if(a===b)return base+'All '+ps.active+' pair(s) match.'; var st=ps.standbyMine?ps.standbyMine+' on your side':ps.standbyTheirs+' on their side'; return base+'Matching pairs: '+ps.active+'. '+st+' wait until the other side adds more.'; },
       balance: function (a, b) { return 'Your side ' + a + ', their side ' + b + ' (up to ' + LIMIT + ' on your side and up to ' + LIMIT + ' on their side)'; },
       inviteT: 'Invite someone you know',
-      inviteSub: 'Send it by link, email, or QR code. When they accept, a connection record keeps both sides’ AIs connected.',
+      inviteSub: 'Send by link, email, or QR code. The message explains who sent it and why. When they accept, both sides are recorded.',
       myName: 'Your name (required)', toName: 'Their name',
-      inviteEmail: 'Their email (required if no name)', inviteMsg: 'A note (optional)',
-      inviteTrust: 'Names are self-declared; there is no identity check. Anyone who has the invite link can open it and accept, so send it only to people you know. Invites expire after 7 days. The email address is not inside the link.',
-      inviteErrName: 'Enter your name.',
-      inviteErrAi: 'Select at least one AI on your side.',
-      inviteErrTo: 'Enter their name or their email.',
-      inviteErrEmail: 'Check the email format (e.g. name@example.com).',
-      continueInvite: 'Continue to invite', continuePending: 'Continue your invite',
+      inviteEmail: 'Their email (required if no name)', inviteMsg: 'Short message (optional)',
+      inviteTrust: 'Names are self-stated; there is no identity check. Anyone with the link can open and accept it. Send only to people you know. Invites expire in 7 days. The email address is not inside the link.',
+      inviteErrName: 'Enter your name.', inviteErrAi: 'Pick at least one AI on your side.',
+      inviteErrTo: 'Enter their name or email.', inviteErrEmail: 'Check the email format (e.g. name@example.com).',
+      continueInvite: 'Continue to invite', continuePending: 'Continue invite',
       inviterAis: function (n) { return n + '’s AIs'; },
-      yourScope: 'Your share scope', theirScope: 'Their share scope (as stated in the receipt)',
+      yourScope: 'What you share', theirScope: 'What they share (as stated)',
       connectedWith: function (n) { return 'Connected with ' + n; },
       youNamed: function (n) { return 'You (' + n + ')'; },
       themNamed: function (n) { return 'Them (' + n + ')'; },
-      declineReceiptNoName: 'The decline receipt link needs your name. Enter your name and tap again, or simply ignore the invite.',
-      expiryLine: function (d) { return 'This invite expires: ' + d + ' (7 days)'; },
-      revoke: 'Revoke invite', revokedNote: 'The invite is revoked in this device’s record. But this beta has no server, so a link you already sent may still open on their device. Not sending it, or telling them not to use it, is the only sure way.',
-      confirmRevoke: 'This only revokes the record on this device. A link you already sent may still open on their device. Continue?',
-      confirmDisconnect: 'This only disconnects the record on this device. Their record stays, and they are not notified automatically. Continue?',
-      confirmDecline: 'This declines on this device only. The inviter is not notified automatically (send the receipt link back to tell them). You cannot accept later on this device. Continue?',
+      declineReceiptNoName: 'The decline message needs your name. Enter it and tap again, or simply ignore the invite.',
+      expiryLine: function (d) { return 'Invite expires: ' + d + ' (7 days)'; },
+      revoke: 'Cancel invite', revokedNote: 'Cancelled on this device. With no server in this beta, a link already sent may still open on their device. Not sending it, or telling them not to use it, is safest.',
+      confirmRevoke: 'Cancel only the record on this device? A link already sent may still open on their device. Continue?',
+      confirmDisconnect: 'Disconnect only the record on this device? Their record stays and they are not notified automatically. Continue?',
+      confirmDecline: 'This declines on this device only. The inviter is not notified automatically (send the completion link back to tell them). You cannot accept later on this device. Continue?',
       disconnect: 'Disconnect', disconnectedSt: 'Disconnected (this device)',
-      scopeLabel: 'What they can see',
-      inviteCreate: 'Create invite link & QR', inviteReady: 'Invite ready. Send the link or show the QR code.',
+      scopeLabel: 'What they may see',
+      inviteCreate: 'Make invite link and QR', inviteReady: 'Invite ready. Send the link or QR.',
       inviteMail: 'Send by email', copy: 'Copy link', copied: 'Copied',
-      copyFail: 'Copy failed — select and copy manually',
+      copyFail: 'Copy failed. Long-press to copy.',
       connectionsT: 'Your connections', noConnections: 'No connections yet. Start with an invite above.',
-      pending: 'Invite pending', acceptedSt: 'Connected', someone: 'Someone', pausedPill: 'Paused', pausedNote: 'All connections are paused. Resume to create invites. Accepting invites and applying receipt links are also stopped.',
-      inviteFrom: 'Invite from', inviteAccept: 'Accept & connect', inviteDecline: 'Decline',
+      pending: 'Invite pending', acceptedSt: 'Connected', someone: 'Someone', pausedPill: 'Paused', pausedNote: 'All connections are paused. Resume to create invites. Accepting invites and applying completion links are also stopped.',
+      inviteFrom: ' invited you', inviteAccept: 'Accept and connect', inviteDecline: 'Decline',
       inviterSide: function (n) { return n + '’s side (inviter)'; },
-      inviterSideSub: 'The AIs the inviter selected. You cannot change this side.',
-      guessedNote: 'The pre-selected AIs are the inviter’s guess. Pick your own AIs.',
-      linkHolderWarn: 'Anyone who has this link can open it. Names are self-declared; there is no identity check. If you do not recognise this, decline or ignore it.',
+      inviterSideSub: 'AIs chosen by the inviter. You cannot change these here.',
+      guessedNote: 'Their side was a guess. Pick your own AIs.',
+      linkHolderWarn: 'Anyone with this link can open it. Names are self-stated; there is no identity check. If you do not recognise this, decline or ignore it.',
       expiredT: 'This invite has expired', expiredBody: 'Invites expire after 7 days. Ask the sender for a new invite.',
-      declinedDone: 'Declined on this device. The inviter is not notified automatically. This invite can no longer be accepted on this device.',
-      acceptErrName: 'Enter your name.',
-      acceptErrAi: 'Select at least one of your AIs.',
-      receiptT: 'Send the receipt link back',
-      receiptBody: 'This beta has no server, so the inviter’s device does not complete automatically. Send the link or QR code below back to the inviter; when they open it, the connection completes on their side too.',
-      declineReceiptT: 'Link to tell them you declined (optional)',
-      declineReceiptBody: 'You do not have to send it. If you do, send the link below to the inviter; opening it ends the invite on their side.',
-      receiptDoneT: 'Connection completed',
-      receiptDoneBody: 'Their acceptance is now reflected in the invite on this device.',
+      declinedDone: 'Declined on this device. The inviter is not notified automatically. This invite cannot be accepted later on this device.',
+      acceptErrName: 'Enter your name.', acceptErrAi: 'Pick at least one of your AIs.',
+      receiptT: 'One last send to the person who invited you',
+      receiptBody: 'The server version completes automatically. In this beta only, send the ready-made message below to the inviter. When they open it, both sides complete.',
+      declineReceiptT: 'Message to say you declined (optional)',
+      declineReceiptBody: 'You do not have to send this. If you do, send the link below to the inviter; opening it ends the invite on their side.',
+      receiptDoneT: 'Connection completed', receiptDoneBody: 'Their acceptance is now reflected in the invite on this device.',
       receiptNoMatch: 'There is no pending invite on this device, so it cannot complete here. Open this link on the device that created the invite.',
-      declineReceiptDone: 'Their decline is now reflected in the invite on this device. The invite is closed.',
+      declineReceiptDone: 'Their decline is now reflected in the invite on this device. The invite is over.',
       inviteFreeFirst: 'Nobody is charged during the beta. In the future proposal, you are free and only the person who invited you pays.',
       inviteScopeT: 'What is visible before you accept',
-      inviteScope: function (from, mine, theirs) { return 'From ' + from + '. Your side ' + mine + ', their side ' + theirs + ' (up to 12 on your side and up to 12 on their side; different numbers are fine). Visible: name, selected AIs, and the note only. Memory contents are not visible. You can disconnect any time later.'; },
-      inviteAcceptNote: 'Accepting keeps a connection record with your AIs and theirs connected. Your side and their side pick from the same 12 cards, up to the same limit.',
-      scopeChoiceT: 'What they can see (default: share nothing; beta records the choice only)',
+      inviteScope: function (from, mine, theirs) { return 'From ' + from + '. Your side ' + mine + ', their side ' + theirs + ' (up to 12 on each side; different numbers are fine). Visible: name, chosen AIs, and the short message only. Memory is not visible. You can disconnect any time.'; },
+      inviteAcceptNote: 'Accepting records a connection between your AIs and theirs. Both sides pick from the same 12, up to the same limit.',
+      scopeChoiceT: 'What they may see (default: nothing; beta records the choice only)',
       scopeChoices: ['Share nothing (default)', 'Summary only (preferences)', 'Share everything'],
       nextStepsT: 'Connected. What happens next',
-      nextSteps: ['Send the receipt link below back to the inviter. When they open it, the connection completes on their side too. There is no automatic notification and no direct sending into their AI in the beta yet', 'Your share-scope choice is only recorded. Nothing from your context pack is sent to them automatically', 'Second opinion is a manual handoff: copy the question prompt, paste it into each AI yourself, then paste the answers back to compare side by side', 'The connection record stays on this device. You can disconnect later from your connection list'],
-      ignoreNote: 'Declining is fine. Ignoring it is fine too. Neither costs anything.',
+      nextSteps: ['The server version completes automatically. In this beta only, send the ready-made message below to the inviter','What they may see is only recorded for now. Your preferences note is never sent automatically','To ask several AIs the same question, copy the text, paste it, and bring answers back to compare','The record stays on this device. You can disconnect later'],
+      ignoreNote: 'Declining or ignoring is free.',
       connectedDone: 'Connected', backHome: 'Back to top',
-      inviteNextT: 'Invite your next person?',
-      inviteNextBody: function (name, ais) { return 'Opens the invite form with your name (' + name + ') and AIs (' + ais + ') already filled in. Just add their name.'; },
-      inviteNextBtn: 'Invite your next person',
+      inviteNextT: 'Invite the next person?',
+      inviteNextBody: function (name, ais) { return 'Your name (' + name + ') and AIs (' + ais + ') are prefilled. Just enter the next person’s name.'; },
+      inviteNextBtn: 'Invite next person',
       badLink: 'This link could not be read. Ask the sender to send it again.',
       yourNameL: 'Your name', aiOther: 'Other',
       pricingT: 'Pricing (future proposal — no charge yet)',
-      pricingBetaLine: 'During the beta, the number of people you connect with is unlimited and every tool — context pack, second opinion, kill switch, AI billing tracker — is free. The prices below are a future proposal only; the beta never charges.',
-      pricingNote: 'Pricing is proposed by the number of people you connect with and whether your hub is resident (always-on). The AI limit is the same on every plan: up to 12 AIs on your side and up to 12 on their side. The actual numbers may differ. In the future proposal, only the inviter pays and the person invited is free (nobody is charged during the beta).',
+      pricingBetaLine: 'During the beta, the number of people you connect with is unlimited and every tool — preferences note, compare AI answers, pause-all button, AI monthly costs — is free. The prices below are a future proposal only; the beta never charges.',
+      pricingNote: 'Pricing is proposed by the number of people you connect with and whether it is always-on. The AI limit is the same on every plan: up to 12 AIs on your side and up to 12 on their side. The actual numbers may differ. In the future proposal, only the inviter pays and the person invited is free (nobody is charged during the beta).',
       downgradeNote: 'Cancelling or downgrading does not delete connections or history. You return to Free (1 person, this device only). The AI limit stays up to 12 on your side and up to 12 on their side on every plan. People over the limit stand by instead of being deleted, and return when you rejoin. Their connection is theirs, so your cancellation does not delete theirs.',
       plans: [
-        ['Free', '$0', 'Connect with one person first', ['1 person connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Kept on this device only (not resident)', 'Invite by link, email, or QR']],
-        ['Plus', '$10/mo', 'For a resident hub', ['10 people connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Resident hub & notifications (planned)', 'Saved memory & skills (planned)']],
-        ['Pro', '$30/mo', 'Your AI-connection front door', ['Unlimited people connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Resident hub (planned)', 'Permissions, limits & audit history (planned)', 'Priority support (planned)']],
-        ['Business', '$15/seat/mo (proposal)', 'For companies (planned; not available in beta)', ['The company pays for employee seats', 'Up to 10 people connected per seat (proposal; external counterparts count toward the 10)', 'Minimum 5 seats (proposal, from $75/mo)', 'Resident hub included (planned)', 'External counterparts are free (no seat charge)', 'Up to 12 AIs on your side and up to 12 on their side', 'Admin, SSO & audit history (planned)', 'Permissions & organisation-wide kill switch (planned)', 'Shared context (planned)']]],
+        ['Free', '$0', 'Connect with one person first', ['1 person connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Kept on this device only (no server)', 'Invite by link, email, or QR']],
+        ['Plus', '$10/mo', 'For an always-on server', ['10 people connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Always-on server & notifications (planned)', 'Saved memory & skills (planned)']],
+        ['Pro', '$30/mo', 'Your AI-connection front door', ['Unlimited people connected', 'Up to 12 AIs on your side and up to 12 on their side', 'Always-on server (planned)', 'Permissions, limits & audit history (planned)', 'Priority support (planned)']],
+        ['Business', '$15/seat/mo (proposal)', 'For companies (planned; not available in beta)', ['The company pays for employee seats', 'Up to 10 people connected per seat (proposal; external counterparts count toward the 10)', 'Minimum 5 seats (proposal, from $75/mo)', 'Always-on server included (planned)', 'External counterparts are free (no seat charge)', 'Up to 12 AIs on your side and up to 12 on their side', 'Admin, SSO & audit history (planned)', 'Permissions & organisation-wide pause-all button (planned)', 'Shared preferences note (planned)']]],
       countExampleT: 'How counting works (proposed)',
       countExample: 'Your side 2, their side 1, connected to 1 person, is inside Free. The number of AIs does not change the price. Different numbers are fine: 1 pair is active and the remaining 1 stands by. A second person moves you into Plus range. In the future proposal, only the inviter pays and the person invited is free. Business starts at a minimum of 5 seats ($75/mo) in this proposal; 10 employee seats would be $150/mo, each seat connects with up to 10 people, and external counterparts have no seat charge.',
       currencyNote: 'Monthly plans are shown in US dollars as one global proposal. Actual billing currencies are not decided yet. The beta charges nothing.',
-      connectT: 'Connection path for each AI (beta)',
-      connectLede: 'Tapping a card records it as Selected. It does not send anything into the other person’s AI today. Each AI has a concrete path: MCP, A2A, your own API key (BYOK), webhook, email, and as the floor that always works, link + paste-ready text. API keys are guidance only here: this beta has nowhere to enter, register, or store an API key.',
+      connectT: 'How each AI connects',
+      connectLede: 'No technical setup. In this beta you copy ready-made text into an AI. The server version aims for account approval only, or accepting an invite. AIs do not talk automatically yet.',
       aiCards: [
-        ['Claude', 'MCP / API key (planned)', '[Beta: guidance only] How to add the MCP server (mcp-server) and register an Anthropic API key. Registration and connection are not available in this beta.'],
-        ['ChatGPT', 'API key / link (planned)', '[Beta: guidance only] How to register an OpenAI API key; not registerable in this beta. What works today is the link + paste-ready text handoff.'],
-        ['Gemini', 'API key / A2A (planned)', '[Beta: guidance only] How to register a Google AI Studio key (OpenAI-compatible endpoint); not registerable in this beta. Direct A2A connection via tasks/send is planned, not available yet.'],
-        ['Grok / GrokBot', 'MCP / API key (planned)', '[Beta: guidance only] MCP connection and how to register an xAI API key. Registration and connection are not available in this beta.'],
-        ['DeepSeek', 'API key / link (planned)', '[Beta: guidance only] How to register a DeepSeek API key; not registerable in this beta. What works today is the link + paste-ready text handoff.'],
-        ['Mistral', 'MCP / API key (planned)', '[Beta: guidance only] MCP connection and how to register a Mistral API key. Registration and connection are not available in this beta.'],
-        ['Perplexity', 'API key / MCP (planned)', '[Beta: guidance only] How to register a Perplexity API key and connect via MCP. Registration and connection are not available in this beta.'],
-        ['Copilot', 'API key / link (planned)', '[Beta: guidance only] How to register an OpenAI-compatible key; not registerable in this beta. What works today is the link + paste-ready text handoff.'],
-        ['Meta AI', 'Link + text', '[Beta: manual handoff] Open the link, paste the ready-made text into Meta AI yourself, and paste the answer back. Nothing is sent automatically.'],
-        ['Muse', 'MCP / webhook (planned, after hub deployment)', '[Beta: planned] After hub deployment, connect to MCP-over-HTTP (/mcp) with an AI token, or receive webhook notifications (planned; not connected in the beta).'],
-        ['Ollama / LM Studio', 'Local (planned)', '[Beta: guidance only] How to register your own machine, e.g. http://localhost:11434/v1 (Ollama); not registerable in this beta. No key is planned to be needed.'],
-        ['Other / custom AI', 'Any path (planned, after hub deployment)', '[Beta: planned] After hub deployment: OpenAI-compatible API (base URL + model), MCP, A2A, webhook, or email reply (planned; guidance only in the beta).']],
+        ['Claude', 'One-button connect planned', 'Today you can make text to copy and paste. The server version aims for: approve in your Claude account, done. No technical setup.'],
+        ['ChatGPT', 'One-button connect planned', 'Today you can make text to copy and paste. The server version aims for: approve in your ChatGPT account, done.'],
+        ['Gemini', 'One-button connect planned', 'Today you can make text to copy and paste. The server version aims for: approve in your Google account, done.'],
+        ['Grok / GrokBot', 'One-button connect planned', 'Today you can make text to copy and paste. The server version aims for account approval only.'],
+        ['DeepSeek', 'Copy and paste', 'Today you can make text to copy and paste. No technical setup.'],
+        ['Mistral', 'Copy and paste', 'Today you can make text to copy and paste. No technical setup.'],
+        ['Perplexity', 'Copy and paste', 'Today you can make text to copy and paste. No technical setup.'],
+        ['Copilot', 'Copy and paste', 'Today you can make text to copy and paste. No technical setup.'],
+        ['Meta AI', 'Copy and paste', 'Paste the copied text into Meta AI and bring the answer back. Nothing is sent automatically.'],
+        ['Muse', 'Connect by invite planned', 'The server version aims for: accept the invite, done. It does not connect automatically yet.'],
+        ['Ollama / LM Studio', 'AI on your own PC', 'For technical users. Most people can skip this.'],
+        ['Other / custom AI', 'Copy and paste', 'Any AI works with copy-and-paste text.']],
       faqT: 'Frequently asked questions',
       faq: [
         ['Is the person invited really free? What if I invite someone later?', 'In the future proposal, for this connection, yes: only the inviter pays. If you later invite someone else, in the future proposal you are the payer for that connection. During the beta, nobody is charged.'],
-        ['Does the beta charge anything?', 'No. During the beta the number of people you connect with is unlimited and every tool — context pack, second opinion, kill switch, AI billing tracker — is free. The prices above are an undecided future proposal and no money moves.'],
+        ['Does the beta charge anything?', 'No. During the beta the number of people you connect with is unlimited and every tool — preferences note, second opinion, pause-all button, AI monthly costs — is free. The prices above are an undecided future proposal and no money moves.'],
         ['Will I connect with strangers? What if the link is forwarded?', 'Never random matching: invite only people you know. But anyone who has the link can open it and accept, and there is no identity check, so a forwarded link can be accepted by someone else. Invites expire after 7 days. The sender can revoke the record on their device, but with no server in this beta, a link already sent may still open on the other device.'],
         ['Can the two sides have different numbers of AIs?', 'Yes. The limit is the same on both sides, but the actual numbers may differ. Active pairs are the smaller count; the rest stand by until the other side adds more.'],
         ['What can they see? Can they see my memory?', 'Name, selected AIs, and the note only. Memory contents are not visible. The share scope defaults to sharing nothing and is chosen per connection.'],
-        ['Can I decline or ignore an invite?', 'Yes, and neither costs anything. Declining closes the invite on this device for good; the inviter is not notified automatically, so send the receipt link back if you want to tell them. An ignored invite expires after 7 days.'],
+        ['Can I decline or ignore an invite?', 'Yes, and neither costs anything. Declining closes the invite on this device for good; the inviter is not notified automatically, so send the completion link back if you want to tell them. An ignored invite expires after 7 days.'],
         ['Can I disconnect later?', 'Yes. Use Disconnect in your connection list at any time. In the beta this disconnects only the record on this device; their record stays and they are not notified automatically.'],
-        ['Do I need an API key? Where is my data?', 'Not to start. API keys are bring-your-own, used only for an AI’s connection path. This open version has no server and no account; connections and invites stay on this device. Anyone with an invite link can read it, so keep secrets out. The email address is not inside the link.'],
-        ['Is there a login? Can I sign in with Google?', 'There is no login in the beta: no account and no server, so connections, invites, and your context pack stay only on this device. Google sign-in is planned together with hosting (the resident hub), but it is not available yet. There is no promise that data saved on this device now will migrate automatically to a future account. Export your context pack as JSON if you want to keep it.'],
-        ['Can I erase the data on this device?', 'Yes. Under your connection list, “Erase all data on this device” deletes connections, invites, receipt links, the context pack, and the audit log after a confirmation. It cannot be undone, so export the context pack as JSON first if you want to keep it. Links already sent may still open on the other device, and their record is not erased.'],
+        ['Do I need technical setup? Where is my data?', 'No. We do not ask ordinary users for technical setup. This open version has no server and no account; connections and invites stay on this device. Anyone with an invite link can read it, so keep secrets out. The email address is not inside the link.'],
+        ['Is there a login? Can I sign in with Google?', 'There is no login in the beta: no account and no server, so connections, invites, and your preferences note stay only on this device. Google sign-in is planned together with hosting (the always-on server), but it is not available yet. There is no promise that data saved on this device now will migrate automatically to a future account. Export your preferences note as JSON if you want to keep it.'],
+        ['Can I erase the data on this device?', 'Yes. Under your connection list, “Erase all data on this device” deletes connections, invites, completion links, the preferences note, and the audit log after a confirmation. It cannot be undone, so export the preferences note as JSON first if you want to keep it. Links already sent may still open on the other device, and their record is not erased.'],
         ['What happens if I cancel or downgrade?', 'Connections and history are not deleted. You return to Free (1 person, this device only). The AI limit is up to 12 on your side and up to 12 on their side on every plan. People over the limit stand by instead of being deleted, and return when you rejoin. Their connection is theirs, so your cancellation does not delete theirs.'],
-        ['Can it send directly into their AI today?', 'No. Personal AI chat accounts expose no inbound connection for third parties. Today you get invites, the connection record, each AI’s connection path, and paste-ready text. After they accept, they send a receipt link back; the inviter opening it completes the connection.'],
+        ['Can it send directly into their AI today?', 'No. Personal AI chat accounts expose no inbound connection for third parties. Today you get invites, the connection record, each AI’s connection path, and paste-ready text. After they accept, they send a completion link back; the inviter opening it completes the connection.'],
         ['Does tapping an AI card mean it is connected?', 'No. Tapping records it as Selected. A connection starts only when the other person accepts the invite.'],
         ['Who pays for each AI itself?', 'Each person pays for their own AIs. That is separate from InvitePair pricing; you never pay for their side’s AI subscriptions.'],
         ['Can I use the Business plan today?', 'No. Business is planned, and $15/seat/mo is a pricing proposal. The beta charges nothing, and company features such as admin, SSO, and audit history do not exist yet.'],
-        ['How are Business seats counted, and who pays?', 'In the proposal, the company pays for employee seats. Each seat connects with up to 10 people; external counterparts count toward that 10 but have no seat charge. There is a minimum of 5 seats (from $75/mo), and a resident hub is included (planned). Connections between employees count toward each employee’s 10. Business is not available in the beta, and nobody is charged.'],
+        ['How are Business seats counted, and who pays?', 'In the proposal, the company pays for employee seats. Each seat connects with up to 10 people; external counterparts count toward that 10 but have no seat charge. There is a minimum of 5 seats (from $75/mo), and a always-on server is included (planned). Connections between employees count toward each employee’s 10. Business is not available in the beta, and nobody is charged.'],
         ['How do I register interest in the Business beta?', 'Use “Email Business beta interest” on the Business pricing card. It emails the operator, Wasim Fukase, at the Muse mailbox muse-wasim@muse.ai. Registering interest is not a contract, the beta charges nothing, and Business itself is not available yet.'],
         ['What happens to a seat and its connections when an employee leaves?', 'Admins stopping a seat is planned. How company connections and personal connections are separated is not decided yet, so we cannot promise it until it is. The beta has no company admin features at all.'],
-        ['Are SSO, audit history, permissions, and an organisation-wide kill switch available?', 'All are planned and unavailable in the beta. The plan is admin, SSO, audit history, per-AI permissions, and a kill switch for the whole organisation. The beta kill switch only stops this device’s screen.'],
-        ['Does Business shared context mean the company sees everything?', 'Shared context is planned. The default share scope is share nothing, chosen per connection. It is not designed to show everything to the whole company automatically, but the final specification is not decided yet.'],
+        ['Are SSO, audit history, permissions, and an organisation-wide pause-all button available?', 'All are planned and unavailable in the beta. The plan is admin, SSO, audit history, per-AI permissions, and a pause-all button for the whole organisation. The beta pause-all button only stops this device’s screen.'],
+        ['Does Business shared preferences note mean the company sees everything?', 'Shared context is planned. The default share scope is share nothing, chosen per connection. It is not designed to show everything to the whole company automatically, but the final specification is not decided yet.'],
         ['If we cancel Business, do connections with external counterparts disappear?', 'Not in this proposal. Connections and history stay, and people over the limit stand by. External counterparts are free to begin with, so their side never disappears because you cancelled.']],
       categoryT: 'About this field',
       categoryBody: 'a16z’s “Big Ideas 2027” names agents connecting with each other — and the identity and permission systems that needs — as a 2027 theme. InvitePair is an attempt to build its entry point between people who already know each other. This is not an a16z endorsement.',
@@ -401,6 +390,10 @@
   }
   var preservedFields = null;
   var preservedInviteSel = null; /* {id, ais} across a language switch */
+  var themeBtn=document.getElementById('themeBtn');
+  function syncThemeBtn(){var d=document.documentElement.dataset.theme==='dark';if(themeBtn){themeBtn.textContent=d?'☀':'◐';themeBtn.setAttribute('aria-pressed',d?'true':'false');themeBtn.setAttribute('aria-label',d?'ライトモードにする':'ダークモードにする');}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#121211':'#FAFAF8');}
+  if(themeBtn) themeBtn.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('invitepair.theme',next);}catch(e){}syncThemeBtn();});
+  syncThemeBtn();
   document.getElementById('langBtn').addEventListener('click', function () {
     /* Preserve in-progress state: form fields, and card selections
        on the invite page (home selections already persist). */
@@ -562,9 +555,9 @@
      ring; the center dot is the connection. See logo.svg. */
   function emblemHtml() {
     return '<svg viewBox="0 0 240 240" role="presentation" focusable="false">' +
-      '<path d="M101 50 A72 72 0 0 0 101 190" fill="none" stroke="#83f2d4" stroke-width="24" stroke-linecap="round"/>' +
-      '<path d="M139 50 A72 72 0 0 1 139 190" fill="none" stroke="#83f2d4" stroke-width="24" stroke-linecap="round"/>' +
-      '<circle cx="120" cy="120" r="11" fill="#eafff7"/></svg>';
+      '<path d="M101 50 A72 72 0 0 0 101 190" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>' +
+      '<path d="M139 50 A72 72 0 0 1 139 190" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>' +
+      '<circle cx="120" cy="120" r="11" fill="currentColor"/></svg>';
   }
 
   /* Post-accept: invite the next person with name + AIs prefilled.
@@ -596,6 +589,11 @@
     });
   }
 
+  function inviteMailSubject(invite){return lang==='ja'?(invite.from.name+'さんからInvitePairの招待：お互いのAIをつなぎませんか'):(invite.from.name+' invited you to InvitePair: connect your AIs');}
+  function inviteMailBody(invite,url){var ais=aisText(invite.from);var msg=invite.message?('\n\n'+invite.message):'';
+    return lang==='ja'?((invite.to.name||'')+'さん\n\n'+invite.from.name+'さんが、InvitePairでお互いのAIをつなぐ招待を送りました。'+msg+'\n\nなぜ届いたか：'+invite.from.name+'さんがあなたを知っている相手として招待したためです。知らない人とはつながりません。\n'+invite.from.name+'さんのAI：'+ais+'\n\nできること：自分の好みを毎回AIに説明し直さなくてよい。同じ質問を複数のAIに聞いて答えを比べられる。\n費用：誘われたあなたは無料です。ベータ中は誰も課金されません。\n\n▶ 招待を受ける（ボタンの代わりにこのリンクを開いてください）\n'+url+'\n\n心当たりがなければ、開かずに無視してください。招待は7日で期限切れになります。')
+    :('Hi '+(invite.to.name||'')+',\n\n'+invite.from.name+' invited you to connect your AIs on InvitePair.'+msg+'\n\nWhy you got this: '+invite.from.name+' invited you as someone they know. Never random matching.\nTheir AIs: '+ais+'\n\nWhat it does: stop re-explaining your preferences to every AI, and compare several AIs answers to the same question.\nCost: free for you. Nobody is charged in the beta.\n\n▶ Accept the invite (open this link)\n'+url+'\n\nIf you do not recognise this, ignore it. The invite expires in 7 days.');}
+  function completionMessage(url){return lang==='ja'?('InvitePairの招待を受けました。\n下のリンクを開くと、両側で完了します。\n'+url):('I accepted your InvitePair invite.\nOpen this link and both sides complete.\n'+url);}
   function renderHome() {
     var state = { myAis: savedAis('agentlink.myAis', 'agentlink.ais'),
                   theirAis: savedAis('agentlink.theirAis') };
@@ -610,6 +608,7 @@
       '<p class="beta-line">' + esc(t('betaBadge')) + '</p>' +
       '<p class="payer-line"><b>' + esc(t('payerLine')) + '</b></p>' +
       '<p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
+      '<div class="flow3"><div><b>1. '+(lang==='ja'?'自分のAIを選ぶ':'Pick your AIs')+'</b><span>'+(lang==='ja'?'使っているAIをタップするだけ。':'Just tap the AIs you use.')+'</span></div><div><b>2. '+(lang==='ja'?'知っている相手を招待':'Invite someone you know')+'</b><span>'+(lang==='ja'?'説明入りの文を送ります。相手は無料です。':'Send a message that explains why. They are free.')+'</span></div><div><b>3. '+(lang==='ja'?'相手が受けて完了':'They accept, done')+'</b><span>'+(lang==='ja'?'サーバー版では自動完了。今は説明入りの文を1回送ります。':'Automatic in the server version. Beta: one ready-made message.')+'</span></div></div>' +
       '</div><div class="hero-emblem" aria-hidden="true">' + emblemHtml() + '</div></section>' +
       '<div id="balanceTop">' + balanceHtml(state) + '</div>' +
       '<div class="sides" id="connect">' +
@@ -724,25 +723,34 @@
       var invites = loadList('agentlink.invites'); invites.unshift(invite);
       saveList('agentlink.invites', invites);
       var url = inviteUrl(invite);
-      var mail = invite.email
-        ? '<a class="btn plain" href="mailto:' + esc(invite.email) + '?subject=' +
-          encodeURIComponent('InvitePair') + '&body=' + encodeURIComponent(url) + '">' +
-          esc(t('inviteMail')) + '</a>' : '';
+      var mail = '<a class="btn plain" href="mailto:' + esc(invite.email || '') + '?subject=' +
+          encodeURIComponent(inviteMailSubject(invite)) + '&body=' + encodeURIComponent(inviteMailBody(invite,url)) + '">' +
+          esc(t('inviteMail')) + '</a>';
       document.getElementById('inviteOut').innerHTML =
         '<div class="invite-share"><canvas id="inviteQr" width="232" height="232" role="img" aria-label="QR"></canvas>' +
         '<div><p><b>✓ ' + esc(t('inviteReady')) + '</b></p>' +
         '<p class="conn-ais">' + esc(T[lang].balance(state.myAis.length, state.theirAis.length)) + '</p>' +
         '<p class="conn-ais">' + esc(T[lang].expiryLine(fmtDate(invite.expiresAt))) + '</p>' +
         '<p class="trust-note">' + esc(t('inviteTrust')) + '</p>' +
+        '<div class="email-preview"><b>'+esc(inviteMailSubject(invite))+'</b>\n\n'+esc(inviteMailBody(invite,url))+'</div>' +
         '<label for="inviteUrl">' + esc(t('copy')) + '</label>' +
         '<textarea id="inviteUrl" rows="3" readonly>' + esc(url) + '</textarea>' +
         '<div class="actions"><button type="button" class="btn" id="copyInviteBtn">' + esc(t('copy')) +
-        '</button>' + mail +
+        '</button><button type="button" class="btn plain" id="copyInviteMsgBtn">' + (lang==='ja'?'説明入りの文をコピー':'Copy explained message') + '</button>' + mail + '<button type="button" class="btn plain" id="demoServerBtn">' + (lang==='ja'?'サーバー版の動きをデモで見る':'See server version (demo)') + '</button><p class="note" id="demoServerOut" role="status"></p>' +
         '<button type="button" class="btn plain" id="revokeInviteBtn">' + esc(t('revoke')) + '</button></div></div></div>';
       var qrOk = window.AgentLinkQR && window.AgentLinkQR.draw(document.getElementById('inviteQr'), url, 4);
       if (!qrOk) document.getElementById('inviteQr').remove();
       document.getElementById('copyInviteBtn').addEventListener('click', function () {
         copyText(url, this);
+      });
+      document.getElementById('copyInviteMsgBtn').addEventListener('click', function () {
+        copyText(inviteMailBody(invite, url), this);
+      });
+      document.getElementById('demoServerBtn').addEventListener('click', function () {
+        var out = document.getElementById('demoServerOut');
+        out.textContent = lang === 'ja'
+          ? 'デモです。相手には届いていません。サーバー版では：招待が届き、相手が受けると両側で自動完了し、通知が来ます。実際の招待は返事待ちのままです。'
+          : 'Demo only. Nothing was sent. Server version: invite arrives, they accept, both sides complete automatically with a notification. Your real invite is still waiting.';
       });
       document.getElementById('revokeInviteBtn').addEventListener('click', function () {
         if (!revokeInviteById(invite.id)) return;
@@ -796,7 +804,7 @@
     document.getElementById('eraseDataBtn').addEventListener('click', function () {
       if (!confirmAction(t('confirmErase'))) return;
       /* Everything InvitePair kept on this device goes, including the
-         pause flag and receipt links. Sent links and the other
+         pause flag and completion links. Sent links and the other
          device are untouched, as the confirmation says. */
       Object.keys(localStorage).filter(function (k) {
         return k.indexOf('agentlink.') === 0;
@@ -832,7 +840,7 @@
       '<p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
   }
   /* Receipts persist per invite on this device, so a language
-     switch or a later revisit re-renders the same receipt link
+     switch or a later revisit re-renders the same completion link
      instead of a fresh accept form. */
   function storedReceipt(inviteId) {
     try {
@@ -856,20 +864,20 @@
     return '<div class="invite-share"><canvas id="' + qrId + '" width="232" height="232" role="img" aria-label="QR"></canvas>' +
       '<div><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p>' +
       '<label for="' + qrId + 'Url">' + esc(t('copy')) + '</label>' +
-      '<textarea id="' + qrId + 'Url" rows="3" readonly>' + esc(url) + '</textarea>' +
+      '<textarea id="' + qrId + 'Url" rows="4" readonly>' + esc(completionMessage(url)) + '</textarea>' +
       '<div class="actions"><button type="button" class="btn" id="' + qrId + 'Copy">' + esc(t('copy')) + '</button></div></div></div>';
   }
   function wireReceiptShare(qrId, url) {
     var ok = window.AgentLinkQR && window.AgentLinkQR.draw(document.getElementById(qrId), url, 4);
     if (!ok) { var c = document.getElementById(qrId); if (c) c.remove(); }
     var btn = document.getElementById(qrId + 'Copy');
-    if (btn) btn.addEventListener('click', function () { copyText(url, btn); });
+    if (btn) btn.addEventListener('click', function () { copyText(completionMessage(url), btn); });
   }
 
   function renderInvite(invite) {
     var fromName = invite.from.name || t('someone');
     /* Already accepted on this device: show the completed state and
-       the same persisted receipt link, even after the invite window
+       the same persisted completion link, even after the invite window
        has passed or the language changed. Never a fresh accept form. */
     var existingConn = loadList('agentlink.connections').filter(function (c) {
       return c.inviteId === invite.id;
@@ -1084,7 +1092,7 @@
   }
 
   function renderReceipt(kind, encoded) {
-    /* Kill switch: while paused, a receipt link applies nothing and
+    /* Pause-all button: while paused, a completion link applies nothing and
        shows no receipt details. Resume, then open the link again. */
     if (isPausedNow()) {
       app.innerHTML = '<article class="letter"><h1>' + esc(t('pausedPill')) + '</h1>' +

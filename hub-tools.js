@@ -1,5 +1,5 @@
-/* InvitePair beta — hub tools: portable context pack, second opinion,
-   kill switch + permission scopes + audit log, AI cost tracker.
+/* InvitePair beta — hub tools: portable preferences note, second opinion,
+   pause-all button + permission scopes + audit log, AI cost tracker.
    Static beta: everything runs and persists on this device
    (localStorage). Automatic sync/enforcement arrives with the hub;
    the UI says so wherever that matters. */
@@ -12,7 +12,7 @@
       hubT: 'あなたのAIを、まとめて扱う',
       hubLede: '複数のAIを使い分けると、好みや決めたことが各社のAIの中に閉じがちです。ここでは1回書いて、自分のAIへ持ち運べます。',
       hubTag: 'ベータ：この端末で今すぐ動作 · 自動連携はhub配置後',
-      ctxT: '持ち運び文脈パック（コンテキストパック）',
+      ctxT: '好みを1回書く（毎回説明し直さない）',
       ctxSub: '好み・決めたこと・制約を1回だけ書きます。どのAIにも貼れる文とJSONで持ち出せます。接続ごとに、相手側へ見せる範囲を選べます。',
       ctxPref: '好み・進め方', ctxPrefPh: '例：結論を先に、短く。表より箇条書き。',
       ctxDec: '決めたこと', ctxDecPh: '例：価格は据え置き。来月から新プラン。',
@@ -21,14 +21,14 @@
       ctxAi: '貼り付け文の宛先AI（あなた側）', ctxCopyPrompt: '貼り付け文をコピー',
       ctxCopyScope: '自分のAIへの貼り付け文に含める範囲（既定：全部）',
       ctxCopyNoneWarn: '「見せない」では貼り付け文に何も入りません。コピーしていません。自分のAIへ渡すなら「要約だけ」か「全部」を選んでください。相手への共有範囲の既定は「見せない」のままです。',
-      ctxCopyEmptyWarn: '文脈パックが空のため、コピーする内容がありません。先に好み・決めたこと・制約のどれかを書いてください。',
+      ctxCopyEmptyWarn: '好みのメモが空のため、コピーする内容がありません。先に好み・決めたこと・制約のどれかを書いてください。',
       ctxExport: 'JSONを書き出す', ctxImport: 'JSONを取り込む',
       ctxJson: 'コンテキストパック（JSON）',
       ctxImportOk: '取り込みました', ctxImportBad: 'JSONとして読めませんでした。書き出した内容をそのまま貼ってください。',
       ctxScopeT: '接続ごとの共有範囲', ctxNoConn: '接続ができると、ここで接続ごとに共有範囲（なし／要約／全部）を選べます。',
       ctxScopes: ['見せない', '要約だけ（好み・進め方）', '全部'],
       ctxPreviewNone: '相手側には何も見えません。',
-      soT: 'セカンドオピニオン',
+      soT: '同じ質問を複数のAIに聞いて比べる',
       soSub: '質問を1つ書くと、あなた側で選んだAIへの貼り付け文ができます。相手側は、実際に接続済みの相手のAIだけを任意で追加できます（推測で選んだAIは含みません）。これは手渡しです。InvitePairがAIへ直接送ることはありません。文をコピーして各AIへ自分で貼り、答えを貼り返して横に並べて比べます。',
       soIncludeTheirs: '接続済みの相手のAIも含める',
       soTheirsNone: '接続済みの相手がいないため、相手側のAIは追加できません。',
@@ -38,11 +38,11 @@
       soGen: '貼り付け文を作る', soNoAi: 'まず上で、あなた側にAIを選んでください。',
       soCopy: 'この文をコピー', soAnswer: '答えを貼り返す', soAnswerPh: 'このAIの答えをここに貼ります',
       soCompareT: '答えを横に並べて比べる', soPaused: '一時停止中です。再開すると貼り付け文を作れます。',
-      govT: 'キルスイッチ・権限・記録',
+      govT: '全部止める・権限・記録',
       govSub: 'この端末の接続操作をまとめて止めるスイッチ、あなたのAIごとの権限、起きたことの記録です。',
       killPause: '全接続を一時停止する', killResume: '一時停止を解除する',
-      killBanner: 'この端末では全接続を一時停止中です。招待作成、貼り付け文の生成、招待を受けること、受付リンクの反映は止まっています。',
-      killNote: 'ベータでは、この端末のこの画面だけを止めて記録します。再開するまで、招待を受けることも受付リンクを反映することもできません。すでに送った招待リンクや、相手の端末の記録は止まりません。hub配置後はhub側の接続も即時に止まります（予定）。',
+      killBanner: 'この端末では全接続を一時停止中です。招待作成、貼り付け文の生成、招待を受けること、完了リンクの反映は止まっています。',
+      killNote: 'ベータでは、この端末のこの画面だけを止めて記録します。再開するまで、招待を受けることも完了リンクを反映することもできません。すでに送った招待リンクや、相手の端末の記録は止まりません。hub配置後はhub側の接続も即時に止まります（予定）。',
       permT: 'あなたのAIごとの権限',
       permScopes: ['読むだけ', '下書きまで', '実行（承認後だけ）'],
       permNote: 'ベータでは選択を記録します。hub配置後はhubがこの範囲で止めます（予定）。既定は「読むだけ」です。',
@@ -53,9 +53,9 @@
         pause_all: '全接続を一時停止した', resume_all: '一時停止を解除した',
         permission_change: '権限を変えた', scope_change: '共有範囲を変えた',
         context_export: 'コンテキストを書き出した', context_import: 'コンテキストを取り込んだ',
-        second_opinion: 'セカンドオピニオンの文を作った', invite_revoked: '招待を取り消した',
+        second_opinion: 'AIの答え比べの文を作った', invite_revoked: '招待を取り消した',
         connection_disconnected: '接続を切った' },
-      costT: 'AI課金トラッカー（あなた側の利用料）',
+      costT: 'AIに毎月いくら払っているか見る',
       costSub: 'あなた側で選んだAIの月額を入れると、合計と重なりが見えます。相手側の利用料は相手のものです。',
       costMonthly: '月額（米ドル）', costNoAi: 'あなた側にAIを選ぶと、ここで月額を入れられます。',
       costTotal: function (total, yearly, n) { return '合計 月$' + total + '（年$' + yearly + '）· 有料' + n + '件'; },
@@ -68,7 +68,7 @@
       hubT: 'Handle all your AIs together',
       hubLede: 'When you use several AIs, your preferences and decisions tend to stay locked inside each vendor. Write them once here and carry them to your own AIs.',
       hubTag: 'Beta: works on this device now · automatic sync after hub deployment',
-      ctxT: 'Portable context pack',
+      ctxT: 'Write preferences once (stop re-explaining)',
       ctxSub: 'Write preferences, decisions, and constraints once. Take them to any AI as paste-ready text or JSON, and choose per connection how much the other side may see.',
       ctxPref: 'Preferences', ctxPrefPh: 'e.g. Conclusion first, keep it short. Bullets over tables.',
       ctxDec: 'Decisions already made', ctxDecPh: 'e.g. Price stays. New plan starts next month.',
@@ -77,14 +77,14 @@
       ctxAi: 'Paste-ready text for (your side)', ctxCopyPrompt: 'Copy paste-ready text',
       ctxCopyScope: 'Include in text for your own AI (default: full)',
       ctxCopyNoneWarn: '“Share nothing” would copy an empty text, so nothing was copied. Choose Summary or Full to hand this to your own AI. The share scope for counterparts still defaults to share nothing.',
-      ctxCopyEmptyWarn: 'Your context pack is empty, so there is nothing to copy. Write preferences, decisions, or constraints first.',
+      ctxCopyEmptyWarn: 'Your preferences note is empty, so there is nothing to copy. Write preferences, decisions, or constraints first.',
       ctxExport: 'Export JSON', ctxImport: 'Import JSON',
       ctxJson: 'Context pack (JSON)',
       ctxImportOk: 'Imported', ctxImportBad: 'That was not readable JSON. Paste the exported text as-is.',
       ctxScopeT: 'Share scope per connection', ctxNoConn: 'Once connected, choose per connection: none, summary, or full.',
       ctxScopes: ['Share nothing', 'Summary only (preferences)', 'Full'],
       ctxPreviewNone: 'The other side sees nothing.',
-      soT: 'Second opinion',
+      soT: 'Ask several AIs the same question and compare',
       soSub: 'Write one question and get a paste-ready prompt for each AI selected on your side. Their side can be added only from an actual accepted connection, never from a guessed selection. This is a manual handoff: InvitePair never sends anything into an AI for you. Copy each prompt, paste it into that AI yourself, then paste answers back to compare them side by side.',
       soIncludeTheirs: 'Also include AIs from accepted connections',
       soTheirsNone: 'No accepted connection yet, so their AIs cannot be added.',
@@ -94,11 +94,11 @@
       soGen: 'Make prompts', soNoAi: 'Select an AI on your side above first.',
       soCopy: 'Copy this prompt', soAnswer: 'Paste the answer back', soAnswerPh: 'Paste this AI’s answer here',
       soCompareT: 'Compare answers side by side', soPaused: 'Paused. Resume to make prompts again.',
-      govT: 'Kill switch, permissions, record',
+      govT: 'Pause-all button, permissions, record',
       govSub: 'One switch to pause connection actions on this device, permission scopes for your own AIs, and a visible record of what happened.',
       killPause: 'Pause all connections', killResume: 'Resume connections',
-      killBanner: 'All connections are paused on this device. Invite creation, prompt generation, accepting invites, and applying receipt links are stopped.',
-      killNote: 'In the beta this stops only this screen on this device and records it. Until you resume, invites cannot be accepted and receipt links are not applied. Invite links already sent and records on the other person’s device are not stopped. After hub deployment the hub-side connections stop immediately too (planned).',
+      killBanner: 'All connections are paused on this device. Invite creation, prompt generation, accepting invites, and applying completion links are stopped.',
+      killNote: 'In the beta this stops only this screen on this device and records it. Until you resume, invites cannot be accepted and completion links are not applied. Invite links already sent and records on the other person’s device are not stopped. After hub deployment the hub-side connections stop immediately too (planned).',
       permT: 'Permission for each of your AIs',
       permScopes: ['Read only', 'Draft', 'Act (only with approval)'],
       permNote: 'The beta records your choice. After hub deployment the hub enforces this scope (planned). Default is read only.',
@@ -108,10 +108,10 @@
         invite_accepted: 'Accepted an invite and connected', invite_declined: 'Declined an invite',
         pause_all: 'Paused all connections', resume_all: 'Resumed connections',
         permission_change: 'Changed a permission', scope_change: 'Changed a share scope',
-        context_export: 'Exported context pack', context_import: 'Imported context pack',
-        second_opinion: 'Made second-opinion prompts', invite_revoked: 'Revoked an invite',
+        context_export: 'Exported preferences note', context_import: 'Imported preferences note',
+        second_opinion: 'Made compare-answers prompts', invite_revoked: 'Revoked an invite',
         connection_disconnected: 'Disconnected a connection' },
-      costT: 'AI billing tracker (your side’s costs)',
+      costT: 'AI monthly costs (your side’s costs)',
       costSub: 'Enter the monthly cost of each AI selected on your side to see the total and any overlap. Their side’s costs are theirs.',
       costMonthly: 'Monthly (USD)', costNoAi: 'Select an AI on your side to enter its monthly cost here.',
       costTotal: function (total, yearly, n) { return 'Total $' + total + '/mo ($' + yearly + '/yr) · ' + n + ' paid'; },
@@ -168,7 +168,7 @@
     });
     var soSelected = includeTheirs ? ownSelected.concat(theirSelected) : ownSelected;
 
-    /* 1) context pack */
+    /* 1) preferences note */
     var ctxHtml = '<div class="module" id="contextPack"><div class="module-head"><span class="module-num">01</span>' +
       '<h3>' + esc(t.ctxT) + '</h3><span class="module-tag">' + esc(t.hubTag) + '</span></div>' +
       '<p class="step-sub">' + esc(t.ctxSub) + '</p>' +
@@ -187,6 +187,7 @@
       C.SHARE_SCOPES.map(function (sc, i) {
         return '<option value="' + sc + '"' + (sc === copyScope ? ' selected' : '') + '>' + esc(t.ctxScopes[i]) + '</option>';
       }).join('') + '</select></div></div>' +
+      ownSelected.map(function(a){return '<div class="actions"><button type="button" class="btn plain" data-ctx-copy-ai="'+esc(a.ai)+'"'+(paused?' disabled':'')+'>'+esc(ctx.lang==='ja'?ctx.aiLabel(a.ai)+'に貼る文をコピー':'Copy text to paste into '+ctx.aiLabel(a.ai))+'</button></div>';}).join('') +
       '<div class="actions"><button type="button" class="btn" id="ctxCopyBtn"' + (paused ? ' disabled' : '') + '>' + esc(t.ctxCopyPrompt) + '</button></div>' +
       '<p class="note" id="ctxCopyNote" role="alert">' + (copyScope === 'none' ? esc(t.ctxCopyNoneWarn) : '') + '</p>' +
       (paused ? '<p class="note">' + esc(t.soPaused) + '</p>' : '') +
@@ -352,6 +353,18 @@
       }
       if (note) note.textContent = '';
       ctx.copyText(C.contextPrompt(pack, scope, ai, ctx.lang), copyBtn);
+    });
+    root.querySelectorAll('[data-ctx-copy-ai]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (isPaused()) return;
+        var scope = (document.getElementById('ctxCopyScope') || {}).value || 'full';
+        var note = document.getElementById('ctxCopyNote'); var pack = getPack();
+        if (scope === 'none') { if (note) note.textContent = t.ctxCopyNoneWarn; return; }
+        var scoped = C.contextPackForScope(pack, scope);
+        if (!scoped.preferences && !scoped.decisions && !scoped.constraints) { if (note) note.textContent = t.ctxCopyEmptyWarn; return; }
+        if (note) note.textContent = '';
+        ctx.copyText(C.contextPrompt(pack, scope, btn.getAttribute('data-ctx-copy-ai'), ctx.lang), btn);
+      });
     });
     var copyScopeSel = document.getElementById('ctxCopyScope');
     if (copyScopeSel) copyScopeSel.addEventListener('change', function () {
