@@ -34,20 +34,20 @@ label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;
   padding:13px 24px;background:var(--surface);color:var(--ink);
   border-bottom:3px solid var(--blue)}
-.brand{display:inline-flex;align-items:center;white-space:nowrap;font-size:19px;font-weight:800;letter-spacing:.01em;text-decoration:none}
+.brand{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:19px;font-weight:800;letter-spacing:.01em;text-decoration:none}
 .brand-mark{width:28px;height:28px;border-radius:7px;display:block;margin-right:9px}
 .brand em{font-style:normal;color:var(--blue)}
-.top nav{display:flex;gap:20px;font-size:13px;color:var(--grey);font-weight:600}
-.top nav a{text-decoration:none;letter-spacing:.04em}
+.top nav{display:flex;gap:14px;font-size:14.5px;color:var(--grey);font-weight:600}
+.top nav a{text-decoration:none;letter-spacing:.04em;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .top nav a:hover{color:var(--blue)}
 .spacer{flex:1}
 .ghost{background:none;border:1px solid var(--line-strong);color:var(--ink);
-  border-radius:999px;padding:6px 16px;font-size:12.5px;min-height:34px;
+  border-radius:999px;padding:6px 16px;font-size:13.5px;min-height:44px;min-width:44px;
   font-family:var(--mono);letter-spacing:.06em}
 .ghost:hover{border-color:var(--blue);color:var(--blue)}
-.beta-badge{margin-left:7px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+.beta-badge{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;
   border:1px solid var(--blue);color:var(--blue);border-radius:999px;
-  padding:2px 8px;vertical-align:3px;margin-left:4px}
+  padding:3px 9px;vertical-align:3px;margin-left:5px}
 
 main{max-width:1080px;margin:0 auto;padding:0 24px 90px}
 .foot{border-top:1px solid var(--line);padding:26px 24px 48px;color:var(--grey);
@@ -61,24 +61,28 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
   gap:52px;padding:52px 0 8px;align-items:start}
 .connect-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
   gap:36px;align-items:center;margin-top:22px;padding:54px 52px 48px;
-  background:var(--panel);color:var(--on-dark);border-radius:8px;border-top:6px solid var(--accent);
+  background:var(--panel);color:var(--on-dark);border-radius:8px;
   box-shadow:0 24px 50px rgba(0,0,0,.45)}
 .connect-hero .hero-copy{max-width:640px;min-width:0}
 .hero-emblem{min-width:0;text-align:center}
-.hero-emblem svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.hero-emblem svg{width:100%;max-width:180px;height:auto;display:block;margin:0 auto}
 .emblem-dots{fill:var(--brass)}
 .emblem-links line{stroke:rgba(183,216,204,.55);stroke-width:1.6}
 .emblem-node{fill:none;stroke:var(--on-dark);stroke-width:2.6}
 .emblem-node-core{fill:var(--accent)}
-.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;
-  letter-spacing:.28em;color:var(--on-dark-grey);margin:0 0 16px;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap;
+  letter-spacing:.18em;color:var(--on-dark-grey);margin:0 0 14px;text-transform:uppercase}
 .hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
   font-size:48px;font-weight:800;line-height:1.08;
   letter-spacing:-.03em;margin:0 0 18px}
 .hero-line{display:block}
 .hero-sub{font-size:15.5px;color:var(--grey);margin:0 0 26px;max-width:36em}
 .connect-hero .hero-sub{color:var(--on-dark-grey);margin:20px 0 0}
-.connect-hero .hero-outcome{color:var(--on-dark)}
+.hero-pain{font-size:16.5px;line-height:1.6;color:var(--on-dark);margin:0 0 10px;max-width:34em}
+.hero-connect-note{font-size:13.5px;line-height:1.6;color:var(--on-dark-grey);margin:0;max-width:36em}
+.connect-hero .beta-line{margin:18px 0 10px}
+.invite-next{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.invite-next h3{font-size:17px;font-weight:800}
 .beta-line{font-family:var(--mono);font-weight:700;font-size:12px;
   letter-spacing:.12em;margin:0 0 14px;color:var(--on-dark-grey)}
 .actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
@@ -102,6 +106,9 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 .plan-cta{margin:18px 0 8px}
 .plan-cta .btn{width:100%;white-space:normal;text-align:center}
 .plan-cta-note{font-size:12.5px;color:var(--grey);margin:0}
+.plan-main .plan-cta-note{color:#145243}
+.plan-main .btn.plain{color:var(--blue-deep);border-color:rgba(6,56,44,.55)}
+.plan-main .btn.plain:hover{border-color:var(--blue-deep);color:var(--blue-deep)}
 .plan-name{font-family:var(--mono);font-size:11px;font-weight:700;
   letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
 .plan-price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px;
@@ -152,7 +159,7 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 .aicard.on .aicard-state{color:var(--blue-deep)}
 .aicard-steps{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
 .aicard.on .aicard-steps{border-top-color:rgba(6,56,44,.28)}
-.aicard-steps summary{cursor:pointer;font-size:12.5px;color:var(--grey);font-weight:600;min-height:32px}
+.aicard-steps summary{cursor:pointer;font-size:13px;color:var(--grey);font-weight:600;min-height:44px;display:flex;align-items:center}
 .aicard.on .aicard-steps summary{color:#145243}
 .aicard-steps p{font-size:12.5px;color:var(--grey);margin:4px 0 8px}
 .aicard.on .aicard-steps p{color:#145243}
@@ -178,7 +185,7 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 @media (max-width:820px){
   main{padding:0 16px 70px}
   .top{padding:11px 14px;gap:10px}
-  .top nav{display:flex;gap:12px;font-size:12.5px}
+  .top nav{display:flex;gap:8px;font-size:13.5px}
   .top nav a[href="#connect"]{display:none}
   .brand{font-size:16px}
   .ghost{white-space:nowrap;padding:6px 14px}
@@ -187,7 +194,7 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
   .connect-hero{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px;
     padding:30px 22px 32px;border-radius:20px}
   .hero-emblem{order:-1}
-  .hero-emblem svg{max-width:168px}
+  .hero-emblem svg{max-width:104px}
   .connect-hero .hero-copy{display:block}
   .hero h1{font-size:37px;letter-spacing:-.03em}
   .hero-sub{order:2;margin-bottom:0;font-size:14.5px}
@@ -207,7 +214,7 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
   .aicard{padding:13px 12px 6px}
   .aicard-main{min-height:96px}
   .hero h1{font-size:34px}
-  .hero-emblem svg{max-width:148px}
+  .hero-emblem svg{max-width:92px}
 }
 
 .balance{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:26px;
@@ -243,7 +250,7 @@ h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
 .connect-hero .trust-note{color:var(--on-dark-grey)}
 .faq-list{border-top:1px solid var(--line)}
 .faq-item{border-bottom:1px solid var(--line)}
-.faq-item summary{cursor:pointer;font-weight:700;font-size:15px;padding:16px 2px;min-height:44px}
+.faq-item summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 2px;min-height:44px;display:flex;align-items:center}
 .faq-item p{color:var(--grey);margin:0 0 18px;max-width:44em}
 .conn-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
 .conn-off{opacity:.62}
@@ -305,18 +312,20 @@ select{width:100%;padding:12px;margin:6px 0 16px;border:1px solid var(--line-str
   .cost-row{grid-template-columns:1fr 140px;gap:10px}
 }
 
-.feature-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}.feature-nav a{border:1px solid var(--line-strong);color:var(--grey);background:var(--surface);border-radius:999px;padding:7px 12px;text-decoration:none;font-weight:700;font-size:14px}
+.feature-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}.feature-nav a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line-strong);color:var(--grey);background:var(--surface);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:700;font-size:14px}
 .inviter-ais{font-size:16px;margin:0 0 12px}
 .continue-actions{justify-content:center;margin-top:18px}
 @media (max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){.plans{grid-template-columns:1fr}}
 /* 360px header: brand + pricing/FAQ + language must fit one row */
 @media (max-width:420px){
-  .top{padding:10px 10px;gap:8px}
+  .top{padding:8px 10px;gap:6px}
   .brand{font-size:15px}
-  .beta-badge{font-size:9px;padding:1px 5px;margin-left:2px;letter-spacing:.08em}
-  .top nav{gap:9px;font-size:12px}
-  .ghost{padding:5px 10px;font-size:12px;min-height:32px}
+  .brand-mark{width:24px;height:24px;margin-right:6px}
+  .beta-badge{font-size:10.5px;padding:2px 6px;margin-left:3px;letter-spacing:.06em}
+  .top nav{gap:6px;font-size:13px}
+  .top nav a{padding:0 2px}
+  .ghost{padding:5px 10px;font-size:13px;min-height:44px}
   main{padding:0 12px 70px}
 }
 /* invite page: own panel full width, CTA, then inviter panel */

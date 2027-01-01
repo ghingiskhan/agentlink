@@ -1,4 +1,4 @@
-/* AgentLink core — shared by the web app, the MCP server, and tests.
+/* InvitePair core — shared by the web app, the MCP server, and tests.
    No server, no account: a job travels inside the link itself.
    Human-only rule: amount approval and inspection are human actions.
    Nothing in here moves money or messages another person's AI. */
@@ -227,7 +227,7 @@
         both: { connectionSlots: 2, feeDiscountNote: 'proposal' },
         note: 'Recorded only. No payment or credit is issued by this open version.'
       };
-      push(job, 'AgentLink', 'referral_granted', 'both sides');
+      push(job, 'InvitePair', 'referral_granted', 'both sides');
     }
     return job;
   }
@@ -596,7 +596,7 @@
       c.referral = { grantedAt: c.firstJobCompletedAt,
         both: { connectionSlots: 2, feeDiscountNote: 'proposal' },
         note: 'Recorded only at first completed job. No payment or credit is issued by this open version.' };
-      push(c, 'AgentLink', 'referral_granted', 'both sides, first job completed');
+      push(c, 'InvitePair', 'referral_granted', 'both sides, first job completed');
     }
     return c;
   }
@@ -615,7 +615,7 @@
        expiry cannot be recomputed. They are rejected outright:
        ask the sender for a new invite. */
     if (!Array.isArray(t) || t[0] !== 'v2' || t.length < 8 || t.length > 9)
-      throw new Error('not an AgentLink invite link');
+      throw new Error('not an InvitePair invite link');
     requireId(t[1], 'invite');
     checkText(t[2], 'inviter name', true);
     checkAiList(t[3], 'inviter', true);
@@ -653,7 +653,7 @@
     if (typeof Buffer !== 'undefined') json = Buffer.from(b64, 'base64').toString('utf8');
     else json = decodeURIComponent(escape(atob(b64)));
     var job = JSON.parse(json);
-    if (!job || job.v !== 1 || !job.id || !job.status) throw new Error('not an AgentLink job link');
+    if (!job || job.v !== 1 || !job.id || !job.status) throw new Error('not an InvitePair job link');
     return job;
   }
 

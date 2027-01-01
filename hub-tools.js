@@ -1,4 +1,4 @@
-/* AgentLink beta — hub tools: portable context pack, second opinion,
+/* InvitePair beta — hub tools: portable context pack, second opinion,
    kill switch + permission scopes + audit log, AI cost tracker.
    Static beta: everything runs and persists on this device
    (localStorage). Automatic sync/enforcement arrives with the hub;
@@ -19,7 +19,9 @@
       ctxCon: '制約・守ること', ctxConPh: '例：予算は月$100まで。秘密情報は出さない。',
       ctxSaved: 'この端末に保存済み',
       ctxAi: '貼り付け文の宛先AI（あなた側）', ctxCopyPrompt: '貼り付け文をコピー',
-      ctxCopyScope: '貼り付け文に含める範囲（既定：見せない）',
+      ctxCopyScope: '自分のAIへの貼り付け文に含める範囲（既定：全部）',
+      ctxCopyNoneWarn: '「見せない」では貼り付け文に何も入りません。コピーしていません。自分のAIへ渡すなら「要約だけ」か「全部」を選んでください。相手への共有範囲の既定は「見せない」のままです。',
+      ctxCopyEmptyWarn: '文脈パックが空のため、コピーする内容がありません。先に好み・決めたこと・制約のどれかを書いてください。',
       ctxExport: 'JSONを書き出す', ctxImport: 'JSONを取り込む',
       ctxJson: 'コンテキストパック（JSON）',
       ctxImportOk: '取り込みました', ctxImportBad: 'JSONとして読めませんでした。書き出した内容をそのまま貼ってください。',
@@ -27,7 +29,7 @@
       ctxScopes: ['見せない', '要約だけ（好み・進め方）', '全部'],
       ctxPreviewNone: '相手側には何も見えません。',
       soT: 'セカンドオピニオン',
-      soSub: '質問を1つ書くと、あなた側で選んだAIへの貼り付け文ができます。相手側は、実際に接続済みの相手のAIだけを任意で追加できます（推測で選んだAIは含みません）。これは手渡しです。AgentLinkがAIへ直接送ることはありません。文をコピーして各AIへ自分で貼り、答えを貼り返して横に並べて比べます。',
+      soSub: '質問を1つ書くと、あなた側で選んだAIへの貼り付け文ができます。相手側は、実際に接続済みの相手のAIだけを任意で追加できます（推測で選んだAIは含みません）。これは手渡しです。InvitePairがAIへ直接送ることはありません。文をコピーして各AIへ自分で貼り、答えを貼り返して横に並べて比べます。',
       soIncludeTheirs: '接続済みの相手のAIも含める',
       soTheirsNone: '接続済みの相手がいないため、相手側のAIは追加できません。',
       soScopeNone: 'この接続の共有範囲は「何も見せない」のため、相手側への貼り付け文は作れません。共有範囲を変えると使えます。', soNeedQ: 'まず質問を書いてください。質問がないと貼り付け文は作りません。',
@@ -60,7 +62,7 @@
       costOverlap: function (group, ais, total) { return '重なりの可能性：' + group + '系が' + ais + 'で月$' + total + '。同じ用途なら、1つ減らせるか確かめてください。'; },
       costNoOverlap: '同じ用途の有料AIの重なりは見つかりませんでした。',
       costGroups: { general: '汎用チャット', research: '調べもの', local: 'ローカル', other: 'その他' },
-      costNote: 'これは各AIの利用料の記録で、AgentLink自体はベータ中無料です。相手側の利用料は相手のものです。将来の案では、招待された人はAgentLink無料で、払うのは招待する側だけです（ベータ中は誰も課金されません）。'
+      costNote: 'これは各AIの利用料の記録で、InvitePair自体はベータ中無料です。相手側の利用料は相手のものです。将来の案では、招待された人はInvitePair無料で、払うのは招待する側だけです（ベータ中は誰も課金されません）。'
     },
     en: {
       hubT: 'Handle all your AIs together',
@@ -73,7 +75,9 @@
       ctxCon: 'Constraints', ctxConPh: 'e.g. Budget up to $100/mo. No secrets out.',
       ctxSaved: 'Saved on this device',
       ctxAi: 'Paste-ready text for (your side)', ctxCopyPrompt: 'Copy paste-ready text',
-      ctxCopyScope: 'Include in paste-ready text (default: share nothing)',
+      ctxCopyScope: 'Include in text for your own AI (default: full)',
+      ctxCopyNoneWarn: '“Share nothing” would copy an empty text, so nothing was copied. Choose Summary or Full to hand this to your own AI. The share scope for counterparts still defaults to share nothing.',
+      ctxCopyEmptyWarn: 'Your context pack is empty, so there is nothing to copy. Write preferences, decisions, or constraints first.',
       ctxExport: 'Export JSON', ctxImport: 'Import JSON',
       ctxJson: 'Context pack (JSON)',
       ctxImportOk: 'Imported', ctxImportBad: 'That was not readable JSON. Paste the exported text as-is.',
@@ -81,7 +85,7 @@
       ctxScopes: ['Share nothing', 'Summary only (preferences)', 'Full'],
       ctxPreviewNone: 'The other side sees nothing.',
       soT: 'Second opinion',
-      soSub: 'Write one question and get a paste-ready prompt for each AI selected on your side. Their side can be added only from an actual accepted connection, never from a guessed selection. This is a manual handoff: AgentLink never sends anything into an AI for you. Copy each prompt, paste it into that AI yourself, then paste answers back to compare them side by side.',
+      soSub: 'Write one question and get a paste-ready prompt for each AI selected on your side. Their side can be added only from an actual accepted connection, never from a guessed selection. This is a manual handoff: InvitePair never sends anything into an AI for you. Copy each prompt, paste it into that AI yourself, then paste answers back to compare them side by side.',
       soIncludeTheirs: 'Also include AIs from accepted connections',
       soTheirsNone: 'No accepted connection yet, so their AIs cannot be added.',
       soScopeNone: 'This connection shares nothing, so no prompt is made for their side. Change the share scope to enable it.', soNeedQ: 'Write a question first. No prompt is made without one.',
@@ -114,7 +118,7 @@
       costOverlap: function (group, ais, total) { return 'Possible overlap: ' + group + ' — ' + ais + ' at $' + total + '/mo. If they cover the same use, check whether one can go.'; },
       costNoOverlap: 'No overlap among paid AIs in the same group.',
       costGroups: { general: 'General chat', research: 'Research', local: 'Local', other: 'Other' },
-      costNote: 'This records each AI’s own cost; AgentLink itself is free during the beta. Their side’s costs are theirs. In the future proposal, the person invited is free on AgentLink and only the inviter pays (nobody is charged during the beta).'
+      costNote: 'This records each AI’s own cost; InvitePair itself is free during the beta. Their side’s costs are theirs. In the future proposal, the person invited is free on InvitePair and only the inviter pays (nobody is charged during the beta).'
     }
   };
 
@@ -138,8 +142,11 @@
     var perms = loadObj('agentlink.permissions', {});
     var costs = loadObj('agentlink.costs', {});
     var so = loadObj('agentlink.secondOpinion', { question: '', answers: {} });
+    /* Copying to your OWN AI defaults to full, so it never silently
+       copies nothing. This is separate from counterpart sharing:
+       per-connection share scope below still defaults to none. */
     var copyScope = localStorage.getItem('agentlink.contextScope.v2');
-    if (C.SHARE_SCOPES.indexOf(copyScope) < 0) copyScope = 'none';
+    if (C.SHARE_SCOPES.indexOf(copyScope) < 0) copyScope = 'full';
     var includeTheirs = localStorage.getItem('agentlink.soIncludeTheirs') === '1';
     /* Permissions and costs cover only my own AIs. Their AIs enter
        second opinion only from an actual accepted connection (the
@@ -181,6 +188,7 @@
         return '<option value="' + sc + '"' + (sc === copyScope ? ' selected' : '') + '>' + esc(t.ctxScopes[i]) + '</option>';
       }).join('') + '</select></div></div>' +
       '<div class="actions"><button type="button" class="btn" id="ctxCopyBtn"' + (paused ? ' disabled' : '') + '>' + esc(t.ctxCopyPrompt) + '</button></div>' +
+      '<p class="note" id="ctxCopyNote" role="alert">' + (copyScope === 'none' ? esc(t.ctxCopyNoneWarn) : '') + '</p>' +
       (paused ? '<p class="note">' + esc(t.soPaused) + '</p>' : '') +
       '<label for="ctxJson">' + esc(t.ctxJson) + '</label>' +
       '<textarea id="ctxJson" rows="4" spellcheck="false"></textarea>' +
@@ -334,8 +342,16 @@
     if (copyBtn) copyBtn.addEventListener('click', function () {
       if (isPaused()) return;
       var ai = (document.getElementById('ctxAi') || {}).value || '';
-      var scope = (document.getElementById('ctxCopyScope') || {}).value || 'none';
-      ctx.copyText(C.contextPrompt(getPack(), scope, ai, ctx.lang), copyBtn);
+      var scope = (document.getElementById('ctxCopyScope') || {}).value || 'full';
+      var note = document.getElementById('ctxCopyNote');
+      var pack = getPack();
+      if (scope === 'none') { if (note) note.textContent = t.ctxCopyNoneWarn; return; }
+      var scoped = C.contextPackForScope(pack, scope);
+      if (!scoped.preferences && !scoped.decisions && !scoped.constraints) {
+        if (note) note.textContent = t.ctxCopyEmptyWarn; return;
+      }
+      if (note) note.textContent = '';
+      ctx.copyText(C.contextPrompt(pack, scope, ai, ctx.lang), copyBtn);
     });
     var copyScopeSel = document.getElementById('ctxCopyScope');
     if (copyScopeSel) copyScopeSel.addEventListener('change', function () {
@@ -349,7 +365,7 @@
       document.getElementById('ctxJson').value = json;
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-      a.download = 'agentlink-context-pack.json';
+      a.download = 'invitepair-context-pack.json';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
       audit('context_export', ''); refreshAudit();

@@ -34,13 +34,13 @@ Cancelling or downgrading does not delete connections or history. You return to 
 
 ## What it does
 
-- No-login entry. The first screen is picking AIs on both sides
+- No-login entry. The first screen is picking AIs on both sides. Google sign-in is planned together with hosting (the resident hub) and is not available in the beta; there is no promise that data saved on this device now will migrate automatically to a future account
 - The identical 12 AI cards on both sides, with counts always visible (e.g. your side 2, their side 1); different numbers are fine and standby is shown
 - Invite by link, email, or QR code (expiry is recomputed as created + 7 days, so editing a claimed expiry in the link cannot extend it; legacy links with no created time are rejected; email not in the link), with pending/connected states, a connection list, and receipt links. Each receipt link is saved per invite on this device, so a language switch or a later revisit shows the same link, and reopening an accepted invite shows the completed state only when the inviter name and AIs match the record on this device (the same check applies to a declined invite). Link decoding accepts only the 12 listed AIs and ids made of letters, digits, hyphens, and underscores. Receipt details (names, AIs, scopes) are shown only after a verified match with an invite on this device. Revoking, declining, and disconnecting affect only this device's record in the beta (the other device is not notified automatically, and a link already sent may still open there)
 - Erase-all-data button under the connection list (with confirmation): connections, invites, receipt links, context pack, and audit log are deleted and cannot be restored. Links already sent and the other side's record are not erased
 - FAQ (pricing, forwarded links, different numbers, visibility, declining, cancelling, and more)
 - Japanese / English switch
-- Portable context pack: write preferences, decisions, and constraints once; carry them to any AI as paste-ready text or JSON (export/import), with a per-connection share scope (none / summary / full)
+- Portable context pack: write preferences, decisions, and constraints once; carry them to any AI as paste-ready text or JSON (export/import), text for your own AI includes the full pack by default (choosing “share nothing” blocks the empty copy with a warning), while sharing with a counterpart uses a per-connection scope (none / summary / full) defaulting to none
 - Second opinion (manual handoff): one question becomes a paste-ready prompt for each AI selected on your side; paste it into each AI yourself, then paste answers back and compare side by side. InvitePair never sends anything into an AI for you. Their side can be added only from an actual accepted connection, and no prompt is made for a connection that shares nothing. No question, no prompt
 - Pause switch for connection actions on this device (stops invite creation and generation, and also accepting invites and applying receipt links; links already sent and the other device are not stopped), permission scope for your own AIs (read / draft / act only with approval), and a visible audit log in local time
 - AI cost tracker for your side: monthly cost per AI, total, and an overlap warning for paid AIs in the same group
@@ -60,17 +60,17 @@ Paths differ by AI. The table below matches the AI cards in the app. In the beta
 
 | AI | Path (as shown on the app card) |
 |---|---|
-| Claude | MCP / API key |
-| ChatGPT | API key / link |
-| Gemini | API key / A2A |
-| Grok / GrokBot | MCP / API key |
-| DeepSeek | API key / link |
-| Mistral | MCP / API key |
-| Perplexity | API key / MCP |
-| Copilot | API key / link |
-| Meta AI | Link + paste-ready text |
+| Claude | MCP / API key (planned) |
+| ChatGPT | API key / link (planned) |
+| Gemini | API key / A2A (planned) |
+| Grok / GrokBot | MCP / API key (planned) |
+| DeepSeek | API key / link (planned) |
+| Mistral | MCP / API key (planned) |
+| Perplexity | API key / MCP (planned) |
+| Copilot | API key / link (planned) |
+| Meta AI | Link + text |
 | Muse | MCP / webhook (planned, after hub deployment) |
-| Ollama / LM Studio | Local connection |
+| Ollama / LM Studio | Local (planned) |
 | Other / custom AI | Any path (planned, after hub deployment) (OpenAI-compatible API, MCP, A2A, webhook, email reply) |
 
 API keys are guidance only: this beta has nowhere to enter, register, or store an API key. Once the hub is deployed, API keys could be stored encrypted or passed per request without storage (planned; hub not deployed yet). Connections that violate a provider's terms are not implemented.

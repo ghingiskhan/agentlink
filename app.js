@@ -15,19 +15,25 @@
 
   var T = {
     ja: {
-      tagline: 'あなたのエージェント・ハブ。',
+      tagline: 'あなたのAIと相手のAIを接続する。',
       footLimits: 'ベータ版です。まだ課金されません。この公開版はサーバーもアカウントもありません。接続と招待はこの端末に保存され、招待リンクを知っている人は中身を読めます。秘密の内容は入れないでください。',
       navPricing: '料金', navFaq: 'よくある質問', navConnect: 'AIを選ぶ', betaBadgeShort: 'ベータ',
       heroH: ['あなたのAIと相手のAIを', '接続する。'],
       betaBadge: 'ベータ版 · まだ課金されません',
-      heroSub: '知っている相手を招待して、相手が受けたら、両側のAIを接続した記録が残ります。あなた側も相手側も、同じ12種から、同じ上限まで選べます。実際に選ぶ数は、両側で違って大丈夫です。招待はリンク・メール・QRコードで、ランダムな相手とはつながりません。',
+      heroPain: 'AIごとに、好みや決めたことを説明し直していませんか。1回書けば自分のAIへ持ち運べ、質問は複数のAIに聞いて答えを横に並べて比べられます。',
+      heroConnectNote: 'ベータで「接続」とは、両側のAIを記録し、文をコピーして自分で貼る手渡しまでです。相手のAIへの直接送信はまだありません。',
+      heroSub: '知っている相手をリンク・メール・QRコードで招待。両側とも同じ12種から同じ上限まで選べ、実際に選ぶ数は違って大丈夫です。ランダムな相手とはつながりません。',
       heroCta: '自分のAIを選ぶ', heroCta2: '料金を見る',
       payerLine: 'ベータ中は誰も課金されません。将来の案では、払うのは招待する側だけです。誘われた人は無料です。',
-      heroOutcome: '好みや決めたことは1回書いて自分のAIへ持ち運べます。質問は複数のAIに聞いて、答えを横に並べて比べられます。ベータでは、文をコピーして各AIへ自分で貼る手渡しです。',
       businessCta: 'Businessベータ関心をメール',
       businessCtaNote: '運営 Wasim Fukase 宛（Museのメールボックス）。関心登録は契約ではなく、ベータ中は課金されません。',
       businessMailSubject: 'InvitePair Businessベータ関心',
       businessMailBody: 'InvitePair Businessベータに関心があります。\n会社名：\n従業員数（席数の目安）：\n接続したい相手の人数の目安：\n',
+      planCtaNote: '運営 Wasim Fukase 宛（Museのメールボックス）。関心登録は契約ではなく、ベータ中は課金されません。料金は将来の案です。',
+      plusCta: 'Plusベータ関心をメール', plusMailSubject: 'InvitePair Plusベータ関心',
+      plusMailBody: 'InvitePair Plusベータに関心があります。\nお名前：\n接続したい相手の人数の目安：\n使っているAI：\n',
+      proCta: 'Proベータ関心をメール', proMailSubject: 'InvitePair Proベータ関心',
+      proMailBody: 'InvitePair Proベータに関心があります。\nお名前：\n接続したい相手の人数の目安：\n使っているAI：\n使い方の想定：\n',
       revisitMismatchT: 'この招待は確認できません',
       revisitMismatchBody: 'この端末の記録と、招待した人の名前・AIが一致しないため、詳細は表示しません。送った人に新しい招待を送ってもらってください。',
       pausedAccept: 'キルスイッチで全接続を一時停止中です。再開するまで、この招待を受けることも断ることもできません。トップに戻って一時停止を解除してください。',
@@ -41,7 +47,7 @@
       youSide: 'あなた側', themSide: '相手側',
       sideSub: '使っているAIをタップして選択。複数同時で大丈夫です。タップは選択の記録で、まだ接続は始まりません。',
       theirSub: '相手が使っていそうなAIをタップ（推測です）。分からなければ空のままで大丈夫です。相手が受けるときに、自分で選び直します。',
-      select: '選ぶ', selected: '選択中', stepsToggle: '接続手順',
+      select: '選ぶ', selected: '選択中', stepsToggle: '手順（ベータ・予定）',
       countOf: function (n) { return n + ' / ' + LIMIT + '体'; },
       balanceNote: function (a, b) {
         var ps = C.pairSummary(a, b);
@@ -107,6 +113,9 @@
       nextSteps: ['下の受付リンクを招待した人に返してください。その人が開くと相手側でも完了します。自動通知や相手のAIへの直接送信は、ベータではまだありません', '共有範囲の選択は記録だけです。文脈パックの中身が自動で相手へ送られることはありません', 'セカンドオピニオンは手渡しです。質問の文をコピーして各AIへ自分で貼り、答えを貼り返して横に並べて比べます', '接続の記録はこの端末に残ります。後から接続一覧で切断できます'],
       ignoreNote: '断るのも、無視するのも自由です。どちらも費用はかかりません。',
       connectedDone: 'つながりました', backHome: 'トップに戻る',
+      inviteNextT: '次の相手も招待しますか？',
+      inviteNextBody: function (name, ais) { return 'あなたの名前（' + name + '）とAI（' + ais + '）を入力済みにして、招待フォームを開きます。相手の名前だけ入れてください。'; },
+      inviteNextBtn: '次の人を招待する',
       badLink: 'このリンクは読めませんでした。送った人に、もう一度リンクを送ってもらってください。',
       yourNameL: 'あなたの名前', aiOther: 'その他',
       pricingT: '料金（将来の料金案・未確定、まだ課金されません）',
@@ -124,18 +133,18 @@
       connectT: 'AIごとの接続経路（ベータ）',
       connectLede: 'カードをタップするのは「選択中」の記録です。今すぐ相手のAIへ直接送信できるわけではありません。各AIには具体的な経路があります。MCP、A2A、自分のAPIキー（BYOK）、Webhook、メール、そして最後の砦としてリンク＋貼り付け文です。APIキーについては登録方法の案内だけです。このベータではAPIキーを入力・登録・保存する場所はありません。',
       aiCards: [
-        ['Claude', 'MCP / APIキー', 'MCPサーバー（mcp-server）を追加する方法と、AnthropicのAPIキーの登録方法を案内します（ベータでは登録できません）。'],
-        ['ChatGPT', 'APIキー / リンク', 'OpenAIのAPIキーの登録方法を案内します（ベータでは登録できません）。またはリンク＋貼り付け文でつながります。'],
-        ['Gemini', 'APIキー / A2A', 'Google AI StudioのAPIキーの登録方法を案内します（OpenAI互換口、ベータでは登録できません）。A2A対応エージェントからは tasks/send で直接つながります。'],
-        ['Grok / GrokBot', 'MCP / APIキー', 'MCPで接続するか、xAIのAPIキーの登録方法を案内します（ベータでは登録できません）。'],
-        ['DeepSeek', 'APIキー / リンク', 'DeepSeekのAPIキーの登録方法を案内します（ベータでは登録できません）。またはリンク＋貼り付け文でつながります。'],
-        ['Mistral', 'MCP / APIキー', 'MCPで接続するか、MistralのAPIキーの登録方法を案内します（ベータでは登録できません）。'],
-        ['Perplexity', 'APIキー / MCP', 'PerplexityのAPIキーの登録方法を案内します（ベータでは登録できません）。またはMCPで接続します。'],
-        ['Copilot', 'APIキー / リンク', 'OpenAI互換のAPIキーの登録方法を案内します（ベータでは登録できません）。またはリンク＋貼り付け文でつながります。'],
-        ['Meta AI', 'リンク＋貼り付け文', 'リンクを開き、貼り付け文をMeta AIに貼って回答を貼り返します。'],
-        ['Muse', 'MCP / Webhook（hub配置後の予定）', 'hub配置後、MCP-over-HTTP（/mcp）にAIトークンで接続するか、Webhookで通知を受け取る予定です（ベータでは未接続）。'],
-        ['Ollama / LM Studio', 'ローカル接続', '自分のPCの http://localhost:11434/v1（Ollama）等の登録方法を案内します（ベータでは登録できません）。キー不要です。'],
-        ['その他・自作AI', '何でも接続（hub配置後の予定）', 'hub配置後、OpenAI互換API（URL＋モデル名）、MCP、A2A、Webhook、メール返信のどれでもつながる予定です（ベータでは案内まで）。']],
+        ['Claude', 'MCP / APIキー（予定）', '【ベータ：案内のみ】MCPサーバー（mcp-server）を追加する方法と、AnthropicのAPIキーの登録方法を案内します。ベータでは登録・接続できません。'],
+        ['ChatGPT', 'APIキー / リンク（予定）', '【ベータ：案内のみ】OpenAIのAPIキーの登録方法を案内します。ベータでは登録できません。今使えるのはリンク＋貼り付け文の手渡しです。'],
+        ['Gemini', 'APIキー / A2A（予定）', '【ベータ：案内のみ】Google AI StudioのAPIキーの登録方法（OpenAI互換口）を案内します。ベータでは登録できません。A2A（tasks/send）での直接接続は予定で、まだ使えません。'],
+        ['Grok / GrokBot', 'MCP / APIキー（予定）', '【ベータ：案内のみ】MCP接続と、xAIのAPIキーの登録方法を案内します。ベータでは登録・接続できません。'],
+        ['DeepSeek', 'APIキー / リンク（予定）', '【ベータ：案内のみ】DeepSeekのAPIキーの登録方法を案内します。ベータでは登録できません。今使えるのはリンク＋貼り付け文の手渡しです。'],
+        ['Mistral', 'MCP / APIキー（予定）', '【ベータ：案内のみ】MCP接続と、MistralのAPIキーの登録方法を案内します。ベータでは登録・接続できません。'],
+        ['Perplexity', 'APIキー / MCP（予定）', '【ベータ：案内のみ】PerplexityのAPIキーの登録方法とMCP接続を案内します。ベータでは登録・接続できません。'],
+        ['Copilot', 'APIキー / リンク（予定）', '【ベータ：案内のみ】OpenAI互換のAPIキーの登録方法を案内します。ベータでは登録できません。今使えるのはリンク＋貼り付け文の手渡しです。'],
+        ['Meta AI', 'リンク＋貼り付け文', '【ベータ：手渡し】リンクを開き、貼り付け文をMeta AIに自分で貼って、回答を貼り返します。自動送信はありません。'],
+        ['Muse', 'MCP / Webhook（hub配置後の予定）', '【ベータ：予定】hub配置後、MCP-over-HTTP（/mcp）にAIトークンで接続するか、Webhookで通知を受け取る予定です（ベータでは未接続）。'],
+        ['Ollama / LM Studio', 'ローカル接続（予定）', '【ベータ：案内のみ】自分のPCの http://localhost:11434/v1（Ollama）等の登録方法を案内します。ベータでは登録できません。キー不要の予定です。'],
+        ['その他・自作AI', '何でも接続（hub配置後の予定）', '【ベータ：予定】hub配置後、OpenAI互換API（URL＋モデル名）、MCP、A2A、Webhook、メール返信のどれでもつながる予定です（ベータでは案内まで）。']],
       faqT: 'よくある質問',
       faq: [
         ['誘われた人は本当に無料ですか？後で招待する側になったら？', '将来の案では、この接続については無料です。払うのは招待する側だけです。後であなたが誰かを招待する側になったら、その接続については、将来の案ではあなたが払う側になります（ベータ中は誰も課金されません）。'],
@@ -146,6 +155,7 @@
         ['断ったり、無視したりできますか？', 'できます。どちらも無料です。断るとこの端末ではその招待は終了し、後から受けることはできません。招待した人へは自動で伝わらないため、伝える場合は受付リンクを返してください。無視した招待は7日で期限切れになります。'],
         ['接続は後から切れますか？', '切れます。接続一覧の「接続を切る」からいつでも切断できます。ただしベータではこの端末の記録だけが切断され、相手の端末の記録は消えず、相手へ自動で伝わりません。'],
         ['APIキーは必要ですか？データはどこにありますか？', '入口では不要です。APIキーは、各AIの接続経路を使うときに自分のキーを持ち込む形です。この公開版はサーバーもアカウントもなく、接続と招待はこの端末に保存されます。招待リンクの中身はリンクを持つ人が読めるため、秘密の内容は入れないでください。メールアドレスはリンクに入りません。'],
+        ['ログインはありますか？Googleログインは使えますか？', 'ベータにはログインがありません。アカウントもサーバーもなく、接続・招待・文脈パックはこの端末だけに保存されます。Googleログインは、ホスティング（常駐hub）の導入と合わせて予定していますが、まだ使えません。今この端末に保存したデータが将来のアカウントへ自動で移行される約束はありません。残したい文脈パックはJSONで書き出して保管してください。'],
         ['この端末のデータを消せますか？', '消せます。接続一覧の下の「この端末のデータをすべて消す」から、確認のうえで接続・招待・受付リンク・文脈パック・記録をすべて消せます。元に戻せません。文脈パックを残したい場合は、先にJSONを書き出してください。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。'],
         ['解約・ダウングレードしたらどうなりますか？', '接続と履歴は消えません。Free（接続する相手1人まで、この端末だけ）に戻るだけです。AIは全プラン共通で、あなた側12体まで、相手側も12体までです。人数の上限を超えた相手は待機になり、消えずに残ります。再加入すると待機が解けます。相手側の接続は相手のものなので、あなたの解約で相手まで消えません。'],
         ['今、相手のAIへ直接送信できますか？', 'できません。個人のAIチャットアカウントは、第三者から直接つなげる受付を公開していません。今できるのは招待と接続の記録、各AIの接続経路の案内、貼り付け文の作成です。相手が受けたら受付リンクを返してもらい、招待した側が開くと接続が完了します。'],
@@ -164,19 +174,25 @@
       trustStrip: '運営: Wasim Fukase · 知っている相手だけ · 共有されるのは招待の内容だけです'
     },
     en: {
-      tagline: 'Your agent hub.',
+      tagline: 'Connect your AIs with their AIs.',
       footLimits: 'Beta. No charge yet. This open version has no server and no account. Connections and invites are kept on this device, and anyone who has an invite link can read it — keep secrets out.',
       navPricing: 'Pricing', navFaq: 'FAQ', navConnect: 'Pick your AIs', betaBadgeShort: 'Beta',
       heroH: ['Connect your AIs', 'with their AIs.'],
       betaBadge: 'Beta · No charge yet',
-      heroSub: 'Invite someone you know; when they accept, a connection record keeps both sides’ AIs connected. Your side and their side pick from the identical 12 cards, up to the same limit — the actual numbers may differ. Invite by link, email, or QR code; never random matching.',
+      heroPain: 'Tired of re-explaining your preferences and decisions to every AI? Write them once, carry them to your own AIs, and compare several AIs’ answers side by side.',
+      heroConnectNote: 'In this beta, “connect” means recording both sides’ AIs plus a manual handoff: you copy the text and paste it yourself. Direct sending into their AI is not available yet.',
+      heroSub: 'Invite someone you know by link, email, or QR code. Both sides pick from the identical 12 cards, up to the same limit; the actual numbers may differ. Never random matching.',
       heroCta: 'Pick your AIs', heroCta2: 'See pricing',
       payerLine: 'Nobody is charged during the beta. In the future proposal, only the inviter pays; the person invited is free.',
-      heroOutcome: 'Write your preferences and decisions once and carry them to your own AIs. Ask several AIs one question and compare their answers side by side. In the beta you hand prompts over yourself: copy, paste into each AI, paste answers back.',
       businessCta: 'Email Business beta interest',
       businessCtaNote: 'To the operator, Wasim Fukase (Muse mailbox). Registering interest is not a contract; the beta charges nothing.',
       businessMailSubject: 'InvitePair Business beta interest',
       businessMailBody: 'I am interested in the InvitePair Business beta.\nCompany:\nEmployees (rough seat count):\nPeople we would connect with (rough count):\n',
+      planCtaNote: 'To the operator, Wasim Fukase (Muse mailbox). Registering interest is not a contract; the beta charges nothing. Prices are a future proposal.',
+      plusCta: 'Email Plus beta interest', plusMailSubject: 'InvitePair Plus beta interest',
+      plusMailBody: 'I am interested in the InvitePair Plus beta.\nName:\nPeople I would connect with (rough count):\nAIs I use:\n',
+      proCta: 'Email Pro beta interest', proMailSubject: 'InvitePair Pro beta interest',
+      proMailBody: 'I am interested in the InvitePair Pro beta.\nName:\nPeople I would connect with (rough count):\nAIs I use:\nHow I would use it:\n',
       revisitMismatchT: 'This invite cannot be verified',
       revisitMismatchBody: 'The inviter name and AIs do not match the record on this device, so no details are shown. Ask the sender for a new invite.',
       pausedAccept: 'The kill switch has paused all connections. Until you resume, this invite cannot be accepted or declined. Go back to the top page and resume first.',
@@ -190,7 +206,7 @@
       youSide: 'Your side', themSide: 'Their side',
       sideSub: 'Tap every AI you use to select it. Several at once is fine. Tapping records a selection; no connection starts yet.',
       theirSub: 'Tap the AIs they probably use (a guess). If you do not know, leave it empty — they pick their own when they accept.',
-      select: 'Select', selected: 'Selected', stepsToggle: 'Connection steps',
+      select: 'Select', selected: 'Selected', stepsToggle: 'Steps (beta)',
       countOf: function (n) { return n + ' / ' + LIMIT + ' AIs'; },
       balanceNote: function (a, b) {
         var ps = C.pairSummary(a, b);
@@ -256,6 +272,9 @@
       nextSteps: ['Send the receipt link below back to the inviter. When they open it, the connection completes on their side too. There is no automatic notification and no direct sending into their AI in the beta yet', 'Your share-scope choice is only recorded. Nothing from your context pack is sent to them automatically', 'Second opinion is a manual handoff: copy the question prompt, paste it into each AI yourself, then paste the answers back to compare side by side', 'The connection record stays on this device. You can disconnect later from your connection list'],
       ignoreNote: 'Declining is fine. Ignoring it is fine too. Neither costs anything.',
       connectedDone: 'Connected', backHome: 'Back to top',
+      inviteNextT: 'Invite your next person?',
+      inviteNextBody: function (name, ais) { return 'Opens the invite form with your name (' + name + ') and AIs (' + ais + ') already filled in. Just add their name.'; },
+      inviteNextBtn: 'Invite your next person',
       badLink: 'This link could not be read. Ask the sender to send it again.',
       yourNameL: 'Your name', aiOther: 'Other',
       pricingT: 'Pricing (future proposal — no charge yet)',
@@ -273,18 +292,18 @@
       connectT: 'Connection path for each AI (beta)',
       connectLede: 'Tapping a card records it as Selected. It does not send anything into the other person’s AI today. Each AI has a concrete path: MCP, A2A, your own API key (BYOK), webhook, email, and as the floor that always works, link + paste-ready text. API keys are guidance only here: this beta has nowhere to enter, register, or store an API key.',
       aiCards: [
-        ['Claude', 'MCP / API key', 'Add the MCP server (mcp-server), or follow the guidance for an Anthropic API key (not registerable in this beta).'],
-        ['ChatGPT', 'API key / link', 'Guidance for registering an OpenAI API key (not registerable in this beta), or connect by link + paste-ready text.'],
-        ['Gemini', 'API key / A2A', 'Guidance for a Google AI Studio key (OpenAI-compatible endpoint; not registerable in this beta). A2A agents connect via tasks/send.'],
-        ['Grok / GrokBot', 'MCP / API key', 'Connect via MCP, or follow the guidance for an xAI API key (not registerable in this beta).'],
-        ['DeepSeek', 'API key / link', 'Guidance for a DeepSeek API key (not registerable in this beta), or connect by link + paste-ready text.'],
-        ['Mistral', 'MCP / API key', 'Connect via MCP, or follow the guidance for a Mistral API key (not registerable in this beta).'],
-        ['Perplexity', 'API key / MCP', 'Guidance for a Perplexity API key (not registerable in this beta), or connect via MCP.'],
-        ['Copilot', 'API key / link', 'Guidance for an OpenAI-compatible key (not registerable in this beta), or connect by link + paste-ready text.'],
-        ['Meta AI', 'Link + text', 'Open the link, paste the ready-made text into Meta AI, paste the answer back.'],
-        ['Muse', 'MCP / webhook (planned, after hub deployment)', 'After hub deployment, connect to MCP-over-HTTP (/mcp) with an AI token, or receive webhook notifications (planned; not connected in the beta).'],
-        ['Ollama / LM Studio', 'Local', 'Guidance for your own machine, e.g. http://localhost:11434/v1 (Ollama). No key needed.'],
-        ['Other / custom AI', 'Any path (planned, after hub deployment)', 'After hub deployment: OpenAI-compatible API (base URL + model), MCP, A2A, webhook, or email reply (planned; guidance only in the beta).']],
+        ['Claude', 'MCP / API key (planned)', '[Beta: guidance only] How to add the MCP server (mcp-server) and register an Anthropic API key. Registration and connection are not available in this beta.'],
+        ['ChatGPT', 'API key / link (planned)', '[Beta: guidance only] How to register an OpenAI API key; not registerable in this beta. What works today is the link + paste-ready text handoff.'],
+        ['Gemini', 'API key / A2A (planned)', '[Beta: guidance only] How to register a Google AI Studio key (OpenAI-compatible endpoint); not registerable in this beta. Direct A2A connection via tasks/send is planned, not available yet.'],
+        ['Grok / GrokBot', 'MCP / API key (planned)', '[Beta: guidance only] MCP connection and how to register an xAI API key. Registration and connection are not available in this beta.'],
+        ['DeepSeek', 'API key / link (planned)', '[Beta: guidance only] How to register a DeepSeek API key; not registerable in this beta. What works today is the link + paste-ready text handoff.'],
+        ['Mistral', 'MCP / API key (planned)', '[Beta: guidance only] MCP connection and how to register a Mistral API key. Registration and connection are not available in this beta.'],
+        ['Perplexity', 'API key / MCP (planned)', '[Beta: guidance only] How to register a Perplexity API key and connect via MCP. Registration and connection are not available in this beta.'],
+        ['Copilot', 'API key / link (planned)', '[Beta: guidance only] How to register an OpenAI-compatible key; not registerable in this beta. What works today is the link + paste-ready text handoff.'],
+        ['Meta AI', 'Link + text', '[Beta: manual handoff] Open the link, paste the ready-made text into Meta AI yourself, and paste the answer back. Nothing is sent automatically.'],
+        ['Muse', 'MCP / webhook (planned, after hub deployment)', '[Beta: planned] After hub deployment, connect to MCP-over-HTTP (/mcp) with an AI token, or receive webhook notifications (planned; not connected in the beta).'],
+        ['Ollama / LM Studio', 'Local (planned)', '[Beta: guidance only] How to register your own machine, e.g. http://localhost:11434/v1 (Ollama); not registerable in this beta. No key is planned to be needed.'],
+        ['Other / custom AI', 'Any path (planned, after hub deployment)', '[Beta: planned] After hub deployment: OpenAI-compatible API (base URL + model), MCP, A2A, webhook, or email reply (planned; guidance only in the beta).']],
       faqT: 'Frequently asked questions',
       faq: [
         ['Is the person invited really free? What if I invite someone later?', 'In the future proposal, for this connection, yes: only the inviter pays. If you later invite someone else, in the future proposal you are the payer for that connection. During the beta, nobody is charged.'],
@@ -295,6 +314,7 @@
         ['Can I decline or ignore an invite?', 'Yes, and neither costs anything. Declining closes the invite on this device for good; the inviter is not notified automatically, so send the receipt link back if you want to tell them. An ignored invite expires after 7 days.'],
         ['Can I disconnect later?', 'Yes. Use Disconnect in your connection list at any time. In the beta this disconnects only the record on this device; their record stays and they are not notified automatically.'],
         ['Do I need an API key? Where is my data?', 'Not to start. API keys are bring-your-own, used only for an AI’s connection path. This open version has no server and no account; connections and invites stay on this device. Anyone with an invite link can read it, so keep secrets out. The email address is not inside the link.'],
+        ['Is there a login? Can I sign in with Google?', 'There is no login in the beta: no account and no server, so connections, invites, and your context pack stay only on this device. Google sign-in is planned together with hosting (the resident hub), but it is not available yet. There is no promise that data saved on this device now will migrate automatically to a future account. Export your context pack as JSON if you want to keep it.'],
         ['Can I erase the data on this device?', 'Yes. Under your connection list, “Erase all data on this device” deletes connections, invites, receipt links, the context pack, and the audit log after a confirmation. It cannot be undone, so export the context pack as JSON first if you want to keep it. Links already sent may still open on the other device, and their record is not erased.'],
         ['What happens if I cancel or downgrade?', 'Connections and history are not deleted. You return to Free (1 person, this device only). The AI limit is up to 12 on your side and up to 12 on their side on every plan. People over the limit stand by instead of being deleted, and return when you rejoin. Their connection is theirs, so your cancellation does not delete theirs.'],
         ['Can it send directly into their AI today?', 'No. Personal AI chat accounts expose no inbound connection for third parties. Today you get invites, the connection record, each AI’s connection path, and paste-ready text. After they accept, they send a receipt link back; the inviter opening it completes the connection.'],
@@ -464,11 +484,12 @@
           '<div class="plan-price">' + esc(p[1]) + '</div>' +
           '<div class="plan-who">' + esc(p[2]) + '</div><ul>' +
           p[3].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
-          '</ul>' + (i === 3
+          '</ul>' + (i >= 1
             ? '<p class="plan-cta"><a class="btn plain" href="mailto:muse-wasim@muse.ai?subject=' +
-              encodeURIComponent(t('businessMailSubject')) + '&body=' +
-              encodeURIComponent(t('businessMailBody')) + '">' + esc(t('businessCta')) + '</a></p>' +
-              '<p class="plan-cta-note">' + esc(t('businessCtaNote')) + '</p>'
+              encodeURIComponent(t(['plusMailSubject', 'proMailSubject', 'businessMailSubject'][i - 1])) + '&body=' +
+              encodeURIComponent(t(['plusMailBody', 'proMailBody', 'businessMailBody'][i - 1])) + '">' +
+              esc(t(['plusCta', 'proCta', 'businessCta'][i - 1])) + '</a></p>' +
+              '<p class="plan-cta-note">' + esc(i === 3 ? t('businessCtaNote') : t('planCtaNote')) + '</p>'
             : '') + '</div>';
       }).join('') + '</div>' +
       '<p class="fee-example"><b>' + esc(t('countExampleT')) + '</b> ' + esc(t('countExample')) + '</p>' +
@@ -536,14 +557,43 @@
     return [];
   }
 
-  /* Logo "Pair Ring": two equal arcs (mint/teal, same radius and
-     stroke on a 240 grid) form one ring; the center dot is the
-     connection. Geometric, symmetric, app-icon ready. See logo.svg. */
+  /* Logo "Pair Ring": two equal arcs in the same mint colour (same
+     radius, stroke, and colour on a 240 grid) form one symmetric
+     ring; the center dot is the connection. See logo.svg. */
   function emblemHtml() {
     return '<svg viewBox="0 0 240 240" role="presentation" focusable="false">' +
       '<path d="M101 50 A72 72 0 0 0 101 190" fill="none" stroke="#83f2d4" stroke-width="24" stroke-linecap="round"/>' +
-      '<path d="M139 50 A72 72 0 0 1 139 190" fill="none" stroke="#3ec6a7" stroke-width="24" stroke-linecap="round"/>' +
+      '<path d="M139 50 A72 72 0 0 1 139 190" fill="none" stroke="#83f2d4" stroke-width="24" stroke-linecap="round"/>' +
       '<circle cx="120" cy="120" r="11" fill="#eafff7"/></svg>';
+  }
+
+  /* Post-accept: invite the next person with name + AIs prefilled.
+     Clicking saves them as my side and clears the guessed other
+     side, so the home invite form opens ready for a new name. */
+  function inviteNextHtml(name, ais) {
+    var list = normalize(ais || []);
+    return '<div class="invite-next"><h3>' + esc(t('inviteNextT')) + '</h3>' +
+      '<p class="step-sub">' + esc(T[lang].inviteNextBody(name || t('someone'),
+        list.map(aiLabel).join(' · '))) + '</p>' +
+      '<div class="actions"><button type="button" class="btn btn-main" data-invite-next' +
+      ' data-next-name="' + esc(name || '') + '" data-next-ais="' + esc(list.join(',')) + '">' +
+      esc(t('inviteNextBtn')) + '</button></div></div>';
+  }
+  function wireInviteNext() {
+    app.querySelectorAll('[data-invite-next]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-next-name') || '';
+        var ais = normalize((btn.getAttribute('data-next-ais') || '').split(','));
+        if (name) localStorage.setItem('agentlink.name', name);
+        if (ais.length) {
+          localStorage.setItem('agentlink.myAis', JSON.stringify(ais));
+          localStorage.setItem('agentlink.ais', JSON.stringify(ais));
+        }
+        localStorage.removeItem('agentlink.theirAis');
+        if (location.hash === '#invite') { currentView = ''; render(); }
+        else location.hash = '#invite';
+      });
+    });
   }
 
   function renderHome() {
@@ -551,14 +601,15 @@
                   theirAis: savedAis('agentlink.theirAis') };
     app.innerHTML =
       '<section class="hero connect-hero"><div class="hero-copy">' +
-      '<p class="eyebrow">InvitePair — Personal Agent Hub</p>' +
+      '<p class="eyebrow">InvitePair</p>' +
       '<h1>' + t('heroH').map(function (line) { return '<span class="hero-line">' + esc(line) + '</span>'; }).join(' ') + '</h1>' +
-      '<p class="beta-line">' + esc(t('betaBadge')) + '</p>' +
-      '<p class="payer-line"><b>' + esc(t('payerLine')) + '</b></p>' +
+      '<p class="hero-pain"><b>' + esc(t('heroPain')) + '</b></p>' +
+      '<p class="hero-connect-note">' + esc(t('heroConnectNote')) + '</p>' +
       '<div class="actions hero-actions"><a class="btn btn-main" href="#connect">' + esc(t('heroCta')) + '</a>' +
       '<a class="btn hero-ghost" href="#pricing">' + esc(t('heroCta2')) + '</a></div>' +
+      '<p class="beta-line">' + esc(t('betaBadge')) + '</p>' +
+      '<p class="payer-line"><b>' + esc(t('payerLine')) + '</b></p>' +
       '<p class="hero-sub">' + esc(t('heroSub')) + '</p>' +
-      '<p class="hero-sub hero-outcome"><b>' + esc(t('heroOutcome')) + '</b></p>' +
       '</div><div class="hero-emblem" aria-hidden="true">' + emblemHtml() + '</div></section>' +
       '<div id="balanceTop">' + balanceHtml(state) + '</div>' +
       '<div class="sides" id="connect">' +
@@ -854,9 +905,11 @@
         '<h3>' + esc(t('nextStepsT')) + '</h3><ul>' +
         t('nextSteps').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         receiptShareHtml(t('receiptT'), t('receiptBody'), rurl, 'receiptQr') +
+        inviteNextHtml(sides.mine.name, sides.mine.ais) +
         '<p><a class="btn" href="./#connections">' + esc(t('connectionsT')) + '</a> ' +
         '<a href="./">' + esc(t('backHome')) + '</a></p></article>';
       wireReceiptShare('receiptQr', rurl);
+      wireInviteNext();
       return;
     }
     if (existingConn && existingConn.status === 'disconnected') {
@@ -991,8 +1044,10 @@
         esc(t('yourScope')) + ': ' + esc(scopeTextOf(scope)) + '</p>' +
         '<h3>' + esc(t('nextStepsT')) + '</h3><ul>' + t('nextSteps').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         receiptShareHtml(t('receiptT'), t('receiptBody'), url, 'receiptQr') +
+        inviteNextHtml(conn.to.name, conn.to.ais) +
         '<p><a class="btn" href="./#connections">' + esc(t('connectionsT')) + '</a></p></div>';
       wireReceiptShare('receiptQr', url);
+      wireInviteNext();
       document.getElementById('invOut').scrollIntoView({ block: 'nearest' });
     });
     document.getElementById('invDecline').addEventListener('click', function () {
@@ -1079,6 +1134,7 @@
             esc(T[lang].themNamed(existing.to.name)) + ': ' + esc(aisText(existing.to)) + '<br>' +
             esc(t('yourScope')) + ': ' + esc(scopeText(existing.id)) + '<br>' +
             esc(t('theirScope')) + ': ' + esc(scopeTextOf(existing.counterpartScope || 'none')) + '</p>' +
+            inviteNextHtml(existing.from.name, existing.from.ais) +
             '<p><a class="btn" href="./#connections">' + esc(t('connectionsT')) + '</a></p>'
           : '<h1>' + esc(t('receiptNoMatchT')) + '</h1><p>' + esc(t('receiptNoMatch')) + '</p>' +
             '<p><a href="./">' + esc(t('backHome')) + '</a></p>';
@@ -1117,6 +1173,7 @@
         '<p><a href="./">' + esc(t('backHome')) + '</a></p>';
     }
     app.innerHTML = '<article class="letter">' + html + '</article>';
+    wireInviteNext();
   }
 
   var ANCHORS = ['#pricing', '#faq', '#connect', '#connections', '#invite',
