@@ -1,4 +1,4 @@
-/* AgentLink beta — connect AIs on both sides.
+/* InvitePair beta — connect AIs on both sides.
    Your side and their side show the identical 12 AI cards and the
    same limit; the actual numbers may differ (active pairs are the
    smaller count, the rest stand by). Invite people you know by link,
@@ -26,17 +26,17 @@
       heroOutcome: '好みや決めたことは1回書いて自分のAIへ持ち運べます。質問は複数のAIに聞いて、答えを横に並べて比べられます。ベータでは、文をコピーして各AIへ自分で貼る手渡しです。',
       businessCta: 'Businessベータ関心をメール',
       businessCtaNote: '運営 Wasim Fukase 宛（Museのメールボックス）。関心登録は契約ではなく、ベータ中は課金されません。',
-      businessMailSubject: 'AgentLink Businessベータ関心',
-      businessMailBody: 'AgentLink Businessベータに関心があります。\n会社名：\n従業員数（席数の目安）：\n接続したい相手の人数の目安：\n',
+      businessMailSubject: 'InvitePair Businessベータ関心',
+      businessMailBody: 'InvitePair Businessベータに関心があります。\n会社名：\n従業員数（席数の目安）：\n接続したい相手の人数の目安：\n',
       revisitMismatchT: 'この招待は確認できません',
       revisitMismatchBody: 'この端末の記録と、招待した人の名前・AIが一致しないため、詳細は表示しません。送った人に新しい招待を送ってもらってください。',
       pausedAccept: 'キルスイッチで全接続を一時停止中です。再開するまで、この招待を受けることも断ることもできません。トップに戻って一時停止を解除してください。',
       pausedReceipt: 'キルスイッチで全接続を一時停止中です。再開するまで受付リンクは反映されません。トップに戻って一時停止を解除してから、このリンクをもう一度開いてください。',
       receiptNoMatchT: 'ここでは完了できません',
       completedAlready: 'この招待はすでに受け済みです。受付リンクはこの端末に保存されているので、言語を切り替えても、後から開き直しても同じリンクを返せます。',
-      eraseT: 'この端末のデータ', eraseBody: '接続・招待・受付リンク・文脈パック・記録など、この端末に保存されたAgentLinkのデータをすべて消せます。',
+      eraseT: 'この端末のデータ', eraseBody: '接続・招待・受付リンク・文脈パック・記録など、この端末に保存されたInvitePairのデータをすべて消せます。',
       eraseBtn: 'この端末のデータをすべて消す',
-      confirmErase: 'この端末のAgentLinkデータをすべて消します。接続・招待・受付リンク・文脈パック・セカンドオピニオン・記録が消え、元に戻せません。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。続けますか？',
+      confirmErase: 'この端末のInvitePairデータをすべて消します。接続・招待・受付リンク・文脈パック・セカンドオピニオン・記録が消え、元に戻せません。すでに送ったリンクは相手の端末で開ける可能性があり、相手側の記録は消えません。続けますか？',
       features: [['#contextPack','持ち運び文脈パック'],['#secondOpinion','セカンドオピニオン'],['#governance','キルスイッチ'],['#costTracker','AI課金トラッカー']],
       youSide: 'あなた側', themSide: '相手側',
       sideSub: '使っているAIをタップして選択。複数同時で大丈夫です。タップは選択の記録で、まだ接続は始まりません。',
@@ -150,7 +150,7 @@
         ['解約・ダウングレードしたらどうなりますか？', '接続と履歴は消えません。Free（接続する相手1人まで、この端末だけ）に戻るだけです。AIは全プラン共通で、あなた側12体まで、相手側も12体までです。人数の上限を超えた相手は待機になり、消えずに残ります。再加入すると待機が解けます。相手側の接続は相手のものなので、あなたの解約で相手まで消えません。'],
         ['今、相手のAIへ直接送信できますか？', 'できません。個人のAIチャットアカウントは、第三者から直接つなげる受付を公開していません。今できるのは招待と接続の記録、各AIの接続経路の案内、貼り付け文の作成です。相手が受けたら受付リンクを返してもらい、招待した側が開くと接続が完了します。'],
         ['AIカードをタップしたら接続済みですか？', 'いいえ。タップは「選択中」の記録です。接続が始まるのは、相手が招待を受けてからです。'],
-        ['各AI自体の利用料は誰が払いますか？', '各自が自分のAIの利用料を払います。AgentLinkの料金とは別です。相手側のAI利用料をあなたが払うことはありません。'],
+        ['各AI自体の利用料は誰が払いますか？', '各自が自分のAIの利用料を払います。InvitePairの料金とは別です。相手側のAI利用料をあなたが払うことはありません。'],
         ['Businessプランは今使えますか？', '使えません。Businessは予定で、$15/席・月は料金案です。ベータ中は課金されず、管理者・SSO・監査履歴などの会社向け機能もまだありません。'],
         ['Businessの席はどう数え、誰が払いますか？', '案では、会社が従業員の席の分を払います。1席で接続できる相手は10人までで、外部の相手もその人数に含みますが、外部の相手に席料金はかかりません。最低5席から（月$75から）の案で、常駐ハブ込みを予定しています。従業員同士の接続は、それぞれの席の10人枠に数えます。ベータではBusinessは使えず、課金もされません。'],
         ['Businessのベータに関心がある場合は？', '料金カードの「Businessベータ関心をメール」から、運営のWasim Fukase宛（Museのメールボックス muse-wasim@muse.ai）にメールしてください。関心登録は契約ではなく、ベータ中は課金されません。Business自体はまだ使えません。'],
@@ -159,7 +159,7 @@
         ['Businessの共有コンテキストは、会社に全部見えますか？', '共有コンテキストは予定です。共有範囲の既定は「何も見せない」で、接続ごとに選ぶ形を予定しています。会社全体に自動で全部が見える形にはしませんが、最終仕様は未確定です。'],
         ['Businessを解約したら、外部の相手との接続は消えますか？', '消えない案です。接続と履歴は残り、人数の上限を超えた相手は待機になります。外部の相手はもともと無料なので、相手側の接続があなたの解約で消えることはありません。']],
       categoryT: 'この分野について',
-      categoryBody: 'a16zの「Big Ideas 2027」は、エージェント同士がつながり、本人確認や権限の仕組みが必要になる未来を2027年の主題に挙げています。AgentLinkは、知っている相手同士からその入口を作る試みです。a16zによる推薦ではありません。',
+      categoryBody: 'a16zの「Big Ideas 2027」は、エージェント同士がつながり、本人確認や権限の仕組みが必要になる未来を2027年の主題に挙げています。InvitePairは、知っている相手同士からその入口を作る試みです。a16zによる推薦ではありません。',
       categoryLink: 'a16z Frontier: Big Ideas 2027',
       trustStrip: '運営: Wasim Fukase · 知っている相手だけ · 共有されるのは招待の内容だけです'
     },
@@ -175,17 +175,17 @@
       heroOutcome: 'Write your preferences and decisions once and carry them to your own AIs. Ask several AIs one question and compare their answers side by side. In the beta you hand prompts over yourself: copy, paste into each AI, paste answers back.',
       businessCta: 'Email Business beta interest',
       businessCtaNote: 'To the operator, Wasim Fukase (Muse mailbox). Registering interest is not a contract; the beta charges nothing.',
-      businessMailSubject: 'AgentLink Business beta interest',
-      businessMailBody: 'I am interested in the AgentLink Business beta.\nCompany:\nEmployees (rough seat count):\nPeople we would connect with (rough count):\n',
+      businessMailSubject: 'InvitePair Business beta interest',
+      businessMailBody: 'I am interested in the InvitePair Business beta.\nCompany:\nEmployees (rough seat count):\nPeople we would connect with (rough count):\n',
       revisitMismatchT: 'This invite cannot be verified',
       revisitMismatchBody: 'The inviter name and AIs do not match the record on this device, so no details are shown. Ask the sender for a new invite.',
       pausedAccept: 'The kill switch has paused all connections. Until you resume, this invite cannot be accepted or declined. Go back to the top page and resume first.',
       pausedReceipt: 'The kill switch has paused all connections. This receipt link is not applied until you resume. Go back to the top page, resume, then open this link again.',
       receiptNoMatchT: 'Cannot complete here',
       completedAlready: 'You already accepted this invite. The receipt link is saved on this device, so the same link is here after a language switch or a later revisit.',
-      eraseT: 'Data on this device', eraseBody: 'Erase everything AgentLink keeps on this device: connections, invites, receipt links, context pack, and the audit log.',
+      eraseT: 'Data on this device', eraseBody: 'Erase everything InvitePair keeps on this device: connections, invites, receipt links, context pack, and the audit log.',
       eraseBtn: 'Erase all data on this device',
-      confirmErase: 'Erase all AgentLink data on this device? Connections, invites, receipt links, context pack, second-opinion answers, and the audit log will be deleted and cannot be restored. Links already sent may still open on the other device, and their record is not erased. Continue?',
+      confirmErase: 'Erase all InvitePair data on this device? Connections, invites, receipt links, context pack, second-opinion answers, and the audit log will be deleted and cannot be restored. Links already sent may still open on the other device, and their record is not erased. Continue?',
       features: [['#contextPack','Portable context pack'],['#secondOpinion','Second opinion'],['#governance','Kill switch'],['#costTracker','AI billing tracker']],
       youSide: 'Your side', themSide: 'Their side',
       sideSub: 'Tap every AI you use to select it. Several at once is fine. Tapping records a selection; no connection starts yet.',
@@ -299,7 +299,7 @@
         ['What happens if I cancel or downgrade?', 'Connections and history are not deleted. You return to Free (1 person, this device only). The AI limit is up to 12 on your side and up to 12 on their side on every plan. People over the limit stand by instead of being deleted, and return when you rejoin. Their connection is theirs, so your cancellation does not delete theirs.'],
         ['Can it send directly into their AI today?', 'No. Personal AI chat accounts expose no inbound connection for third parties. Today you get invites, the connection record, each AI’s connection path, and paste-ready text. After they accept, they send a receipt link back; the inviter opening it completes the connection.'],
         ['Does tapping an AI card mean it is connected?', 'No. Tapping records it as Selected. A connection starts only when the other person accepts the invite.'],
-        ['Who pays for each AI itself?', 'Each person pays for their own AIs. That is separate from AgentLink pricing; you never pay for their side’s AI subscriptions.'],
+        ['Who pays for each AI itself?', 'Each person pays for their own AIs. That is separate from InvitePair pricing; you never pay for their side’s AI subscriptions.'],
         ['Can I use the Business plan today?', 'No. Business is planned, and $15/seat/mo is a pricing proposal. The beta charges nothing, and company features such as admin, SSO, and audit history do not exist yet.'],
         ['How are Business seats counted, and who pays?', 'In the proposal, the company pays for employee seats. Each seat connects with up to 10 people; external counterparts count toward that 10 but have no seat charge. There is a minimum of 5 seats (from $75/mo), and a resident hub is included (planned). Connections between employees count toward each employee’s 10. Business is not available in the beta, and nobody is charged.'],
         ['How do I register interest in the Business beta?', 'Use “Email Business beta interest” on the Business pricing card. It emails the operator, Wasim Fukase, at the Muse mailbox muse-wasim@muse.ai. Registering interest is not a contract, the beta charges nothing, and Business itself is not available yet.'],
@@ -308,7 +308,7 @@
         ['Does Business shared context mean the company sees everything?', 'Shared context is planned. The default share scope is share nothing, chosen per connection. It is not designed to show everything to the whole company automatically, but the final specification is not decided yet.'],
         ['If we cancel Business, do connections with external counterparts disappear?', 'Not in this proposal. Connections and history stay, and people over the limit stand by. External counterparts are free to begin with, so their side never disappears because you cancelled.']],
       categoryT: 'About this field',
-      categoryBody: 'a16z’s “Big Ideas 2027” names agents connecting with each other — and the identity and permission systems that needs — as a 2027 theme. AgentLink is an attempt to build its entry point between people who already know each other. This is not an a16z endorsement.',
+      categoryBody: 'a16z’s “Big Ideas 2027” names agents connecting with each other — and the identity and permission systems that needs — as a 2027 theme. InvitePair is an attempt to build its entry point between people who already know each other. This is not an a16z endorsement.',
       categoryLink: 'a16z Frontier: Big Ideas 2027',
       trustStrip: 'Operated by Wasim Fukase · People you know only · Only the invite is shared'
     }
@@ -370,8 +370,8 @@
 
   function applyChrome() {
     document.documentElement.lang = lang;
-    document.title = lang === 'ja' ? 'AgentLink（ベータ）— あなたのAIと相手のAIを接続する'
-                                   : 'AgentLink (Beta) — Connect your AIs with their AIs';
+    document.title = lang === 'ja' ? 'InvitePair（ベータ）— あなたのAIと相手のAIを接続する'
+                                   : 'InvitePair (Beta) — Connect your AIs with their AIs';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
     });
@@ -536,20 +536,14 @@
     return [];
   }
 
-  /* Original emblem: two interlocking rings joined by a bridge bar,
-     geometric line work in mint and deep teal. No figure. */
+  /* Logo "Pair Ring": two equal arcs (mint/teal, same radius and
+     stroke on a 240 grid) form one ring; the center dot is the
+     connection. Geometric, symmetric, app-icon ready. See logo.svg. */
   function emblemHtml() {
-    return '<svg viewBox="0 0 320 340" role="presentation" focusable="false">' +
-      '<circle cx="118" cy="150" r="78" fill="none" stroke="#3ec6a7" stroke-width="10"/>' +
-      '<circle cx="202" cy="150" r="78" fill="none" stroke="#83f2d4" stroke-width="10"/>' +
-      '<rect x="118" y="143" width="84" height="14" fill="#eafff7"/>' +
-      '<circle cx="118" cy="150" r="14" fill="#eafff7"/>' +
-      '<circle cx="202" cy="150" r="14" fill="#eafff7"/>' +
-      '<line x1="60" y1="262" x2="260" y2="262" stroke="#3ec6a7" stroke-width="3"/>' +
-      '<circle cx="60" cy="262" r="7" fill="#83f2d4"/>' +
-      '<circle cx="160" cy="262" r="7" fill="#eafff7"/>' +
-      '<circle cx="260" cy="262" r="7" fill="#3ec6a7"/>' +
-      '<text x="160" y="312" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="6" fill="#b7d8cc">AGENTLINK</text></svg>';
+    return '<svg viewBox="0 0 240 240" role="presentation" focusable="false">' +
+      '<path d="M101 50 A72 72 0 0 0 101 190" fill="none" stroke="#83f2d4" stroke-width="24" stroke-linecap="round"/>' +
+      '<path d="M139 50 A72 72 0 0 1 139 190" fill="none" stroke="#3ec6a7" stroke-width="24" stroke-linecap="round"/>' +
+      '<circle cx="120" cy="120" r="11" fill="#eafff7"/></svg>';
   }
 
   function renderHome() {
@@ -557,7 +551,7 @@
                   theirAis: savedAis('agentlink.theirAis') };
     app.innerHTML =
       '<section class="hero connect-hero"><div class="hero-copy">' +
-      '<p class="eyebrow">AgentLink — Personal Agent Hub</p>' +
+      '<p class="eyebrow">InvitePair — Personal Agent Hub</p>' +
       '<h1>' + t('heroH').map(function (line) { return '<span class="hero-line">' + esc(line) + '</span>'; }).join(' ') + '</h1>' +
       '<p class="beta-line">' + esc(t('betaBadge')) + '</p>' +
       '<p class="payer-line"><b>' + esc(t('payerLine')) + '</b></p>' +
@@ -681,7 +675,7 @@
       var url = inviteUrl(invite);
       var mail = invite.email
         ? '<a class="btn plain" href="mailto:' + esc(invite.email) + '?subject=' +
-          encodeURIComponent('AgentLink') + '&body=' + encodeURIComponent(url) + '">' +
+          encodeURIComponent('InvitePair') + '&body=' + encodeURIComponent(url) + '">' +
           esc(t('inviteMail')) + '</a>' : '';
       document.getElementById('inviteOut').innerHTML =
         '<div class="invite-share"><canvas id="inviteQr" width="232" height="232" role="img" aria-label="QR"></canvas>' +
@@ -750,7 +744,7 @@
     wireCopyInvite();
     document.getElementById('eraseDataBtn').addEventListener('click', function () {
       if (!confirmAction(t('confirmErase'))) return;
-      /* Everything AgentLink kept on this device goes, including the
+      /* Everything InvitePair kept on this device goes, including the
          pause flag and receipt links. Sent links and the other
          device are untouched, as the confirmation says. */
       Object.keys(localStorage).filter(function (k) {
@@ -1119,7 +1113,7 @@
             '<p><a href="./">' + esc(t('backHome')) + '</a></p>';
       }
     } catch (e) {
-      html = '<h1>AgentLink</h1><p>' + esc(t('badLink')) + '</p>' +
+      html = '<h1>InvitePair</h1><p>' + esc(t('badLink')) + '</p>' +
         '<p><a href="./">' + esc(t('backHome')) + '</a></p>';
     }
     app.innerHTML = '<article class="letter">' + html + '</article>';
@@ -1142,7 +1136,7 @@
       currentView = 'invite';
       try { renderInvite(C.decodeInvite(mi[1])); return; }
       catch (e) {
-        app.innerHTML = '<article class="letter"><h1>AgentLink</h1><p>' + esc(t('badLink')) +
+        app.innerHTML = '<article class="letter"><h1>InvitePair</h1><p>' + esc(t('badLink')) +
           '</p><p><a href="./">' + esc(t('backHome')) + '</a></p></article>';
         return;
       }

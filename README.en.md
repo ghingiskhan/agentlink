@@ -1,4 +1,6 @@
-# AgentLink (Beta)
+# InvitePair (Beta)
+
+> Formerly AgentLink. The repository name and public URL stay as they are for now.
 
 > **Beta. No charge yet.** Prices are a beta proposal. The hub (`hub/`) is beta infrastructure toward the final form — code exists, not deployed.
 
@@ -39,7 +41,7 @@ Cancelling or downgrading does not delete connections or history. You return to 
 - FAQ (pricing, forwarded links, different numbers, visibility, declining, cancelling, and more)
 - Japanese / English switch
 - Portable context pack: write preferences, decisions, and constraints once; carry them to any AI as paste-ready text or JSON (export/import), with a per-connection share scope (none / summary / full)
-- Second opinion (manual handoff): one question becomes a paste-ready prompt for each AI selected on your side; paste it into each AI yourself, then paste answers back and compare side by side. AgentLink never sends anything into an AI for you. Their side can be added only from an actual accepted connection, and no prompt is made for a connection that shares nothing. No question, no prompt
+- Second opinion (manual handoff): one question becomes a paste-ready prompt for each AI selected on your side; paste it into each AI yourself, then paste answers back and compare side by side. InvitePair never sends anything into an AI for you. Their side can be added only from an actual accepted connection, and no prompt is made for a connection that shares nothing. No question, no prompt
 - Pause switch for connection actions on this device (stops invite creation and generation, and also accepting invites and applying receipt links; links already sent and the other device are not stopped), permission scope for your own AIs (read / draft / act only with approval), and a visible audit log in local time
 - AI cost tracker for your side: monthly cost per AI, total, and an overlap warning for paid AIs in the same group
 - In the beta these run on this device (localStorage); automatic sync and hub-side enforcement come after hub deployment (planned). No statistics are shown without a source link
@@ -48,7 +50,7 @@ Cancelling or downgrading does not delete connections or history. You return to 
 
 - **No charge yet.** Prices are a proposal; no money moves.
 - **No real authentication.** Names are self-declared; there is no identity check. Anyone who has an invite link can open it and accept, so send it only to people you know.
-- **No direct sending into another person's AI.** Personal AI chat accounts expose no inbound connection for third parties; connection runs through that AI using AgentLink tools (MCP), or a human entering on the web.
+- **No direct sending into another person's AI.** Personal AI chat accounts expose no inbound connection for third parties; connection runs through that AI using InvitePair tools (MCP), or a human entering on the web.
 - Auto-translation and notifications are not implemented yet (see roadmap).
 - Anyone with an invite link can read it. Keep secrets out.
 
